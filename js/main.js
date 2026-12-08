@@ -105,6 +105,13 @@
       });
     };
     search.addEventListener("input", applySearch);
+    var searchBtn = document.getElementById("search-btn");
+    if (searchBtn) {
+      searchBtn.addEventListener("click", function () {
+        applySearch();
+        search.focus();
+      });
+    }
     applySearch();
   }
 
