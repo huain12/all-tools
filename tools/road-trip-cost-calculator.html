@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road Trip Cost Calculator – Full Trip Cost</title>
+<meta name="description" content="Estimate your road trip cost for free. Add fuel, tolls, food and stays to get the full price of your journey in seconds.">
+<meta name="keywords" content="road trip cost calculator, road trip planner cost, driving cost calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/road-trip-cost-calculator.html">
+<meta property="og:title" content="Road Trip Cost Calculator – Full Trip Cost">
+<meta property="og:description" content="Estimate your road trip cost for free. Add fuel, tolls, food and stays to get the full price of your journey in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/road-trip-cost-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Road Trip Cost Calculator – Full Trip Cost">
+<meta name="twitter:description" content="Estimate your road trip cost for free. Add fuel, tolls, food and stays to get the full price of your journey in seconds.">
+<meta name="ath-tool" content="Road Trip Cost Calculator" data-href="/all-tools/tools/road-trip-cost-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Road Trip Cost Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/road-trip-cost-calculator.html",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "description": "Estimate your road trip cost for free. Add fuel, tolls, food and stays to get the full price of your journey in seconds.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Travel Tools", "item": "https://huain12.github.io/all-tools/categories/travel-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Road Trip Cost Calculator", "item": "https://huain12.github.io/all-tools/tools/road-trip-cost-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/travel-tools.html">Travel Tools</a> &raquo; Road Trip Cost Calculator</nav>
+<h1>Road Trip Cost Calculator</h1>
+<p class="page-intro">Estimate the full cost of your road trip. Add fuel, tolls, food and overnight stays to get the total price — and the cost per person for your group.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="rtc-distance">Total distance (km)</label><input id="rtc-distance" type="number" min="0" step="0.01" value="600" placeholder="e.g. 600"></div>
+<div class="field"><label for="rtc-eff">Fuel efficiency (L/100km)</label><input id="rtc-eff" type="number" min="0" step="0.01" value="8" placeholder="e.g. 8"></div>
+<div class="field"><label for="rtc-price">Fuel price per litre ($)</label><input id="rtc-price" type="number" min="0" step="0.01" value="1.50" placeholder="e.g. 1.50"></div>
+<div class="field"><label for="rtc-tolls">Tolls &amp; parking ($) — total</label><input id="rtc-tolls" type="number" min="0" step="0.01" value="25" placeholder="e.g. 25"></div>
+<div class="field"><label for="rtc-food">Food per day ($) — whole group</label><input id="rtc-food" type="number" min="0" step="0.01" value="60" placeholder="e.g. 60"></div>
+<div class="field"><label for="rtc-days">Trip days</label><input id="rtc-days" type="number" min="1" step="1" value="3" placeholder="e.g. 3"></div>
+<div class="field"><label for="rtc-stay">Stay cost per night ($)</label><input id="rtc-stay" type="number" min="0" step="0.01" value="90" placeholder="e.g. 90"></div>
+<div class="field"><label for="rtc-nights">Nights</label><input id="rtc-nights" type="number" min="0" step="1" value="2" placeholder="e.g. 2"></div>
+<div class="field"><label for="rtc-travellers">Number of travellers</label><input id="rtc-travellers" type="number" min="1" step="1" value="2" placeholder="e.g. 2"></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="rtc-calc" type="button">Calculate Trip Cost</button>
+<button class="btn btn-secondary" id="rtc-reset" type="button">Reset</button>
+</div>
+<div id="rtc-alert"></div>
+<div id="rtc-result" class="output" hidden>
+<div class="stat-grid">
+<div class="stat"><span class="stat-label">Total trip cost</span><span class="stat-value" id="rtc-total">$0.00</span></div>
+<div class="stat"><span class="stat-label">Cost per person</span><span class="stat-value" id="rtc-perperson">$0.00</span></div>
+<div class="stat"><span class="stat-label">Fuel cost</span><span class="stat-value" id="rtc-fuelcost">$0.00</span></div>
+</div>
+<table class="data-table">
+<thead><tr><th>Category</th><th>Calculation</th><th>Amount</th></tr></thead>
+<tbody id="rtc-breakdown"></tbody>
+</table>
+<p class="file-info" id="rtc-formula"></p>
+</div>
+<div class="row" id="rtc-actions" hidden>
+<button class="btn" type="button" data-copy="#rtc-result">Copy Result</button>
+<button class="btn" type="button" data-download="#rtc-result" data-filename="road-trip-cost.txt">Download Result</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter the total driving distance, your fuel efficiency and the fuel price.</li>
+<li>Add tolls and parking, food per day, stay cost per night and the number of nights.</li>
+<li>Enter the number of travellers to split the cost.</li>
+<li>Click <strong>Calculate Trip Cost</strong> to see the full breakdown and the cost per person.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is fuel cost worked out?</h3><p>Fuel needed is distance x efficiency / 100 (litres), multiplied by the price per litre. For example, 600 km at 8 L/100km uses 48 litres.</p></div>
+<div class="faq-item"><h3>Is food cost per person or for the group?</h3><p>Enter food per day for the whole group. The calculator divides the final total by the number of travellers to give cost per person.</p></div>
+<div class="faq-item"><h3>What if we camp or stay with friends?</h3><p>Just enter 0 for stay cost per night or 0 nights, and the stay cost drops out of the total.</p></div>
+<div class="faq-item"><h3>Does it include the return journey?</h3><p>Enter the total distance for the whole trip, including the return leg, so all fuel is counted.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="fuel-cost-calculator.html">⛽ Fuel Cost Calculator</a>
+<a href="trip-budget-calculator.html">💰 Trip Budget Calculator</a>
+<a href="travel-packing-checklist.html">🎒 Travel Packing Checklist</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? NaN : v; }
+  function money(n) { return "$" + n.toFixed(2); }
+  function showAlert(msg) { $("rtc-alert").innerHTML = '<div class="alert alert-warn">' + msg + "</div>"; }
+  $("rtc-calc").addEventListener("click", function () {
+    var dist = num("rtc-distance"), eff = num("rtc-eff"), price = num("rtc-price"),
+        tolls = num("rtc-tolls"), food = num("rtc-food"), days = num("rtc-days"),
+        stay = num("rtc-stay"), nights = num("rtc-nights"), travellers = num("rtc-travellers");
+    if (isNaN(dist) || dist <= 0) { showAlert("Please enter a valid distance greater than 0."); return; }
+    if (isNaN(eff) || eff <= 0) { showAlert("Please enter a valid fuel efficiency greater than 0."); return; }
+    if (isNaN(price) || price < 0) { showAlert("Please enter a valid fuel price (0 or more)."); return; }
+    if (isNaN(days) || days < 1) { showAlert("Please enter a valid number of trip days (at least 1)."); return; }
+    if (isNaN(travellers) || travellers < 1) { showAlert("Please enter at least 1 traveller."); return; }
+    var others = [tolls, food, stay, nights];
+    for (var i = 0; i < others.length; i++) {
+      if (isNaN(others[i]) || others[i] < 0) { showAlert("Please enter valid values (0 or more) in every field."); return; }
+    }
+    $("rtc-alert").innerHTML = "";
+    var fuelLitres = dist * eff / 100;
+    var fuelCost = fuelLitres * price;
+    var foodTotal = food * days, stayTotal = stay * nights;
+    var total = fuelCost + tolls + foodTotal + stayTotal;
+    var perPerson = total / travellers;
+    $("rtc-total").textContent = money(total);
+    $("rtc-perperson").textContent = money(perPerson);
+    $("rtc-fuelcost").textContent = money(fuelCost);
+    var rows = [
+      ["Fuel", dist + " km x " + eff + " L/100km = " + fuelLitres.toFixed(1) + " L", money(fuelCost)],
+      ["Tolls & parking", "Total", money(tolls)],
+      ["Food", money(food) + " x " + days + " days", money(foodTotal)],
+      ["Stays", money(stay) + " x " + nights + " nights", money(stayTotal)],
+      ["Total trip cost", "", money(total)],
+      ["Cost per person (" + travellers + " travellers)", "Total / " + travellers, money(perPerson)]
+    ];
+    var html = "";
+    rows.forEach(function (r) { html += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; });
+    $("rtc-breakdown").innerHTML = html;
+    $("rtc-formula").textContent = "Formula: fuel = distance x efficiency / 100 x price per litre. Total = fuel + tolls + (food per day x days) + (stay per night x nights). Cost per person = total / travellers.";
+    $("rtc-result").hidden = false;
+    $("rtc-actions").hidden = false;
+  });
+  $("rtc-reset").addEventListener("click", function () {
+    ["rtc-distance","rtc-eff","rtc-price","rtc-tolls","rtc-food","rtc-days","rtc-stay","rtc-nights","rtc-travellers"].forEach(function (id) { $(id).value = ""; });
+    $("rtc-alert").innerHTML = "";
+    $("rtc-result").hidden = true;
+    $("rtc-actions").hidden = true;
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

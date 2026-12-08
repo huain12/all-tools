@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- REPLACE: keep title 20-70 chars, description 100-170 chars -->
+<title>Study Timetable Planner – Plan Your Study Week</title>
+<meta name="description" content="Create a free weekly study timetable in minutes. Add your subjects, set study hours, and download your plan to stay on track.">
+<meta name="keywords" content="study timetable planner, study schedule maker, exam timetable planner">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/study-timetable-planner.html">
+<meta property="og:title" content="Study Timetable Planner – Plan Your Study Week">
+<meta property="og:description" content="Create a free weekly study timetable in minutes. Add your subjects, set study hours, and download your plan to stay on track.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/study-timetable-planner.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Study Timetable Planner – Plan Your Study Week">
+<meta name="twitter:description" content="Create a free weekly study timetable in minutes. Add your subjects, set study hours, and download your plan to stay on track.">
+<!-- ath-tool meta: used by js/main.js for Recently Used Tools (content = tool name, data-href = site-root-relative URL) -->
+<meta name="ath-tool" content="Study Timetable Planner" data-href="/all-tools/tools/study-timetable-planner.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Study Timetable Planner",
+  "url": "https://huain12.github.io/all-tools/tools/study-timetable-planner.html",
+  "applicationCategory": "Education",
+  "operatingSystem": "Any",
+  "description": "Create a free weekly study timetable in minutes. Add your subjects, set study hours, and download your plan to stay on track.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Education Tools", "item": "https://huain12.github.io/all-tools/categories/education-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Study Timetable Planner", "item": "https://huain12.github.io/all-tools/tools/study-timetable-planner.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/education-tools.html">Education Tools</a> &raquo; Study Timetable Planner</nav>
+<h1>Study Timetable Planner</h1>
+<p class="page-intro">Build a weekly study timetable for your subjects and exams. Add each study session with its day and time, see your whole week at a glance, and download the plan as a text file.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+
+<div class="row" style="align-items:flex-end">
+<div class="field"><label for="stt-subject">Subject</label>
+<input type="text" id="stt-subject" placeholder="e.g. Maths"></div>
+<div class="field"><label for="stt-day">Day</label>
+<select id="stt-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+<div class="field"><label for="stt-start">Start time</label>
+<input type="time" id="stt-start" value="09:00"></div>
+<div class="field"><label for="stt-end">End time</label>
+<input type="time" id="stt-end" value="10:30"></div>
+<div class="field"><button class="btn btn-primary" id="stt-add" type="button">Add Session</button></div>
+</div>
+<div id="stt-msg"></div>
+<div id="stt-table-wrap"></div>
+<pre class="output" id="stt-plan">No study sessions added yet. Add a subject, day and time above to build your weekly timetable.</pre>
+<div class="row" style="margin-top:6px">
+<button class="btn btn-secondary" id="stt-clear" type="button">Clear Timetable</button>
+<button class="btn btn-secondary" type="button" data-copy="#stt-plan">Copy Plan</button>
+<button class="btn btn-primary" type="button" data-download="#stt-plan" data-filename="study-timetable.txt">Download Plan (.txt)</button>
+</div>
+<p class="note">Sessions are sorted by start time within each day. The downloaded text file lists every session day by day, so you can print it or keep it on your phone.</p>
+
+</div>
+<h2>How it works</h2>
+<ol class="steps"><li>Type a subject, pick the day of the week, and set the start and end time for the session.</li><li>Click Add Session — your session appears in the weekly table, sorted by time.</li><li>Repeat for every subject and study block in your week.</li><li>Check the total weekly study time shown under the table.</li><li>Click Download Plan (.txt) to save your timetable, or Copy Plan to paste it anywhere.</li></ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How do I remove a session?</h3><p>Click the small x button next to the session in the weekly table. To start over, use Clear Timetable.</p></div><div class="faq-item"><h3>Can I add two sessions for the same subject on one day?</h3><p>Yes — add as many sessions as you like. Sessions on the same day are sorted by start time.</p></div><div class="faq-item"><h3>What format is the downloaded plan?</h3><p>A plain text (.txt) file listing every session day by day, plus your total weekly study time. It opens in any text editor and prints cleanly.</p></div><div class="faq-item"><h3>Is my timetable saved on this site?</h3><p>No. Your timetable stays in your browser while the page is open and is not uploaded anywhere. Download the plan to keep it.</p></div>
+<h2>Related tools</h2>
+<div class="related"><a href="flashcard-study-tool.html">🃏 Flashcard Study Tool</a><a href="grade-calculator.html">📝 Grade Calculator</a><a href="final-exam-marks-calculator.html">🎯 Final Exam Marks Calculator</a></div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+
+var sttSessions = [
+  { subject: "Maths", day: "Monday", start: "09:00", end: "10:30" },
+  { subject: "English", day: "Monday", start: "11:00", end: "12:00" },
+  { subject: "Science", day: "Wednesday", start: "09:00", end: "10:30" },
+  { subject: "History", day: "Friday", start: "16:00", end: "17:00" }
+];
+var sttDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+var sttMsg = document.getElementById("stt-msg");
+function sttRender() {
+  var wrap = document.getElementById("stt-table-wrap");
+  var totalMins = 0;
+  sttSessions.forEach(function (s) {
+    var a = s.start.split(":"), b = s.end.split(":");
+    totalMins += (parseInt(b[0], 10) * 60 + parseInt(b[1], 10)) - (parseInt(a[0], 10) * 60 + parseInt(a[1], 10));
+  });
+  var table = '<table class="data-table"><thead><tr>' + sttDays.map(function (d) { return "<th>" + d.slice(0, 3) + "</th>"; }).join("") + "</tr></thead><tbody><tr>" +
+    sttDays.map(function (d) {
+      var list = sttSessions.filter(function (s) { return s.day === d; })
+        .sort(function (x, y) { return x.start.localeCompare(y.start); });
+      return "<td>" + (list.length ? list.map(function (s) {
+        return "<strong>" + s.start + "&ndash;" + s.end + "</strong><br>" + s.subject.replace(/</g, "&lt;") +
+          ' <button class="btn btn-secondary btn-small stt-remove" type="button" data-idx="' + sttSessions.indexOf(s) + '" aria-label="Remove session">x</button>';
+      }).join("<br><br>") : "&mdash;") + "</td>";
+    }).join("") + "</tr></tbody></table>";
+  wrap.innerHTML = table;
+  var lines = ["MY WEEKLY STUDY TIMETABLE", "===========================", ""];
+  sttDays.forEach(function (d) {
+    var list = sttSessions.filter(function (s) { return s.day === d; })
+      .sort(function (x, y) { return x.start.localeCompare(y.start); });
+    lines.push(d + ":");
+    if (!list.length) { lines.push("  (no sessions)"); }
+    list.forEach(function (s) { lines.push("  " + s.start + " - " + s.end + "  " + s.subject); });
+    lines.push("");
+  });
+  lines.push("Total study time per week: " + Math.floor(totalMins / 60) + "h " + (totalMins % 60) + "m (" + sttSessions.length + " sessions)");
+  document.getElementById("stt-plan").textContent = lines.join("\n");
+}
+document.getElementById("stt-add").addEventListener("click", function () {
+  var subject = document.getElementById("stt-subject").value.trim();
+  var day = document.getElementById("stt-day").value;
+  var start = document.getElementById("stt-start").value;
+  var end = document.getElementById("stt-end").value;
+  if (!subject) {
+    sttMsg.innerHTML = '<div class="alert alert-warn">Please enter a subject name.</div>';
+    return;
+  }
+  if (!start || !end || end <= start) {
+    sttMsg.innerHTML = '<div class="alert alert-warn">Please pick a start and end time, with the end time after the start time.</div>';
+    return;
+  }
+  sttSessions.push({ subject: subject, day: day, start: start, end: end });
+  document.getElementById("stt-subject").value = "";
+  sttMsg.innerHTML = "";
+  sttRender();
+});
+document.getElementById("stt-table-wrap").addEventListener("click", function (e) {
+  var btn = e.target.closest(".stt-remove");
+  if (!btn) return;
+  sttSessions.splice(parseInt(btn.getAttribute("data-idx"), 10), 1);
+  sttRender();
+});
+document.getElementById("stt-clear").addEventListener("click", function () {
+  sttSessions = [];
+  sttRender();
+  document.getElementById("stt-plan").textContent = "No study sessions added yet. Add a subject, day and time above to build your weekly timetable.";
+});
+sttRender();
+
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

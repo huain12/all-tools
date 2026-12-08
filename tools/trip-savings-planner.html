@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trip Savings Planner – Save for Your Next Trip</title>
+<meta name="description" content="Plan your trip savings for free. Enter your trip cost and date to find out how much you need to save each month to get there.">
+<meta name="keywords" content="trip savings planner, vacation savings calculator, travel savings plan">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/trip-savings-planner.html">
+<meta property="og:title" content="Trip Savings Planner – Save for Your Next Trip">
+<meta property="og:description" content="Plan your trip savings for free. Enter your trip cost and date to find out how much you need to save each month to get there.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/trip-savings-planner.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Trip Savings Planner – Save for Your Next Trip">
+<meta name="twitter:description" content="Plan your trip savings for free. Enter your trip cost and date to find out how much you need to save each month to get there.">
+<meta name="ath-tool" content="Trip Savings Planner" data-href="/all-tools/tools/trip-savings-planner.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Trip Savings Planner",
+  "url": "https://huain12.github.io/all-tools/tools/trip-savings-planner.html",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "description": "Plan your trip savings for free. Enter your trip cost and date to find out how much you need to save each month to get there.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Travel Tools", "item": "https://huain12.github.io/all-tools/categories/travel-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Trip Savings Planner", "item": "https://huain12.github.io/all-tools/tools/trip-savings-planner.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/travel-tools.html">Travel Tools</a> &raquo; Trip Savings Planner</nav>
+<h1>Trip Savings Planner</h1>
+<p class="page-intro">Plan how much to save each month for your next trip. Enter your trip cost and travel date to find out your monthly and weekly saving target.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="tsp-cost">Total trip cost ($)</label><input id="tsp-cost" type="number" min="0" step="0.01" value="1200" placeholder="e.g. 1200"></div>
+<div class="field"><label for="tsp-date">Trip date</label><input id="tsp-date" type="date"></div>
+<div class="field"><label for="tsp-saved">Already saved ($)</label><input id="tsp-saved" type="number" min="0" step="0.01" value="0" placeholder="e.g. 200"></div>
+<div class="field"><label for="tsp-income">Monthly income ($) — optional</label><input id="tsp-income" type="number" min="0" step="0.01" placeholder="e.g. 2000"></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="tsp-calc" type="button">Plan My Savings</button>
+<button class="btn btn-secondary" id="tsp-reset" type="button">Reset</button>
+</div>
+<div id="tsp-alert"></div>
+<div id="tsp-result" class="output" hidden>
+<div class="stat-grid">
+<div class="stat"><span class="stat-label">Months left</span><span class="stat-value" id="tsp-months">0</span></div>
+<div class="stat"><span class="stat-label">Save per month</span><span class="stat-value" id="tsp-monthly">$0.00</span></div>
+<div class="stat"><span class="stat-label">Save per week</span><span class="stat-value" id="tsp-weekly">$0.00</span></div>
+</div>
+<table class="data-table">
+<thead><tr><th>Item</th><th>Amount</th></tr></thead>
+<tbody id="tsp-breakdown"></tbody>
+</table>
+<p class="file-info" id="tsp-formula"></p>
+</div>
+<div class="row" id="tsp-actions" hidden>
+<button class="btn" type="button" data-copy="#tsp-result">Copy Result</button>
+<button class="btn" type="button" data-download="#tsp-result" data-filename="trip-savings-plan.txt">Download Result</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter the total cost of your trip and the date you plan to travel.</li>
+<li>Add how much you have already saved (0 if you are starting from scratch).</li>
+<li>Optionally enter your monthly income to check if the saving target is realistic.</li>
+<li>Click <strong>Plan My Savings</strong> to see months left, your monthly target and the weekly equivalent.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How are months left calculated?</h3><p>From today to your trip date, counted in calendar months. A trip 6 months away gives 6.0 months.</p></div>
+<div class="faq-item"><h3>What if my trip date is in the past?</h3><p>The planner warns you and will not calculate — pick a future date to plan your savings.</p></div>
+<div class="faq-item"><h3>What does the income warning mean?</h3><p>If the monthly saving needed is more than half of your monthly income, the plan is probably unrealistic. Try a later trip date or a lower trip cost.</p></div>
+<div class="faq-item"><h3>What if I have already saved the full amount?</h3><p>Then your monthly target is $0 — you are ready to travel. The planner will tell you so.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="trip-budget-calculator.html">💰 Trip Budget Calculator</a>
+<a href="travel-expense-splitter.html">🤝 Travel Expense Splitter</a>
+<a href="savings-goal-calculator.html">🎯 Savings Goal Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? NaN : v; }
+  function money(n) { return "$" + n.toFixed(2); }
+  function showAlert(msg) { $("tsp-alert").innerHTML = '<div class="alert alert-warn">' + msg + "</div>"; }
+  (function () {
+    var d = new Date();
+    d.setMonth(d.getMonth() + 6);
+    $("tsp-date").value = d.toISOString().slice(0, 10);
+  })();
+  $("tsp-calc").addEventListener("click", function () {
+    var cost = num("tsp-cost"), saved = num("tsp-saved"), income = num("tsp-income");
+    var dateVal = $("tsp-date").value;
+    if (isNaN(cost) || cost <= 0) { showAlert("Please enter a valid trip cost greater than 0."); return; }
+    if (isNaN(saved) || saved < 0) { showAlert("Please enter a valid amount already saved (0 or more)."); return; }
+    if (!dateVal) { showAlert("Please pick your trip date."); return; }
+    var tripDate = new Date(dateVal + "T00:00:00");
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (tripDate <= today) { showAlert("Your trip date is in the past (or today). Please pick a future date."); return; }
+    var daysLeft = Math.ceil((tripDate - today) / 86400000);
+    var monthsLeft = (tripDate.getFullYear() - today.getFullYear()) * 12 + (tripDate.getMonth() - today.getMonth()) + (tripDate.getDate() - today.getDate()) / 30.44;
+    var stillNeeded = Math.max(0, cost - saved);
+    var monthly = stillNeeded / monthsLeft;
+    var weekly = monthly * 12 / 52;
+    $("tsp-alert").innerHTML = "";
+    $("tsp-months").textContent = monthsLeft.toFixed(1) + " (" + daysLeft + " days)";
+    $("tsp-monthly").textContent = money(monthly);
+    $("tsp-weekly").textContent = money(weekly);
+    var rows = [
+      ["Total trip cost", money(cost)],
+      ["Already saved", money(saved)],
+      ["Still to save", money(stillNeeded)],
+      ["Months left", monthsLeft.toFixed(1)],
+      ["Save per month", money(monthly)],
+      ["Save per week", money(weekly)]
+    ];
+    var html = "";
+    rows.forEach(function (r) { html += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+    $("tsp-breakdown").innerHTML = html;
+    $("tsp-formula").textContent = "Formula: months left = calendar months from today to your trip date. Monthly saving = (trip cost - already saved) / months left. Weekly saving = monthly x 12 / 52.";
+    $("tsp-result").hidden = false;
+    $("tsp-actions").hidden = false;
+    if (stillNeeded === 0) {
+      $("tsp-alert").innerHTML = '<div class="alert alert-ok">You have already saved the full trip cost — you are ready to travel!</div>';
+    } else if (!isNaN(income) && income > 0 && monthly > income * 0.5) {
+      $("tsp-alert").innerHTML = '<div class="alert alert-warn">Warning: saving ' + money(monthly) + " per month is more than 50% of your monthly income (" + money(income) + "). Consider a later trip date or a lower trip cost.</div>";
+    }
+  });
+  $("tsp-reset").addEventListener("click", function () {
+    ["tsp-cost","tsp-date","tsp-saved","tsp-income"].forEach(function (id) { $(id).value = ""; });
+    $("tsp-alert").innerHTML = "";
+    $("tsp-result").hidden = true;
+    $("tsp-actions").hidden = true;
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

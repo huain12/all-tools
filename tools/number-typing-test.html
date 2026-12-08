@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Typing Test – Test Number Typing Speed</title>
+<meta name="description" content="Test your number typing speed for free. Type number sequences against the clock and get your speed and accuracy score.">
+<meta name="keywords" content="number typing test, numeric typing test, number pad typing test">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/number-typing-test.html">
+<meta property="og:title" content="Number Typing Test – Test Number Typing Speed">
+<meta property="og:description" content="Test your number typing speed for free. Type number sequences against the clock and get your speed and accuracy score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/number-typing-test.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Number Typing Test – Test Number Typing Speed">
+<meta name="twitter:description" content="Test your number typing speed for free. Type number sequences against the clock and get your speed and accuracy score.">
+<meta name="ath-tool" content="Number Typing Test" data-href="/all-tools/tools/number-typing-test.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Number Typing Test",
+  "url": "https://huain12.github.io/all-tools/tools/number-typing-test.html",
+  "applicationCategory": "Utilities",
+  "operatingSystem": "Any",
+  "description": "Test your number typing speed for free. Type number sequences against the clock and get your speed and accuracy score.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Typing Tools", "item": "https://huain12.github.io/all-tools/categories/typing-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Number Typing Test", "item": "https://huain12.github.io/all-tools/tools/number-typing-test.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/typing-tools.html">Typing Tools</a> &raquo; Number Typing Test</nav>
+<h1>Number Typing Test</h1>
+<p class="page-intro">Test how fast you type numbers and symbols. Type phone numbers, years, decimals and prices against a 60-second clock.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="row" style="align-items:center">
+<div class="field" style="margin-bottom:0"><label>Time left</label><div class="output" id="num-time" style="min-height:0;font-weight:700;font-size:1.2rem">60s</div></div>
+<div class="field" style="margin-bottom:0"><label>Live numbers / min</label><div class="output" id="num-live-npm" style="min-height:0;font-weight:700;font-size:1.2rem">0</div></div>
+<div class="field" style="margin-bottom:0"><label>Live accuracy</label><div class="output" id="num-live-acc" style="min-height:0;font-weight:700;font-size:1.2rem">100%</div></div>
+</div>
+<div class="typing-box" id="num-box" tabindex="0" role="textbox" aria-label="Number passage. Click here and start typing."></div>
+<input type="text" id="num-hidden" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+<p class="note">Click the passage, then start typing. The 60-second timer starts on your first keystroke. Later lines add decimals, commas and $ signs.</p>
+<div class="row">
+<button class="btn btn-primary" id="num-start" type="button">Start</button>
+<button class="btn btn-secondary" id="num-restart" type="button">Restart</button>
+<button class="btn btn-secondary" id="num-new" type="button">New numbers</button>
+</div>
+<div id="num-results" class="hidden">
+<h3>Your results</h3>
+<div class="stat-grid">
+<div class="stat"><span class="num" id="num-npm">0</span><span class="lbl">Numbers per minute</span></div>
+<div class="stat"><span class="num" id="num-acc">0%</span><span class="lbl">Accuracy</span></div>
+<div class="stat"><span class="num" id="num-correct">0</span><span class="lbl">Correct characters</span></div>
+<div class="stat"><span class="num" id="num-wrong">0</span><span class="lbl">Incorrect characters</span></div>
+</div>
+<p class="note" id="num-note"></p>
+</div>
+<div id="num-msg" class="alert alert-ok hidden"></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Click the number passage, then click Start — or just start typing; the timer begins on your first keystroke.</li>
+<li>Type every digit, dash, dot, comma and $ sign exactly as shown. Correct characters turn green, mistakes turn red.</li>
+<li>Press Backspace to fix a mistake; the cursor moves back and the character is un-marked.</li>
+<li>When the 60 seconds end, or you finish all the lines, your numbers-per-minute and accuracy appear below.</li>
+<li>Click New numbers for a fresh random set, or Restart to try the same set again.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How are numbers per minute calculated?</h3><p>Numbers per minute is correct characters typed divided by minutes — the same idea as WPM, but counted in characters (digits and symbols) instead of words.</p></div>
+<div class="faq-item"><h3>What kinds of numbers appear?</h3><p>Phone-style numbers, years, decimals, amounts with commas, and prices with $ signs. The later lines are harder because they mix digits with symbols.</p></div>
+<div class="faq-item"><h3>Should I use the number pad?</h3><p>If your keyboard has one, yes — this test is a good way to build number-pad speed. Laptop users can use the top number row instead.</p></div>
+<div class="faq-item"><h3>Does Backspace count against me?</h3><p>No. Backspace moves the cursor back and clears the mark, so a corrected character is scored on the new keystroke.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="typing-accuracy-test.html">🎯 Typing Accuracy Test</a>
+<a href="typing-speed-test.html">⌨️ Typing Speed Test</a>
+<a href="keyboard-practice-tool.html">🎹 Keyboard Practice Tool</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function digits(n) { var s = ""; for (var i = 0; i < n; i++) s += rnd(10); return s; }
+  function phone() { return digits(3) + "-" + digits(3) + "-" + digits(4); }
+  function price() { return "$" + (1 + rnd(900)) + "." + String(rnd(100)).padStart(2, "0"); }
+  function amount() { return (1 + rnd(9)) + "," + digits(3) + "." + String(rnd(100)).padStart(2, "0"); }
+  function makePassage() {
+    var lines = [];
+    lines.push(phone() + "  " + phone() + "  " + phone());
+    lines.push((1990 + rnd(35)) + "  " + (2000 + rnd(26)) + "  " + digits(4) + "  " + digits(5));
+    lines.push((rnd(90) + 10) + "." + digits(2) + "  " + (rnd(90) + 10) + "." + digits(2) + "  " + price() + "  " + price());
+    lines.push("$" + amount() + "  $" + amount() + "  " + phone() + "  " + (rnd(900) + 100) + "," + digits(3));
+    return lines.join("  ");
+  }
+  var FIXED = "555-014-2837  800-555-0199  2024  1998  37.50  12.99  $49.99  $1,299.00  312-555-0176  845,210";
+  var box = document.getElementById("num-box");
+  var hidden = document.getElementById("num-hidden");
+  var passage = FIXED;
+  var pos = 0, correct = 0, wrong = 0, started = false, finished = false;
+  var startTime = 0, remaining = 60, timer = null, marks = [];
+  function render() {
+    box.innerHTML = "";
+    for (var i = 0; i < passage.length; i++) {
+      var s = document.createElement("span");
+      s.textContent = passage[i];
+      if (marks[i] === true) s.className = "ok";
+      else if (marks[i] === false) s.className = "bad";
+      else if (i === pos && !finished) s.className = "current";
+      box.appendChild(s);
+    }
+  }
+  function npm() {
+    if (!started) return 0;
+    var mins = Math.max((Date.now() - startTime) / 60000, 1 / 60);
+    return Math.round(correct / mins);
+  }
+  function updateLive() {
+    var typed = correct + wrong;
+    document.getElementById("num-time").textContent = remaining + "s";
+    document.getElementById("num-live-npm").textContent = npm();
+    document.getElementById("num-live-acc").textContent = (typed ? Math.round(correct / typed * 100) : 100) + "%";
+  }
+  function finish(reason) {
+    if (finished) return;
+    finished = true;
+    if (timer) { clearInterval(timer); timer = null; }
+    var typed = correct + wrong;
+    var acc = typed ? Math.round(correct / typed * 100) : 100;
+    document.getElementById("num-npm").textContent = npm();
+    document.getElementById("num-acc").textContent = acc + "%";
+    document.getElementById("num-correct").textContent = correct;
+    document.getElementById("num-wrong").textContent = wrong;
+    document.getElementById("num-note").textContent = reason === "done" ? "You finished all the number lines before time ran out." : "Time is up. You typed " + typed + " of " + passage.length + " characters.";
+    document.getElementById("num-results").classList.remove("hidden");
+    var m = document.getElementById("num-msg");
+    m.textContent = "Test finished: " + npm() + " numbers per minute at " + acc + "% accuracy.";
+    m.classList.remove("hidden");
+    render();
+  }
+  function reset(newPassage) {
+    if (newPassage) passage = newPassage;
+    pos = 0; correct = 0; wrong = 0; started = false; finished = false; remaining = 60; marks = [];
+    if (timer) { clearInterval(timer); timer = null; }
+    document.getElementById("num-results").classList.add("hidden");
+    document.getElementById("num-msg").classList.add("hidden");
+    render(); updateLive();
+  }
+  function startTimer() {
+    started = true; startTime = Date.now(); remaining = 60;
+    timer = setInterval(function () {
+      remaining = 60 - Math.floor((Date.now() - startTime) / 1000);
+      if (remaining <= 0) { remaining = 0; updateLive(); finish("time"); return; }
+      updateLive();
+    }, 250);
+  }
+  hidden.addEventListener("keydown", function (e) {
+    if (finished) return;
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      if (pos > 0) { pos--; if (marks[pos] === true) correct--; else if (marks[pos] === false) wrong--; marks[pos] = undefined; render(); updateLive(); }
+      return;
+    }
+    if (e.key.length !== 1) return;
+    if (!started) startTimer();
+    if (pos >= passage.length) return;
+    var ok = e.key === passage[pos];
+    marks[pos] = ok; if (ok) correct++; else wrong++;
+    pos++; render(); updateLive();
+    if (pos >= passage.length) finish("done");
+  });
+  box.addEventListener("click", function () { hidden.focus(); });
+  document.getElementById("num-start").addEventListener("click", function () { hidden.focus(); });
+  document.getElementById("num-restart").addEventListener("click", function () { reset(); hidden.focus(); });
+  document.getElementById("num-new").addEventListener("click", function () { reset(makePassage()); hidden.focus(); });
+  reset();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

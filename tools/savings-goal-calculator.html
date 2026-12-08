@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savings Goal Calculator – Reach Your Goal Faster</title>
+<meta name="description" content="Calculate your savings goal for free. Enter your target, monthly saving and interest to see how long it will take to get there.">
+<meta name="keywords" content="savings goal calculator, savings planner, how long to save calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/savings-goal-calculator.html">
+<meta property="og:title" content="Savings Goal Calculator – Reach Your Goal Faster">
+<meta property="og:description" content="Calculate your savings goal for free. Enter your target, monthly saving and interest to see how long it will take to get there.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/savings-goal-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Savings Goal Calculator – Reach Your Goal Faster">
+<meta name="twitter:description" content="Calculate your savings goal for free. Enter your target, monthly saving and interest to see how long it will take to get there.">
+<meta name="ath-tool" content="Savings Goal Calculator" data-href="/all-tools/tools/savings-goal-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Savings Goal Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/savings-goal-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate your savings goal for free. Enter your target, monthly saving and interest to see how long it will take to get there.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Finance Tools", "item": "https://huain12.github.io/all-tools/categories/finance-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Savings Goal Calculator", "item": "https://huain12.github.io/all-tools/tools/savings-goal-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/finance-tools.html">Finance Tools</a> &raquo; Savings Goal Calculator</nav>
+<h1>Savings Goal Calculator</h1>
+<p class="page-intro">How long will it take to reach your savings goal? Enter your target amount, what you have saved so far, your monthly contribution and the interest rate to find out.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field">
+<label for="svg-target">Target amount</label>
+<input type="number" id="svg-target" min="0" step="0.01" placeholder="e.g. 10000">
+</div>
+<div class="field">
+<label for="svg-current">Current savings</label>
+<input type="number" id="svg-current" min="0" step="0.01" placeholder="e.g. 1000">
+</div>
+<div class="field">
+<label for="svg-monthly">Monthly contribution</label>
+<input type="number" id="svg-monthly" min="0" step="0.01" placeholder="e.g. 200">
+</div>
+<div class="field">
+<label for="svg-rate">Annual interest rate (%) <span class="hint">— 0 if none</span></label>
+<input type="number" id="svg-rate" min="0" step="0.01" placeholder="e.g. 4">
+</div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="svg-calc" type="button">Calculate time to goal</button>
+<button class="btn btn-secondary" id="svg-reset" type="button">Reset</button>
+</div>
+<div id="svg-error" class="alert alert-warn hidden" role="alert"></div>
+<div id="svg-results" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="svg-stat-months">0</span><span class="lbl">Months needed</span></div>
+<div class="stat"><span class="num" id="svg-stat-years">0</span><span class="lbl">Years (approx.)</span></div>
+<div class="stat"><span class="num" id="svg-stat-contrib">$0.00</span><span class="lbl">Total contributed</span></div>
+<div class="stat"><span class="num" id="svg-stat-interest">$0.00</span><span class="lbl">Interest earned</span></div>
+</div>
+<div id="svg-note"></div>
+<div class="output" id="svg-summary"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn btn-secondary btn-small" type="button" data-copy="#svg-summary">Copy summary</button>
+<button class="btn btn-secondary btn-small" type="button" data-download="#svg-summary" data-filename="savings-goal-summary.txt">Download summary</button>
+</div>
+</div>
+<h3>Formula and assumptions</h3>
+<p class="note">Interest compounds monthly. Monthly rate i = annual rate &divide; 12 &divide; 100.<br>
+With no interest, months = (Target &minus; Current savings) &divide; Monthly contribution.<br>
+With interest, the months needed are solved from the future-value formula:<br>
+Target = Current &times; (1 + i)^n + Monthly &times; ((1 + i)^n &minus; 1) &divide; i, solved for n using logarithms.<br>
+Assumptions: you contribute the same amount at the end of every month, the interest rate stays fixed, and no money is withdrawn. The final month may need a smaller contribution to land exactly on the target.</p>
+<p class="note">Results are estimates for planning only, not financial advice.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter the amount you want to save (your target).</li>
+<li>Enter what you have already saved and how much you can add each month.</li>
+<li>Enter the annual interest rate your savings earn, or 0 if there is none.</li>
+<li>Click "Calculate time to goal" to see the months needed, your total contributions and the interest earned.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What if I already have more than my target?</h3><p>Then you have already reached your goal — the calculator will show 0 months needed.</p></div>
+<div class="faq-item"><h3>What if my monthly contribution is 0?</h3><p>The calculator only works from interest on your current savings. If the interest alone can never reach the target, it will tell you the goal cannot be reached this way.</p></div>
+<div class="faq-item"><h3>Does a higher interest rate make a big difference?</h3><p>Yes, over a long time. Even a few percent extra per year adds up through monthly compounding, so it is worth comparing savings accounts.</p></div>
+<div class="faq-item"><h3>Is the interest rate guaranteed?</h3><p>No. Rates can change, and this calculator assumes the rate you enter stays fixed for the whole period.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+<a href="monthly-budget-planner.html">Monthly Budget Planner</a>
+<a href="trip-savings-planner.html">Trip Savings Planner</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function money(n) { return "$" + n.toFixed(2); }
+  function showError(msg) {
+    var e = document.getElementById("svg-error");
+    e.textContent = msg;
+    e.classList.remove("hidden");
+    document.getElementById("svg-results").classList.add("hidden");
+  }
+  document.getElementById("svg-calc").addEventListener("click", function () {
+    var target = parseFloat(document.getElementById("svg-target").value);
+    var current = parseFloat(document.getElementById("svg-current").value);
+    var monthly = parseFloat(document.getElementById("svg-monthly").value);
+    var rate = parseFloat(document.getElementById("svg-rate").value);
+    if (isNaN(target) || target <= 0) { showError("Please enter a valid target amount greater than 0."); return; }
+    if (isNaN(current) || current < 0) { showError("Please enter valid current savings (0 or more)."); return; }
+    if (isNaN(monthly) || monthly < 0) { showError("Please enter a valid monthly contribution (0 or more)."); return; }
+    if (isNaN(rate) || rate < 0) { showError("Please enter a valid annual interest rate (0 or more)."); return; }
+    if (current >= target) {
+      document.getElementById("svg-error").classList.add("hidden");
+      document.getElementById("svg-stat-months").textContent = "0";
+      document.getElementById("svg-stat-years").textContent = "0";
+      document.getElementById("svg-stat-contrib").textContent = money(0);
+      document.getElementById("svg-stat-interest").textContent = money(0);
+      document.getElementById("svg-note").innerHTML = '<div class="alert alert-ok">You have already reached your goal — your current savings cover the target.</div>';
+      document.getElementById("svg-summary").textContent = "Savings Goal Summary\nTarget: " + money(target) + "\nCurrent savings: " + money(current) + "\nMonths needed: 0 (goal already reached)\nEstimates for planning only, not financial advice.";
+      document.getElementById("svg-results").classList.remove("hidden");
+      return;
+    }
+    var i = rate / 100 / 12;
+    var months;
+    if (monthly <= 0 && i <= 0) { showError("With no monthly contribution and no interest, the goal can never be reached. Enter a monthly contribution or an interest rate."); return; }
+    if (i === 0) {
+      months = Math.ceil((target - current) / monthly);
+    } else {
+      if (monthly === 0) {
+        if (current <= 0) { showError("With no current savings and no monthly contribution, the goal can never be reached."); return; }
+        months = Math.ceil(Math.log(target / current) / Math.log(1 + i));
+      } else {
+        var x = (target + monthly / i) / (current + monthly / i);
+        months = Math.ceil(Math.log(x) / Math.log(1 + i));
+      }
+    }
+    if (!isFinite(months) || months > 1200) { showError("The goal would take more than 100 years at these settings. Try a larger monthly contribution."); return; }
+    // Simulate month by month for exact totals (contributions at end of each month).
+    var balance = current;
+    var contributed = 0;
+    var m;
+    for (m = 0; m < months; m++) {
+      balance = balance * (1 + i);
+      var need = target - balance;
+      var pay = monthly;
+      if (pay > need) pay = need;
+      if (pay < 0) pay = 0;
+      balance += pay;
+      contributed += pay;
+      if (balance >= target - 0.005) { months = m + 1; break; }
+    }
+    var interest = balance - current - contributed;
+    if (interest < 0) interest = 0;
+    var years = months / 12;
+    document.getElementById("svg-error").classList.add("hidden");
+    document.getElementById("svg-stat-months").textContent = String(months);
+    document.getElementById("svg-stat-years").textContent = years.toFixed(1);
+    document.getElementById("svg-stat-contrib").textContent = money(contributed);
+    document.getElementById("svg-stat-interest").textContent = money(interest);
+    var goalDate = new Date();
+    goalDate.setMonth(goalDate.getMonth() + months);
+    var dateStr = goalDate.toLocaleDateString("en-US", { year: "numeric", month: "long" });
+    document.getElementById("svg-note").innerHTML = '<div class="alert alert-ok">At this pace you should reach your goal around <strong>' + dateStr + '</strong>.</div>';
+    var lines = "Savings Goal Summary\n";
+    lines += "Target amount: " + money(target) + "\n";
+    lines += "Current savings: " + money(current) + "\n";
+    lines += "Monthly contribution: " + money(monthly) + "\n";
+    lines += "Annual interest rate: " + rate.toFixed(2) + "% (monthly compounding)\n";
+    lines += "Months needed: " + months + " (about " + years.toFixed(1) + " years)\n";
+    lines += "Total contributed: " + money(contributed) + "\n";
+    lines += "Interest earned: " + money(interest) + "\n";
+    lines += "Final balance: " + money(balance) + "\n";
+    lines += "Estimates for planning only, not financial advice.";
+    document.getElementById("svg-summary").textContent = lines;
+    document.getElementById("svg-results").classList.remove("hidden");
+  });
+  document.getElementById("svg-reset").addEventListener("click", function () {
+    ["svg-target", "svg-current", "svg-monthly", "svg-rate"].forEach(function (id) {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("svg-error").classList.add("hidden");
+    document.getElementById("svg-results").classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

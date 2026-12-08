@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation Generator – Make Quotes Online Free</title>
+<meta name="description" content="Generate a professional quotation online for free. Add items, prices and your business details, then download or print the quote.">
+<meta name="keywords" content="quotation generator, quote maker, free quotation template">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/quotation-generator.html">
+<meta property="og:title" content="Quotation Generator – Make Quotes Online Free">
+<meta property="og:description" content="Generate a professional quotation online for free. Add items, prices and your business details, then download or print the quote.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/quotation-generator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quotation Generator – Make Quotes Online Free">
+<meta name="twitter:description" content="Generate a professional quotation online for free. Add items, prices and your business details, then download or print the quote.">
+<meta name="ath-tool" content="Quotation Generator" data-href="/all-tools/tools/quotation-generator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Quotation Generator",
+  "url": "https://huain12.github.io/all-tools/tools/quotation-generator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "description": "Generate a professional quotation online for free. Add items, prices and your business details, then download or print the quote.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Business Tools", "item": "https://huain12.github.io/all-tools/categories/business-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Quotation Generator", "item": "https://huain12.github.io/all-tools/tools/quotation-generator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/business-tools.html">Business Tools</a> &raquo; Quotation Generator</nav>
+<h1>📋 Quotation Generator</h1>
+<p class="page-intro">Make a clean, professional quotation for your clients in minutes. Add your business details, priced items and a validity period, then print it or download it as a file — everything runs in your browser, nothing is uploaded.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="quo-biz-name">Your business name</label><input id="quo-biz-name" type="text" placeholder="e.g. Acme Studio" value="Your Business"></div>
+<div class="field"><label for="quo-biz-addr">Your business address</label><input id="quo-biz-addr" type="text" placeholder="Street, city, country" value=""></div>
+<div class="field"><label for="quo-client">Prepared for (client name)</label><input id="quo-client" type="text" placeholder="Client name" value=""></div>
+<div class="field"><label for="quo-number">Quotation number</label><input id="quo-number" type="text" value="QUO-001"></div>
+<div class="field"><label for="quo-date">Quotation date</label><input id="quo-date" type="date"></div>
+<div class="field"><label for="quo-validity">Valid for (days)</label><input id="quo-validity" type="number" min="1" step="1" value="30"></div>
+<div class="field"><label for="quo-tax">Tax (%)</label><input id="quo-tax" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="quo-currency">Currency symbol</label><input id="quo-currency" type="text" value="$" maxlength="3"></div>
+</div>
+<div class="field"><label for="quo-terms">Terms &amp; notes</label><textarea id="quo-terms" rows="2" placeholder="e.g. 50% advance payment required. Prices exclude delivery unless stated.">Prices are valid for the period shown above. 50% advance payment required to confirm the order.</textarea></div>
+<h3>Quoted items</h3>
+<table class="data-table"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead>
+<tbody id="quo-items"></tbody></table>
+<div class="row"><button class="btn" id="quo-add-item" type="button">+ Add item</button><button class="btn btn-secondary" id="quo-update" type="button">Update preview</button></div>
+<div id="quo-alert"></div>
+<div class="stat-grid">
+<div class="stat"><span>Subtotal</span><strong id="quo-subtotal">$0.00</strong></div>
+<div class="stat"><span>Tax</span><strong id="quo-tax-amount">$0.00</strong></div>
+<div class="stat"><span>Grand total</span><strong id="quo-grand-total">$0.00</strong></div>
+<div class="stat"><span>Valid until</span><strong id="quo-valid-until">—</strong></div>
+</div>
+<h3>Live preview</h3>
+<div class="invoice-box" id="quo-preview"></div>
+<div class="row">
+<button class="btn" id="quo-print" type="button">🖨️ Print quotation</button>
+<button class="btn" id="quo-download" type="button">⬇️ Download quotation (.html)</button>
+<button class="btn btn-secondary" type="button" data-copy="#quo-grand-total">Copy grand total</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter your business name and address, plus the client this quotation is for.</li>
+<li>Add the quoted items with quantity and unit price, and set the tax percentage if any.</li>
+<li>Choose how many days the quote stays valid — the "Valid until" date is calculated automatically.</li>
+<li>Add your terms and notes, then print the quotation or download it as a standalone HTML file to send to your client.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What is the difference between a quotation and an invoice?</h3><p>A quotation is a price offer you send before work starts. An invoice is a payment request you send after the work is done or the goods are delivered.</p></div>
+<div class="faq-item"><h3>Is this quotation generator free?</h3><p>Yes, it is completely free. There is no sign-up, no watermark and no limit on how many quotations you create.</p></div>
+<div class="faq-item"><h3>Is my quotation data uploaded anywhere?</h3><p>No. Everything you type stays in your own browser. Nothing is sent to a server.</p></div>
+<div class="faq-item"><h3>Can I change the validity period?</h3><p>Yes. Set the number of days in the "Valid for" field and the "Valid until" date updates automatically from the quotation date.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="invoice-generator.html">🧾 Invoice Generator</a>
+<a href="profit-margin-calculator.html">📈 Profit Margin Calculator</a>
+<a href="break-even-calculator.html">⚖️ Break-Even Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var itemsBody = document.getElementById("quo-items");
+  var alertBox = document.getElementById("quo-alert");
+  function money(n) {
+    var sym = (document.getElementById("quo-currency").value || "$").trim();
+    return sym + n.toFixed(2);
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function addRow(desc, qty, price) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><input type="text" class="quo-desc" value="' + esc(desc || "") + '" placeholder="Item description"></td>' +
+      '<td><input type="number" class="quo-qty" min="0" step="1" value="' + (qty == null ? 1 : qty) + '"></td>' +
+      '<td><input type="number" class="quo-price" min="0" step="0.01" value="' + (price == null ? "" : price) + '"></td>' +
+      '<td class="quo-amount">$0.00</td>' +
+      '<td><button type="button" class="btn btn-secondary quo-remove">✕</button></td>';
+    itemsBody.appendChild(tr);
+    tr.querySelectorAll("input").forEach(function (el) { el.addEventListener("input", update); });
+    tr.querySelector(".quo-remove").addEventListener("click", function () { tr.remove(); update(); });
+  }
+  function readItems() {
+    var rows = [], bad = false;
+    itemsBody.querySelectorAll("tr").forEach(function (tr) {
+      var desc = tr.querySelector(".quo-desc").value.trim() || "Item";
+      var qty = parseFloat(tr.querySelector(".quo-qty").value);
+      var price = parseFloat(tr.querySelector(".quo-price").value);
+      if (isNaN(qty) || isNaN(price) || qty < 0 || price < 0) { bad = true; qty = isNaN(qty) ? 0 : qty; price = isNaN(price) ? 0 : price; }
+      rows.push({ desc: desc, qty: qty, price: price, amount: qty * price });
+    });
+    return { rows: rows, bad: bad };
+  }
+  function validUntil(dateStr, days) {
+    if (!dateStr || isNaN(days) || days < 1) { return "—"; }
+    var d = new Date(dateStr + "T00:00:00");
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function update() {
+    var data = readItems();
+    var taxPct = parseFloat(document.getElementById("quo-tax").value);
+    if (isNaN(taxPct) || taxPct < 0) { taxPct = 0; }
+    var subtotal = 0;
+    data.rows.forEach(function (r) { subtotal += r.amount; });
+    var tax = subtotal * taxPct / 100;
+    var total = subtotal + tax;
+    itemsBody.querySelectorAll("tr").forEach(function (tr, i) {
+      tr.querySelector(".quo-amount").textContent = money(data.rows[i].amount);
+    });
+    document.getElementById("quo-subtotal").textContent = money(subtotal);
+    document.getElementById("quo-tax-amount").textContent = money(tax);
+    document.getElementById("quo-grand-total").textContent = money(total);
+    var date = document.getElementById("quo-date").value || new Date().toISOString().slice(0, 10);
+    var days = parseInt(document.getElementById("quo-validity").value, 10);
+    var until = validUntil(date, days);
+    document.getElementById("quo-valid-until").textContent = until;
+    alertBox.innerHTML = data.bad ? '<div class="alert alert-warn">Some quantities or prices were not valid numbers — they were treated as 0. Please check your quoted items.</div>' : "";
+    var biz = document.getElementById("quo-biz-name").value.trim() || "Your Business";
+    var bizAddr = document.getElementById("quo-biz-addr").value.trim();
+    var client = document.getElementById("quo-client").value.trim() || "Client";
+    var num = document.getElementById("quo-number").value.trim() || "QUO-001";
+    var terms = document.getElementById("quo-terms").value.trim();
+    var itemRows = data.rows.map(function (r) {
+      return "<tr><td>" + esc(r.desc) + "</td><td>" + r.qty + "</td><td>" + money(r.price) + "</td><td>" + money(r.amount) + "</td></tr>";
+    }).join("");
+    document.getElementById("quo-preview").innerHTML =
+      "<h3 style='margin:0'>" + esc(biz) + "</h3>" +
+      (bizAddr ? "<p style='margin:2px 0'>" + esc(bizAddr) + "</p>" : "") +
+      "<p style='margin:10px 0 2px'><strong>QUOTATION</strong> &nbsp; " + esc(num) + " &nbsp;•&nbsp; " + esc(date) + "</p>" +
+      "<p style='margin:2px 0'><strong>Prepared for:</strong> " + esc(client) + "</p>" +
+      "<p style='margin:2px 0'><strong>Valid until:</strong> " + esc(until) + "</p>" +
+      "<table style='width:100%;border-collapse:collapse;margin-top:10px'><thead><tr><th style='border-bottom:1px solid #ccc;text-align:left;padding:6px'>Description</th><th style='border-bottom:1px solid #ccc;text-align:left;padding:6px'>Qty</th><th style='border-bottom:1px solid #ccc;text-align:left;padding:6px'>Unit price</th><th style='border-bottom:1px solid #ccc;text-align:left;padding:6px'>Amount</th></tr></thead><tbody>" + itemRows + "</tbody></table>" +
+      "<p style='text-align:right;margin:6px 0'>Subtotal: " + money(subtotal) + "<br>Tax (" + taxPct + "%): " + money(tax) + "<br><strong>Total: " + money(total) + "</strong></p>" +
+      (terms ? "<p style='margin-top:10px;font-size:0.9rem'><strong>Terms &amp; notes:</strong> " + esc(terms) + "</p>" : "");
+  }
+  document.getElementById("quo-add-item").addEventListener("click", function () { addRow("", 1, ""); update(); });
+  document.getElementById("quo-update").addEventListener("click", update);
+  ["quo-biz-name", "quo-biz-addr", "quo-client", "quo-number", "quo-date", "quo-validity", "quo-tax", "quo-currency", "quo-terms"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", update);
+  });
+  document.getElementById("quo-print").addEventListener("click", function () { window.print(); });
+  document.getElementById("quo-download").addEventListener("click", function () {
+    var preview = document.getElementById("quo-preview").innerHTML;
+    var num = (document.getElementById("quo-number").value.trim() || "quotation").replace(/[^A-Za-z0-9_-]/g, "_");
+    var html = "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Quotation " + esc(num) + "</title>" +
+      "<style>body{font-family:Arial,sans-serif;max-width:700px;margin:40px auto;color:#16213a}table{width:100%;border-collapse:collapse}th,td{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body>" +
+      preview + "</body></html>";
+    var blob = new Blob([html], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = num + ".html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  document.getElementById("quo-date").value = new Date().toISOString().slice(0, 10);
+  addRow("Logo design package", 1, 250);
+  addRow("Business cards (500 pcs)", 2, 75);
+  update();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

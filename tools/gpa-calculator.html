@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- REPLACE: keep title 20-70 chars, description 100-170 chars -->
+<title>GPA Calculator – Calculate Your GPA Online Free</title>
+<meta name="description" content="Calculate your GPA online for free. Enter your course grades and credit hours to get your grade point average instantly, with a clear breakdown.">
+<meta name="keywords" content="gpa calculator, calculate gpa, grade point average calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/gpa-calculator.html">
+<meta property="og:title" content="GPA Calculator – Calculate Your GPA Online Free">
+<meta property="og:description" content="Calculate your GPA online for free. Enter your course grades and credit hours to get your grade point average instantly, with a clear breakdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/gpa-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GPA Calculator – Calculate Your GPA Online Free">
+<meta name="twitter:description" content="Calculate your GPA online for free. Enter your course grades and credit hours to get your grade point average instantly, with a clear breakdown.">
+<!-- ath-tool meta: used by js/main.js for Recently Used Tools (content = tool name, data-href = site-root-relative URL) -->
+<meta name="ath-tool" content="GPA Calculator" data-href="/all-tools/tools/gpa-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GPA Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/gpa-calculator.html",
+  "applicationCategory": "Education",
+  "operatingSystem": "Any",
+  "description": "Calculate your GPA online for free. Enter your course grades and credit hours to get your grade point average instantly, with a clear breakdown.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Education Tools", "item": "https://huain12.github.io/all-tools/categories/education-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "GPA Calculator", "item": "https://huain12.github.io/all-tools/tools/gpa-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/education-tools.html">Education Tools</a> &raquo; GPA Calculator</nav>
+<h1>GPA Calculator</h1>
+<p class="page-intro">Calculate your GPA from course grades and credits in seconds. Add your courses, pick each grade and enter the credit hours — your weighted GPA appears instantly with a full breakdown.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+
+<div id="gpa-rows"></div>
+<div class="row" style="margin-top:6px">
+<button class="btn btn-secondary" id="gpa-add" type="button">+ Add Course</button>
+<button class="btn btn-secondary" id="gpa-reset" type="button">Reset</button>
+<button class="btn btn-primary" id="gpa-calc" type="button">Calculate GPA</button>
+</div>
+<div id="gpa-msg"></div>
+<div id="gpa-result-wrap" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="gpa-value">&ndash;</span><span class="lbl">Your GPA</span></div>
+<div class="stat"><span class="num" id="gpa-credits">&ndash;</span><span class="lbl">Total Credits</span></div>
+<div class="stat"><span class="num" id="gpa-points">&ndash;</span><span class="lbl">Grade Points</span></div>
+</div>
+<pre class="output" id="gpa-result"></pre>
+<button class="btn btn-secondary btn-small" type="button" data-copy="#gpa-result">Copy Result</button>
+<div id="gpa-breakdown" style="margin-top:12px"></div>
+</div>
+<p class="note">4.0 scale: A+ / A = 4.0, A&minus; = 3.7, B+ = 3.3, B = 3.0, B&minus; = 2.7, C+ = 2.3, C = 2.0, C&minus; = 1.7, D+ = 1.3, D = 1.0, F = 0.0. GPA = total grade points &divide; total credit hours.</p>
+
+</div>
+<h2>How it works</h2>
+<ol class="steps"><li>Add a row for each course you took this semester.</li><li>Pick the grade you earned (A+ to F on the 4.0 scale) and enter the credit hours for that course.</li><li>Click Calculate GPA to see your weighted GPA, total credits and grade points.</li><li>Check the breakdown table to see how much each course contributed to your GPA.</li><li>Use Copy Result to save or share your GPA.</li></ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is GPA calculated?</h3><p>Your GPA is your total grade points divided by your total credit hours. Each course contributes its grade value (for example A = 4.0, B = 3.0) multiplied by its credit hours.</p></div><div class="faq-item"><h3>What is the difference between GPA and CGPA?</h3><p>GPA covers one semester or term, while CGPA is the cumulative average across all your semesters, weighted by the credits of each semester.</p></div><div class="faq-item"><h3>What grade scale does this calculator use?</h3><p>The standard 4.0 scale: A+ and A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0, B- = 2.7, C+ = 2.3, C = 2.0, C- = 1.7, D+ = 1.3, D = 1.0 and F = 0.0.</p></div><div class="faq-item"><h3>Can I add more courses?</h3><p>Yes — click + Add Course as many times as you need. You can also remove a course with its Remove button.</p></div>
+<h2>Related tools</h2>
+<div class="related"><a href="cgpa-calculator.html">🎓 CGPA Calculator</a><a href="grade-calculator.html">📝 Grade Calculator</a><a href="final-exam-marks-calculator.html">🎯 Final Exam Marks Calculator</a></div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+
+var gpaRows = document.getElementById("gpa-rows");
+var gpaMsg = document.getElementById("gpa-msg");
+function gpaRowHTML(name, credits) {
+  return '<div class="row gpa-row" style="align-items:flex-end">' +
+    '<div class="field"><label>Course name</label><input type="text" class="gpa-name" placeholder="e.g. Maths" value="' + (name || "") + '"></div>' +
+    '<div class="field"><label>Grade</label><select class="gpa-grade">' + '<option value="4.0">A+ (4.0)</option><option value="4.0">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option><option value="3.0" selected>B (3.0)</option><option value="2.7">B- (2.7)</option><option value="2.3">C+ (2.3)</option><option value="2.0">C (2.0)</option><option value="1.7">C- (1.7)</option><option value="1.3">D+ (1.3)</option><option value="1.0">D (1.0)</option><option value="0">F (0.0)</option>' + '</select></div>' +
+    '<div class="field"><label>Credit hours</label><input type="number" class="gpa-credits-in" min="0" step="0.5" placeholder="3" value="' + (credits || "") + '"></div>' +
+    '<div class="field"><button class="btn btn-secondary btn-small gpa-remove" type="button">Remove</button></div></div>';
+}
+function gpaAddRow(name, credits) {
+  var d = document.createElement("div");
+  d.innerHTML = gpaRowHTML(name, credits);
+  gpaRows.appendChild(d.firstChild);
+}
+gpaAddRow("Maths", 3); gpaAddRow("English", 3); gpaAddRow("Science", 3);
+gpaRows.addEventListener("click", function (e) {
+  if (e.target.classList.contains("gpa-remove")) {
+    if (gpaRows.querySelectorAll(".gpa-row").length <= 1) {
+      gpaMsg.innerHTML = '<div class="alert alert-warn">You need at least one course to calculate a GPA.</div>';
+      return;
+    }
+    e.target.closest(".gpa-row").remove();
+  }
+});
+document.getElementById("gpa-add").addEventListener("click", function () { gpaAddRow("", ""); });
+document.getElementById("gpa-reset").addEventListener("click", function () {
+  gpaRows.innerHTML = ""; gpaAddRow("", ""); gpaAddRow("", "");
+  document.getElementById("gpa-result-wrap").classList.add("hidden"); gpaMsg.innerHTML = "";
+});
+document.getElementById("gpa-calc").addEventListener("click", function () {
+  var rows = gpaRows.querySelectorAll(".gpa-row");
+  var totalPoints = 0, totalCredits = 0, lines = [], ok = true;
+  rows.forEach(function (r, i) {
+    var name = r.querySelector(".gpa-name").value.trim() || ("Course " + (i + 1));
+    var grade = parseFloat(r.querySelector(".gpa-grade").value);
+    var credits = parseFloat(r.querySelector(".gpa-credits-in").value);
+    if (isNaN(credits) || credits <= 0) { ok = false; return; }
+    var pts = grade * credits;
+    totalPoints += pts; totalCredits += credits;
+    lines.push({ name: name, grade: r.querySelector(".gpa-grade").selectedOptions[0].textContent.split(" ")[0], credits: credits, pts: pts });
+  });
+  if (!ok || rows.length === 0 || totalCredits <= 0) {
+    gpaMsg.innerHTML = '<div class="alert alert-warn">Please enter a credit value greater than 0 for every course.</div>';
+    document.getElementById("gpa-result-wrap").classList.add("hidden");
+    return;
+  }
+  var gpa = totalPoints / totalCredits;
+  gpaMsg.innerHTML = "";
+  document.getElementById("gpa-value").textContent = gpa.toFixed(2);
+  document.getElementById("gpa-credits").textContent = totalCredits;
+  document.getElementById("gpa-points").textContent = totalPoints.toFixed(2);
+  document.getElementById("gpa-result").textContent =
+    "Your GPA is " + gpa.toFixed(2) + " out of 4.0\nTotal credits: " + totalCredits +
+    "\nTotal grade points: " + totalPoints.toFixed(2) +
+    "\nFormula: GPA = total grade points / total credits = " + totalPoints.toFixed(2) + " / " + totalCredits + " = " + gpa.toFixed(2);
+  var table = '<table class="data-table"><thead><tr><th>Course</th><th>Grade</th><th>Credits</th><th>Grade points</th></tr></thead><tbody>' +
+    lines.map(function (l) { return "<tr><td>" + l.name.replace(/</g, "&lt;") + "</td><td>" + l.grade + "</td><td>" + l.credits + "</td><td>" + l.pts.toFixed(2) + "</td></tr>"; }).join("") +
+    "</tbody></table>";
+  document.getElementById("gpa-breakdown").innerHTML = table;
+  document.getElementById("gpa-result-wrap").classList.remove("hidden");
+});
+
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Generator – Create Professional Invoices Free</title>
+<meta name="description" content="Create a professional invoice online for free. Add your business details, items and tax, then download or print it in seconds.">
+<meta name="keywords" content="invoice generator, free invoice maker, create invoice online">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/invoice-generator.html">
+<meta property="og:title" content="Invoice Generator – Create Professional Invoices Free">
+<meta property="og:description" content="Create a professional invoice online for free. Add your business details, items and tax, then download or print it in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/invoice-generator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Invoice Generator – Create Professional Invoices Free">
+<meta name="twitter:description" content="Create a professional invoice online for free. Add your business details, items and tax, then download or print it in seconds.">
+<meta name="ath-tool" content="Invoice Generator" data-href="/all-tools/tools/invoice-generator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Invoice Generator",
+  "url": "https://huain12.github.io/all-tools/tools/invoice-generator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "description": "Create a professional invoice online for free. Add your business details, items and tax, then download or print it in seconds.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Business Tools", "item": "https://huain12.github.io/all-tools/categories/business-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Invoice Generator", "item": "https://huain12.github.io/all-tools/tools/invoice-generator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/business-tools.html">Business Tools</a> &raquo; Invoice Generator</nav>
+<h1>🧾 Invoice Generator</h1>
+<p class="page-intro">Create a professional invoice in seconds. Fill in your business and client details, add line items and tax, then print it or download it as a file — everything runs in your browser, nothing is uploaded.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="inv-biz-name">Your business name</label><input id="inv-biz-name" type="text" placeholder="e.g. Acme Studio" value="Your Business"></div>
+<div class="field"><label for="inv-biz-addr">Your business address</label><input id="inv-biz-addr" type="text" placeholder="Street, city, country" value=""></div>
+<div class="field"><label for="inv-client">Bill to (client name)</label><input id="inv-client" type="text" placeholder="Client name" value=""></div>
+<div class="field"><label for="inv-client-addr">Client address</label><input id="inv-client-addr" type="text" placeholder="Client address (optional)" value=""></div>
+<div class="field"><label for="inv-number">Invoice number</label><input id="inv-number" type="text" value="INV-001"></div>
+<div class="field"><label for="inv-date">Invoice date</label><input id="inv-date" type="date"></div>
+<div class="field"><label for="inv-tax">Tax (%)</label><input id="inv-tax" type="number" min="0" step="0.01" value="10"></div>
+<div class="field"><label for="inv-currency">Currency symbol</label><input id="inv-currency" type="text" value="$" maxlength="3"></div>
+</div>
+<h3>Line items</h3>
+<table class="data-table"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead>
+<tbody id="inv-items"></tbody></table>
+<div class="row"><button class="btn" id="inv-add-item" type="button">+ Add item</button><button class="btn btn-secondary" id="inv-update" type="button">Update preview</button></div>
+<div id="inv-alert"></div>
+<div class="stat-grid">
+<div class="stat"><span>Subtotal</span><strong id="inv-subtotal">$0.00</strong></div>
+<div class="stat"><span>Tax</span><strong id="inv-tax-amount">$0.00</strong></div>
+<div class="stat"><span>Grand total</span><strong id="inv-grand-total">$0.00</strong></div>
+</div>
+<h3>Live preview</h3>
+<div class="invoice-box" id="inv-preview"></div>
+<div class="row">
+<button class="btn" id="inv-print" type="button">🖨️ Print invoice</button>
+<button class="btn" id="inv-download" type="button">⬇️ Download invoice (.html)</button>
+<button class="btn btn-secondary" type="button" data-copy="#inv-grand-total">Copy grand total</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter your business name and address, plus the client you are billing.</li>
+<li>Add line items — a description, quantity and unit price for each product or service.</li>
+<li>Set the tax percentage. The subtotal, tax and grand total update in the live preview automatically.</li>
+<li>Print the invoice with the Print button, or download it as a standalone HTML file you can send to your client.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Is this invoice generator free?</h3><p>Yes, it is completely free. There is no sign-up, no watermark and no limit on how many invoices you create.</p></div>
+<div class="faq-item"><h3>Is my invoice data uploaded anywhere?</h3><p>No. Everything you type stays in your own browser. Nothing is sent to a server.</p></div>
+<div class="faq-item"><h3>Can I change the currency?</h3><p>Yes. Type any currency symbol (for example $, €, £ or Rs) in the currency field and the preview and totals update to use it.</p></div>
+<div class="faq-item"><h3>What format is the downloaded invoice?</h3><p>It downloads as a standalone .html file that opens in any browser, so you can view, print or save it as a PDF from your browser.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="quotation-generator.html">📋 Quotation Generator</a>
+<a href="profit-margin-calculator.html">📈 Profit Margin Calculator</a>
+<a href="inventory-value-calculator.html">📦 Inventory Value Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var itemsBody = document.getElementById("inv-items");
+  var alertBox = document.getElementById("inv-alert");
+  function money(n) {
+    var sym = (document.getElementById("inv-currency").value || "$").trim();
+    return sym + n.toFixed(2);
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function addRow(desc, qty, price) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><input type="text" class="inv-desc" value="' + esc(desc || "") + '" placeholder="Item description"></td>' +
+      '<td><input type="number" class="inv-qty" min="0" step="1" value="' + (qty == null ? 1 : qty) + '"></td>' +
+      '<td><input type="number" class="inv-price" min="0" step="0.01" value="' + (price == null ? "" : price) + '"></td>' +
+      '<td class="inv-amount">$0.00</td>' +
+      '<td><button type="button" class="btn btn-secondary inv-remove">✕</button></td>';
+    itemsBody.appendChild(tr);
+    tr.querySelectorAll("input").forEach(function (el) { el.addEventListener("input", update); });
+    tr.querySelector(".inv-remove").addEventListener("click", function () { tr.remove(); update(); });
+  }
+  function readItems() {
+    var rows = [], bad = false;
+    itemsBody.querySelectorAll("tr").forEach(function (tr) {
+      var desc = tr.querySelector(".inv-desc").value.trim() || "Item";
+      var qty = parseFloat(tr.querySelector(".inv-qty").value);
+      var price = parseFloat(tr.querySelector(".inv-price").value);
+      if (isNaN(qty) || isNaN(price) || qty < 0 || price < 0) { bad = true; qty = isNaN(qty) ? 0 : qty; price = isNaN(price) ? 0 : price; }
+      rows.push({ desc: desc, qty: qty, price: price, amount: qty * price });
+    });
+    return { rows: rows, bad: bad };
+  }
+  function update() {
+    var data = readItems();
+    var taxPct = parseFloat(document.getElementById("inv-tax").value);
+    if (isNaN(taxPct) || taxPct < 0) { taxPct = 0; }
+    var subtotal = 0;
+    data.rows.forEach(function (r) { subtotal += r.amount; });
+    var tax = subtotal * taxPct / 100;
+    var total = subtotal + tax;
+    itemsBody.querySelectorAll("tr").forEach(function (tr, i) {
+      tr.querySelector(".inv-amount").textContent = money(data.rows[i].amount);
+    });
+    document.getElementById("inv-subtotal").textContent = money(subtotal);
+    document.getElementById("inv-tax-amount").textContent = money(tax);
+    document.getElementById("inv-grand-total").textContent = money(total);
+    alertBox.innerHTML = data.bad ? '<div class="alert alert-warn">Some quantities or prices were not valid numbers — they were treated as 0. Please check your line items.</div>' : "";
+    var biz = document.getElementById("inv-biz-name").value.trim() || "Your Business";
+    var bizAddr = document.getElementById("inv-biz-addr").value.trim();
+    var client = document.getElementById("inv-client").value.trim() || "Client";
+    var clientAddr = document.getElementById("inv-client-addr").value.trim();
+    var num = document.getElementById("inv-number").value.trim() || "INV-001";
+    var date = document.getElementById("inv-date").value || new Date().toISOString().slice(0, 10);
+    var itemRows = data.rows.map(function (r) {
+      return "<tr><td>" + esc(r.desc) + "</td><td>" + r.qty + "</td><td>" + money(r.price) + "</td><td>" + money(r.amount) + "</td></tr>";
+    }).join("");
+    document.getElementById("inv-preview").innerHTML =
+      "<h3 style='margin:0'>" + esc(biz) + "</h3>" +
+      (bizAddr ? "<p style='margin:2px 0'>" + esc(bizAddr) + "</p>" : "") +
+      "<p style='margin:10px 0 2px'><strong>INVOICE</strong> &nbsp; " + esc(num) + " &nbsp;•&nbsp; " + esc(date) + "</p>" +
+      "<p style='margin:2px 0'><strong>Bill to:</strong> " + esc(client) + (clientAddr ? " — " + esc(clientAddr) : "") + "</p>" +
+      "<table style='width:100%;border-collapse:collapse;margin-top:10px'><thead><tr><th style='border-bottom:1px solid #ccc;text-align:left;padding:6px'>Description</th><th style='border-bottom:1px solid #ccc;text-align:left;padding:6px'>Qty</th><th style='border-bottom:1px solid #ccc;text-align:left;padding:6px'>Unit price</th><th style='border-bottom:1px solid #ccc;text-align:left;padding:6px'>Amount</th></tr></thead><tbody>" + itemRows + "</tbody></table>" +
+      "<p style='text-align:right;margin:6px 0'>Subtotal: " + money(subtotal) + "<br>Tax (" + taxPct + "%): " + money(tax) + "<br><strong>Grand total: " + money(total) + "</strong></p>";
+  }
+  document.getElementById("inv-add-item").addEventListener("click", function () { addRow("", 1, ""); update(); });
+  document.getElementById("inv-update").addEventListener("click", update);
+  ["inv-biz-name", "inv-biz-addr", "inv-client", "inv-client-addr", "inv-number", "inv-date", "inv-tax", "inv-currency"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", update);
+  });
+  document.getElementById("inv-print").addEventListener("click", function () { window.print(); });
+  document.getElementById("inv-download").addEventListener("click", function () {
+    var preview = document.getElementById("inv-preview").innerHTML;
+    var num = (document.getElementById("inv-number").value.trim() || "invoice").replace(/[^A-Za-z0-9_-]/g, "_");
+    var html = "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Invoice " + esc(num) + "</title>" +
+      "<style>body{font-family:Arial,sans-serif;max-width:700px;margin:40px auto;color:#16213a}table{width:100%;border-collapse:collapse}th,td{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body>" +
+      preview + "</body></html>";
+    var blob = new Blob([html], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = num + ".html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  document.getElementById("inv-date").value = new Date().toISOString().slice(0, 10);
+  addRow("Web design service", 1, 100);
+  addRow("Hosting setup", 1, 100);
+  update();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Expense Splitter – Split Trip Costs Fairly</title>
+<meta name="description" content="Split travel expenses fairly for free. Add each cost and who paid, and see exactly who owes whom at the end of the trip.">
+<meta name="keywords" content="travel expense splitter, split trip costs, group travel cost splitter">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/travel-expense-splitter.html">
+<meta property="og:title" content="Travel Expense Splitter – Split Trip Costs Fairly">
+<meta property="og:description" content="Split travel expenses fairly for free. Add each cost and who paid, and see exactly who owes whom at the end of the trip.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/travel-expense-splitter.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Travel Expense Splitter – Split Trip Costs Fairly">
+<meta name="twitter:description" content="Split travel expenses fairly for free. Add each cost and who paid, and see exactly who owes whom at the end of the trip.">
+<meta name="ath-tool" content="Travel Expense Splitter" data-href="/all-tools/tools/travel-expense-splitter.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Travel Expense Splitter",
+  "url": "https://huain12.github.io/all-tools/tools/travel-expense-splitter.html",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "description": "Split travel expenses fairly for free. Add each cost and who paid, and see exactly who owes whom at the end of the trip.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Travel Tools", "item": "https://huain12.github.io/all-tools/categories/travel-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Travel Expense Splitter", "item": "https://huain12.github.io/all-tools/tools/travel-expense-splitter.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/travel-tools.html">Travel Tools</a> &raquo; Travel Expense Splitter</nav>
+<h1>Travel Expense Splitter</h1>
+<p class="page-intro">Split travel costs fairly between friends. Add everyone on the trip, record each expense and who paid, and see the fair share plus exactly who owes whom.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<h2 style="margin-top:0">People on the trip</h2>
+<div class="row">
+<div class="field" style="flex:1"><label for="tes-new-person">Add a person</label><input id="tes-new-person" type="text" placeholder="e.g. Alex" maxlength="40"></div>
+<button class="btn btn-primary" id="tes-add-person" type="button" style="align-self:flex-end">Add Person</button>
+</div>
+<ul class="checklist" id="tes-people-list"></ul>
+<h2>Add an expense</h2>
+<div class="grid-2">
+<div class="field"><label for="tes-desc">Description</label><input id="tes-desc" type="text" placeholder="e.g. Hotel night 1" maxlength="80"></div>
+<div class="field"><label for="tes-amount">Amount ($)</label><input id="tes-amount" type="number" min="0" step="0.01" placeholder="e.g. 100"></div>
+<div class="field"><label for="tes-paidby">Paid by</label><select id="tes-paidby"></select></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="tes-add-expense" type="button">Add Expense</button>
+<button class="btn btn-secondary" id="tes-clear" type="button">Clear All</button>
+</div>
+<div id="tes-alert"></div>
+<h2>Expenses</h2>
+<table class="data-table">
+<thead><tr><th>Description</th><th>Paid by</th><th>Amount</th><th></th></tr></thead>
+<tbody id="tes-expense-rows"><tr><td colspan="4">No expenses yet — add one above.</td></tr></tbody>
+</table>
+<div id="tes-result" class="output" hidden>
+<div class="stat-grid">
+<div class="stat"><span class="stat-label">Total spent</span><span class="stat-value" id="tes-total">$0.00</span></div>
+<div class="stat"><span class="stat-label">Fair share per person</span><span class="stat-value" id="tes-share">$0.00</span></div>
+</div>
+<h3>Who paid what</h3>
+<table class="data-table">
+<thead><tr><th>Person</th><th>Paid</th><th>Share</th><th>Balance</th></tr></thead>
+<tbody id="tes-balances"></tbody>
+</table>
+<h3>Settlement — who owes whom</h3>
+<ul id="tes-settlement" class="steps"></ul>
+</div>
+<div class="row" id="tes-actions" hidden>
+<button class="btn" type="button" data-copy="#tes-result">Copy Result</button>
+<button class="btn" type="button" data-download="#tes-result" data-filename="expense-split.txt">Download Result</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Add every person on the trip using the Add Person box.</li>
+<li>Add each expense with a description, the amount, and who paid for it.</li>
+<li>The calculator totals everything, divides it equally, and shows each person's balance.</li>
+<li>The settlement list shows the fewest payments needed so everyone ends up even.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is the fair share calculated?</h3><p>The total of all expenses is divided equally by the number of people. Each person's balance is what they paid minus their share.</p></div>
+<div class="faq-item"><h3>What if someone paid for only part of the trip?</h3><p>They still count as a full person in the split. Only add people who share the costs equally.</p></div>
+<div class="faq-item"><h3>Can I remove a person or an expense?</h3><p>Yes — each expense row has a Remove button, and each person has a Remove button. Removing a person also removes them from the split.</p></div>
+<div class="faq-item"><h3>Is my data saved anywhere?</h3><p>No. Everything runs in your browser and nothing is uploaded or stored.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="trip-budget-calculator.html">💰 Trip Budget Calculator</a>
+<a href="fuel-cost-calculator.html">⛽ Fuel Cost Calculator</a>
+<a href="trip-savings-planner.html">🏖️ Trip Savings Planner</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return "$" + n.toFixed(2); }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  var people = ["Alex", "Sam"];
+  var expenses = [];
+  function showAlert(msg) { $("tes-alert").innerHTML = '<div class="alert alert-warn">' + msg + "</div>"; }
+  function renderPeople() {
+    var ul = $("tes-people-list");
+    ul.innerHTML = "";
+    people.forEach(function (p, i) {
+      var li = document.createElement("li");
+      var span = document.createElement("span");
+      span.textContent = p;
+      var btn = document.createElement("button");
+      btn.className = "btn btn-small";
+      btn.type = "button";
+      btn.textContent = "Remove";
+      btn.style.marginLeft = "auto";
+      btn.addEventListener("click", function () {
+        if (people.length <= 1) { showAlert("You need at least one person on the trip."); return; }
+        people.splice(i, 1);
+        expenses = expenses.filter(function (e) { return e.paidBy !== p; });
+        renderAll();
+      });
+      li.appendChild(span);
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    var sel = $("tes-paidby");
+    sel.innerHTML = "";
+    people.forEach(function (p) {
+      var o = document.createElement("option");
+      o.value = p; o.textContent = p;
+      sel.appendChild(o);
+    });
+  }
+  function renderExpenses() {
+    var tbody = $("tes-expense-rows");
+    tbody.innerHTML = "";
+    if (!expenses.length) {
+      tbody.innerHTML = '<tr><td colspan="4">No expenses yet — add one above.</td></tr>';
+      return;
+    }
+    expenses.forEach(function (e, i) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.textContent = e.desc;
+      var td2 = document.createElement("td"); td2.textContent = e.paidBy;
+      var td3 = document.createElement("td"); td3.textContent = money(e.amount);
+      var td4 = document.createElement("td");
+      var btn = document.createElement("button");
+      btn.className = "btn btn-small"; btn.type = "button"; btn.textContent = "Remove";
+      btn.addEventListener("click", function () { expenses.splice(i, 1); renderAll(); });
+      td4.appendChild(btn);
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+      tbody.appendChild(tr);
+    });
+  }
+  function renderResult() {
+    var total = expenses.reduce(function (s, e) { return s + e.amount; }, 0);
+    var share = people.length ? total / people.length : 0;
+    $("tes-total").textContent = money(total);
+    $("tes-share").textContent = money(share);
+    var paid = {};
+    people.forEach(function (p) { paid[p] = 0; });
+    expenses.forEach(function (e) { paid[e.paidBy] = (paid[e.paidBy] || 0) + e.amount; });
+    var balances = people.map(function (p) { return { name: p, paid: paid[p] || 0, bal: (paid[p] || 0) - share }; });
+    var html = "";
+    balances.forEach(function (b) {
+      var label = b.bal > 0.005 ? "is owed " + money(b.bal) : (b.bal < -0.005 ? "owes " + money(-b.bal) : "is settled");
+      html += "<tr><td>" + esc(b.name) + "</td><td>" + money(b.paid) + "</td><td>" + money(share) + "</td><td>" + label + "</td></tr>";
+    });
+    $("tes-balances").innerHTML = html;
+    var creditors = balances.filter(function (b) { return b.bal > 0.005; }).map(function (b) { return { name: b.name, amt: b.bal }; });
+    var debtors = balances.filter(function (b) { return b.bal < -0.005; }).map(function (b) { return { name: b.name, amt: -b.bal }; });
+    var ul = $("tes-settlement");
+    ul.innerHTML = "";
+    var i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      var pay = Math.min(debtors[i].amt, creditors[j].amt);
+      var li = document.createElement("li");
+      li.textContent = debtors[i].name + " pays " + creditors[j].name + " " + money(pay);
+      ul.appendChild(li);
+      debtors[i].amt -= pay; creditors[j].amt -= pay;
+      if (debtors[i].amt <= 0.005) { i++; }
+      if (creditors[j].amt <= 0.005) { j++; }
+    }
+    if (!ul.children.length) {
+      var li2 = document.createElement("li");
+      li2.textContent = "Everyone is settled — nobody owes anything.";
+      ul.appendChild(li2);
+    }
+    $("tes-result").hidden = !expenses.length;
+    $("tes-actions").hidden = !expenses.length;
+  }
+  function renderAll() { $("tes-alert").innerHTML = ""; renderPeople(); renderExpenses(); renderResult(); }
+  $("tes-add-person").addEventListener("click", function () {
+    var name = $("tes-new-person").value.trim();
+    if (!name) { showAlert("Please type a name first."); return; }
+    if (people.indexOf(name) !== -1) { showAlert("That person is already on the list."); return; }
+    people.push(name);
+    $("tes-new-person").value = "";
+    renderAll();
+  });
+  $("tes-new-person").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("tes-add-person").click(); } });
+  $("tes-add-expense").addEventListener("click", function () {
+    var desc = $("tes-desc").value.trim();
+    var amount = parseFloat($("tes-amount").value);
+    if (!desc) { showAlert("Please enter a description for the expense."); return; }
+    if (isNaN(amount) || amount <= 0) { showAlert("Please enter an amount greater than 0."); return; }
+    if (!people.length) { showAlert("Add at least one person first."); return; }
+    expenses.push({ desc: desc, amount: amount, paidBy: $("tes-paidby").value });
+    $("tes-desc").value = "";
+    $("tes-amount").value = "";
+    renderAll();
+  });
+  $("tes-clear").addEventListener("click", function () {
+    people = ["Alex", "Sam"];
+    expenses = [];
+    renderAll();
+  });
+  renderAll();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

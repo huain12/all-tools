@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tile Calculator – Tiles Needed for Floor &amp; Wall</title>
+<meta name="description" content="Calculate how many tiles you need for free. Enter room size and tile size to get the tile count, boxes and wastage allowance instantly.">
+<meta name="keywords" content="tile calculator, floor tile calculator, tiles needed calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/tile-calculator.html">
+<meta property="og:title" content="Tile Calculator – Tiles Needed for Floor &amp; Wall">
+<meta property="og:description" content="Calculate how many tiles you need for free. Enter room size and tile size to get the tile count, boxes and wastage allowance instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/tile-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tile Calculator – Tiles Needed for Floor &amp; Wall">
+<meta name="twitter:description" content="Calculate how many tiles you need for free. Enter room size and tile size to get the tile count, boxes and wastage allowance instantly.">
+<meta name="ath-tool" content="Tile Calculator" data-href="/all-tools/tools/tile-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tile Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/tile-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate how many tiles you need for free. Enter room size and tile size to get the tile count, boxes and wastage allowance instantly.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Construction Calculators", "item": "https://huain12.github.io/all-tools/categories/construction-calculators.html" },
+    { "@type": "ListItem", "position": 3, "name": "Tile Calculator", "item": "https://huain12.github.io/all-tools/tools/tile-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/construction-calculators.html">Construction Calculators</a> &raquo; Tile Calculator</nav>
+<h1>Tile Calculator</h1>
+<p class="page-intro">Find how many tiles you need for any floor or wall. Enter the room size and tile size, add a wastage allowance, and get the tile count and number of boxes instantly.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label class="lbl" for="til-length">Room length (m)</label><input class="num" type="number" id="til-length" min="0" step="0.01" placeholder="e.g. 4" value="4"></div>
+<div class="field"><label class="lbl" for="til-width">Room width (m)</label><input class="num" type="number" id="til-width" min="0" step="0.01" placeholder="e.g. 3" value="3"></div>
+<div class="field"><label class="lbl" for="til-size">Tile size</label>
+<select id="til-size">
+<option value="0.3,0.3">300 &times; 300 mm</option>
+<option value="0.45,0.45">450 &times; 450 mm</option>
+<option value="0.6,0.3">600 &times; 300 mm</option>
+<option value="0.6,0.6" selected>600 &times; 600 mm</option>
+<option value="0.8,0.8">800 &times; 800 mm</option>
+</select></div>
+<div class="field"><label class="lbl" for="til-wastage">Wastage (%)</label><input class="num" type="number" id="til-wastage" min="0" max="30" step="1" value="10"></div>
+<div class="field"><label class="lbl" for="til-perbox">Tiles per box</label><input class="num" type="number" id="til-perbox" min="1" step="1" value="4"></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="til-calc" type="button">Calculate</button>
+<button class="btn btn-secondary" id="til-reset" type="button">Reset</button>
+</div>
+<div class="alert alert-warn hidden" id="til-error" role="alert"></div>
+<div class="output hidden" id="til-output"></div>
+<div class="row hidden" id="til-copy-row"><button class="btn btn-small" type="button" data-copy="#til-output">Copy results</button></div>
+<p class="note"><strong>Formula:</strong> Room area = length &times; width. One tile area = tile length &times; tile width (in metres). Tiles needed = room area &divide; one tile area. Tiles with wastage = tiles needed &times; (1 + wastage &divide; 100), rounded up. Boxes = tiles with wastage &divide; tiles per box, rounded up.</p>
+<p class="note"><strong>Example:</strong> a 4 m &times; 3 m room is 12 m&sup2;. With 600 &times; 600 mm tiles (0.36 m&sup2; each) you need 33.33 tiles, and with 10% wastage that is 37 tiles — 10 boxes of 4.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Measure the room's length and width in metres.</li>
+<li>Pick your tile size from the list (300 &times; 300 mm up to 800 &times; 800 mm).</li>
+<li>Set a wastage allowance — 10% is standard, more for diagonal layouts — and the number of tiles per box.</li>
+<li>Click Calculate to see the area, tiles needed and boxes to buy.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How many tiles do I need for a 12 m&sup2; room?</h3><p>With 600 &times; 600 mm tiles you need 34 tiles before wastage (12 &divide; 0.36 = 33.33, rounded up) and 37 tiles with the standard 10% wastage allowance.</p></div>
+<div class="faq-item"><h3>How much wastage should I allow for tiles?</h3><p>Allow 10% for a straight layout, 15% for a diagonal or herringbone layout, and a little more if the room has many corners or an unusual shape.</p></div>
+<div class="faq-item"><h3>How many tiles are in a box?</h3><p>It varies by size: 600 &times; 600 mm tiles usually come 4 per box, 300 &times; 300 mm tiles often 5–6 per box. Check the box label and enter the number in the calculator.</p></div>
+<div class="faq-item"><h3>Can I use this calculator for wall tiles?</h3><p>Yes. Measure the wall's length and height instead of the room's length and width, and use the same steps. Remember to subtract the area of any large openings such as windows.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="flooring-cost-calculator.html">🪵 Flooring Cost Calculator</a>
+<a href="paint-quantity-calculator.html">🎨 Paint Quantity Calculator</a>
+<a href="concrete-calculator.html">🏢 Concrete Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var lenEl = document.getElementById("til-length");
+  var widEl = document.getElementById("til-width");
+  var sizeEl = document.getElementById("til-size");
+  var wstEl = document.getElementById("til-wastage");
+  var perEl = document.getElementById("til-perbox");
+  var errEl = document.getElementById("til-error");
+  var outEl = document.getElementById("til-output");
+  var copyRow = document.getElementById("til-copy-row");
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  }
+  document.getElementById("til-calc").addEventListener("click", function () {
+    var L = parseFloat(lenEl.value), W = parseFloat(widEl.value);
+    var wst = parseFloat(wstEl.value);
+    var perBox = parseFloat(perEl.value);
+    if (isNaN(L) || isNaN(W) || L <= 0 || W <= 0) {
+      showError("Please enter a room length and width greater than zero (in metres).");
+      return;
+    }
+    if (isNaN(wst) || wst < 0 || wst > 30) {
+      showError("Please enter a wastage allowance between 0% and 30%.");
+      return;
+    }
+    if (isNaN(perBox) || perBox < 1) {
+      showError("Please enter the number of tiles per box (at least 1).");
+      return;
+    }
+    var dims = sizeEl.value.split(",").map(function (x) { return parseFloat(x); });
+    var area = L * W;
+    var tileArea = dims[0] * dims[1];
+    var tilesExact = area / tileArea;
+    var tilesNeeded = Math.ceil(tilesExact);
+    var tilesWithWastage = Math.ceil(tilesExact * (1 + wst / 100));
+    var boxes = Math.ceil(tilesWithWastage / perBox);
+    errEl.classList.add("hidden");
+    outEl.innerHTML =
+      '<div class="stat-grid">' +
+      '<div><strong>' + area.toFixed(2) + ' m&sup2;</strong><span>Room area</span></div>' +
+      '<div><strong>' + tilesNeeded + '</strong><span>Tiles needed</span></div>' +
+      '<div><strong>' + tilesWithWastage + '</strong><span>With ' + wst + '% wastage</span></div>' +
+      '<div><strong>' + boxes + ' boxes</strong><span>Boxes to buy (' + perBox + ' per box)</span></div>' +
+      '<div><strong>' + tileArea.toFixed(2) + ' m&sup2;</strong><span>Area of one tile</span></div>' +
+      '<div><strong>' + (boxes * perBox - tilesWithWastage) + '</strong><span>Spare tiles in last box</span></div>' +
+      '</div>' +
+      '<table class="data-table"><thead><tr><th>Item</th><th>Quantity</th></tr></thead><tbody>' +
+      '<tr><td>Room area</td><td>' + area.toFixed(2) + ' m&sup2;</td></tr>' +
+      '<tr><td>Tiles needed (exact)</td><td>' + tilesExact.toFixed(2) + ' tiles</td></tr>' +
+      '<tr><td>Tiles with ' + wst + '% wastage</td><td>' + tilesWithWastage + ' tiles</td></tr>' +
+      '<tr><td>Boxes to buy</td><td>' + boxes + ' boxes of ' + perBox + ' tiles</td></tr>' +
+      '</tbody></table>' +
+      '<p class="note">Formula: tiles = ' + area.toFixed(2) + ' m&sup2; &divide; ' + tileArea.toFixed(2) + ' m&sup2; per tile = ' + tilesExact.toFixed(2) + '; with wastage: ' + tilesExact.toFixed(2) + ' &times; ' + (1 + wst / 100).toFixed(2) + ' = ' + tilesWithWastage + ' tiles; boxes = ' + tilesWithWastage + ' &divide; ' + perBox + ' = ' + boxes + '.</p>';
+    outEl.classList.remove("hidden");
+    copyRow.classList.remove("hidden");
+  });
+  document.getElementById("til-reset").addEventListener("click", function () {
+    lenEl.value = ""; widEl.value = ""; wstEl.value = "10"; perEl.value = "4";
+    errEl.classList.add("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

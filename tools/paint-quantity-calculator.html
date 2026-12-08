@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paint Quantity Calculator – How Much Paint?</title>
+<meta name="description" content="Calculate how much paint you need for free. Enter wall area and coats to get litres required, so you buy exactly the right amount.">
+<meta name="keywords" content="paint calculator, paint quantity calculator, wall paint calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/paint-quantity-calculator.html">
+<meta property="og:title" content="Paint Quantity Calculator – How Much Paint?">
+<meta property="og:description" content="Calculate how much paint you need for free. Enter wall area and coats to get litres required, so you buy exactly the right amount.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/paint-quantity-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Paint Quantity Calculator – How Much Paint?">
+<meta name="twitter:description" content="Calculate how much paint you need for free. Enter wall area and coats to get litres required, so you buy exactly the right amount.">
+<meta name="ath-tool" content="Paint Quantity Calculator" data-href="/all-tools/tools/paint-quantity-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Paint Quantity Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/paint-quantity-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate how much paint you need for free. Enter wall area and coats to get litres required, so you buy exactly the right amount.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Construction Calculators", "item": "https://huain12.github.io/all-tools/categories/construction-calculators.html" },
+    { "@type": "ListItem", "position": 3, "name": "Paint Quantity Calculator", "item": "https://huain12.github.io/all-tools/tools/paint-quantity-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/construction-calculators.html">Construction Calculators</a> &raquo; Paint Quantity Calculator</nav>
+<h1>Paint Quantity Calculator</h1>
+<p class="page-intro">Work out how much paint you need for your walls. Enter the total wall area and the number of coats, and get the litres required plus the cans to buy.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label class="lbl" for="pnt-area">Total wall area (m&sup2;)</label><input class="num" type="number" id="pnt-area" min="0" step="0.1" placeholder="e.g. 40" value="40"><p class="hint">Add up length &times; height for each wall. A 4 m &times; 3 m room with 2.7 m ceilings is about 38 m&sup2; of wall.</p></div>
+<div class="field"><label class="lbl" for="pnt-coats">Number of coats</label><input class="num" type="number" id="pnt-coats" min="1" max="4" step="1" value="2"></div>
+<div class="field"><label class="lbl" for="pnt-coverage">Coverage (m&sup2; per litre)</label><input class="num" type="number" id="pnt-coverage" min="1" step="0.5" value="10"><p class="hint">Most emulsion paints cover about 10 m&sup2; per litre. Check the tin — it is printed on the label.</p></div>
+<div class="field"><label class="lbl" for="pnt-wastage">Wastage allowance (%)</label><input class="num" type="number" id="pnt-wastage" min="0" max="30" step="1" value="10"></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="pnt-calc" type="button">Calculate</button>
+<button class="btn btn-secondary" id="pnt-reset" type="button">Reset</button>
+</div>
+<div class="alert alert-warn hidden" id="pnt-error" role="alert"></div>
+<div class="output hidden" id="pnt-output"></div>
+<div class="row hidden" id="pnt-copy-row"><button class="btn btn-small" type="button" data-copy="#pnt-output">Copy results</button></div>
+<p class="note"><strong>Formula:</strong> Paint needed = wall area &times; number of coats &divide; coverage (m&sup2; per litre). With wastage: litres &times; (1 + wastage &divide; 100). Cans = litres &divide; can size, rounded up.</p>
+<p class="note"><strong>Example:</strong> 40 m&sup2; of wall, 2 coats, coverage 10 m&sup2;/litre gives 8 litres. With 10% wastage that is 8.8 litres — two 4-litre cans and one 1-litre tin, or a single 20-litre can with paint left over.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Add up the wall area: for each wall, multiply its length by its height, then add the walls together. Subtract large windows and doors if you like.</li>
+<li>Enter the number of coats — two coats is standard for a good finish.</li>
+<li>Enter the paint's coverage (m&sup2; per litre) from the tin label, or leave the default of 10.</li>
+<li>Click Calculate to see the litres needed and how many 4-litre and 20-litre cans to buy.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How much paint do I need for one room?</h3><p>A typical 4 m &times; 3 m room with 2.7 m ceilings has about 38 m&sup2; of wall. At 2 coats and 10 m&sup2; per litre, that is about 7.6 litres — roughly 8.4 litres with 10% wastage.</p></div>
+<div class="faq-item"><h3>How many square metres does 1 litre of paint cover?</h3><p>Most interior emulsion paints cover 10–12 m&sup2; per litre per coat on a smooth wall. Rough or porous walls absorb more, so coverage can drop to 8 m&sup2; per litre.</p></div>
+<div class="faq-item"><h3>Do I need a primer coat?</h3><p>On new plaster or bare wood, yes — one coat of primer or a thinned first coat seals the surface and stops the top coats soaking in. This calculator covers top coats only; allow one extra litre or two per room for primer.</p></div>
+<div class="faq-item"><h3>Should I buy 4-litre or 20-litre cans?</h3><p>Large cans are cheaper per litre. Buy 20-litre cans for big jobs, and use 4-litre cans to top up to the exact amount — the calculator shows both options.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="tile-calculator.html">🔲 Tile Calculator</a>
+<a href="flooring-cost-calculator.html">🪵 Flooring Cost Calculator</a>
+<a href="brick-calculator.html">🧱 Brick Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var areaEl = document.getElementById("pnt-area");
+  var coatsEl = document.getElementById("pnt-coats");
+  var covEl = document.getElementById("pnt-coverage");
+  var wstEl = document.getElementById("pnt-wastage");
+  var errEl = document.getElementById("pnt-error");
+  var outEl = document.getElementById("pnt-output");
+  var copyRow = document.getElementById("pnt-copy-row");
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  }
+  document.getElementById("pnt-calc").addEventListener("click", function () {
+    var area = parseFloat(areaEl.value);
+    var coats = parseFloat(coatsEl.value);
+    var cov = parseFloat(covEl.value);
+    var wst = parseFloat(wstEl.value);
+    if (isNaN(area) || area <= 0) {
+      showError("Please enter a total wall area greater than zero (in square metres).");
+      return;
+    }
+    if (isNaN(coats) || coats < 1 || coats > 4) {
+      showError("Please enter a number of coats between 1 and 4.");
+      return;
+    }
+    if (isNaN(cov) || cov <= 0) {
+      showError("Please enter the paint coverage in m² per litre (greater than zero).");
+      return;
+    }
+    if (isNaN(wst) || wst < 0 || wst > 30) {
+      showError("Please enter a wastage allowance between 0% and 30%.");
+      return;
+    }
+    var litres = area * coats / cov;
+    var litresTotal = litres * (1 + wst / 100);
+    var cans20 = Math.ceil(litresTotal / 20);
+    var cans4 = Math.ceil(litresTotal / 4);
+    var mix20 = Math.floor(litresTotal / 20);
+    var rem = litresTotal - mix20 * 20;
+    var mix4 = rem > 0 ? Math.ceil(rem / 4) : 0;
+    errEl.classList.add("hidden");
+    outEl.innerHTML =
+      '<div class="stat-grid">' +
+      '<div><strong>' + litres.toFixed(2) + ' L</strong><span>Paint needed</span></div>' +
+      '<div><strong>' + litresTotal.toFixed(2) + ' L</strong><span>With ' + wst + '% wastage</span></div>' +
+      '<div><strong>' + cans4 + ' &times; 4 L</strong><span>4-litre cans</span></div>' +
+      '<div><strong>' + cans20 + ' &times; 20 L</strong><span>20-litre cans</span></div>' +
+      '<div><strong>' + (area * coats).toFixed(1) + ' m&sup2;</strong><span>Total area to paint</span></div>' +
+      '<div><strong>' + cov + ' m&sup2;/L</strong><span>Coverage used</span></div>' +
+      '</div>' +
+      '<table class="data-table"><thead><tr><th>Option</th><th>Buy</th></tr></thead><tbody>' +
+      '<tr><td>4-litre cans only</td><td>' + cans4 + ' cans (' + (cans4 * 4) + ' L)</td></tr>' +
+      '<tr><td>20-litre cans only</td><td>' + cans20 + ' cans (' + (cans20 * 20) + ' L)</td></tr>' +
+      '<tr><td>Best mix</td><td>' + mix20 + ' &times; 20 L + ' + mix4 + ' &times; 4 L (' + (mix20 * 20 + mix4 * 4) + ' L)</td></tr>' +
+      '</tbody></table>' +
+      '<p class="note">Formula: ' + area + ' m&sup2; &times; ' + coats + ' coats &divide; ' + cov + ' m&sup2;/L = ' + litres.toFixed(2) + ' L; with ' + wst + '% wastage: ' + litres.toFixed(2) + ' &times; ' + (1 + wst / 100).toFixed(2) + ' = ' + litresTotal.toFixed(2) + ' L. Round up when buying cans.</p>';
+    outEl.classList.remove("hidden");
+    copyRow.classList.remove("hidden");
+  });
+  document.getElementById("pnt-reset").addEventListener("click", function () {
+    areaEl.value = ""; coatsEl.value = "2"; covEl.value = "10"; wstEl.value = "10";
+    errEl.classList.add("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

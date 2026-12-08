@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Splitter – Split PDF into Separate Files</title>
+<meta name="description" content="Split a PDF for free in your browser. Choose page ranges and download each part as its own PDF file — no uploads needed.">
+<meta name="keywords" content="pdf splitter, split pdf online, split pdf by pages">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/pdf-splitter.html">
+<meta property="og:title" content="PDF Splitter – Split PDF into Separate Files">
+<meta property="og:description" content="Split a PDF for free in your browser. Choose page ranges and download each part as its own PDF file — no uploads needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/pdf-splitter.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PDF Splitter – Split PDF into Separate Files">
+<meta name="twitter:description" content="Split a PDF for free in your browser. Choose page ranges and download each part as its own PDF file — no uploads needed.">
+<meta name="ath-tool" content="PDF Splitter" data-href="/all-tools/tools/pdf-splitter.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF Splitter",
+  "url": "https://huain12.github.io/all-tools/tools/pdf-splitter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Split a PDF for free in your browser. Choose page ranges and download each part as its own PDF file — no uploads needed.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "File Conversion Tools", "item": "https://huain12.github.io/all-tools/categories/file-conversion-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "PDF Splitter", "item": "https://huain12.github.io/all-tools/tools/pdf-splitter.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/file-conversion-tools.html">File Conversion Tools</a> &raquo; PDF Splitter</nav>
+<h1>PDF Splitter</h1>
+<p class="page-intro">Split a PDF into separate files by page range. Each range becomes its own PDF with its own download button — your file is processed in your browser and never uploaded.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="field"><label for="psp-file">Choose a PDF file</label><input type="file" id="psp-file" accept="application/pdf,.pdf"></div>
+<p class="file-info" id="psp-info">No file chosen yet.</p>
+<div class="field"><label for="psp-ranges">Page ranges (for example: 1-3,4-6)</label><input type="text" id="psp-ranges" placeholder="e.g. 1-3,4-6" inputmode="text"></div>
+<p class="file-info">Separate each range with a comma. A single page can be a range too, for example 1-3,4,5-6.</p>
+<div class="row"><button class="btn" id="psp-split" type="button">Split PDF</button><button class="btn btn-secondary" id="psp-clear" type="button">Clear</button></div>
+<div id="psp-status"></div>
+<div id="psp-results"></div>
+<p class="file-info">Your PDF is processed entirely in your browser. Nothing is uploaded to any server.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Choose a PDF file — the tool shows how many pages it has.</li>
+<li>Type the page ranges, for example <strong>1-3,4-6</strong> to make two files.</li>
+<li>Click <strong>Split PDF</strong>. Ranges are checked against the real page count.</li>
+<li>Download each part separately with its own button.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Are my files uploaded anywhere?</h3><p>No. The PDF is read and split entirely in your browser. It never leaves your device.</p></div>
+<div class="faq-item"><h3>What format do I use for ranges?</h3><p>Write each range as start-end and separate ranges with commas: <strong>1-3,4-6</strong>. A single page works too, for example <strong>1-3,4,5-6</strong>.</p></div>
+<div class="faq-item"><h3>What happens if a range goes past the last page?</h3><p>The tool checks every range against the real page count and shows an error naming the bad range, so no broken file is created.</p></div>
+<div class="faq-item"><h3>Can ranges overlap?</h3><p>Yes — a page can appear in more than one part if you list it in two ranges. Each part is built independently.</p></div>
+<h2>Related tools</h2>
+<div class="related"><a href="pdf-page-extractor.html">PDF Page Extractor</a><a href="pdf-merger.html">PDF Merger</a><a href="pdf-compressor.html">PDF Compressor</a></div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script src="../js/vendor/pdf-lib.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var fileInput = document.getElementById('psp-file');
+  var rangesInput = document.getElementById('psp-ranges');
+  var info = document.getElementById('psp-info');
+  var statusEl = document.getElementById('psp-status');
+  var resultsEl = document.getElementById('psp-results');
+  var totalPages = 0;
+  var baseName = 'split';
+  function fmtBytes(n){ if(n<1024) return n+' B'; if(n<1048576) return (n/1024).toFixed(1)+' KB'; return (n/1048576).toFixed(2)+' MB'; }
+  function showMsg(html, cls){ statusEl.innerHTML = '<div class="alert ' + (cls||'alert-ok') + '">' + html + '</div>'; }
+  function parseRanges(spec, total){
+    var ranges = [];
+    var parts = spec.split(',');
+    for(var i=0; i<parts.length; i++){
+      var part = parts[i].trim();
+      if(!part) continue;
+      var m = part.match(/^(\d+)-(\d+)$/);
+      if(m){
+        var a = parseInt(m[1],10), b = parseInt(m[2],10);
+        if(a > b) return { error: 'Range "' + part + '" is backwards — the first number must be smaller than the second.' };
+        if(a < 1 || b > total) return { error: 'Range "' + part + '" is outside this PDF, which has ' + total + ' page' + (total===1?'':'s') + '.' };
+        ranges.push({ label: part, pages: rangeList(a,b) });
+      } else if(/^\d+$/.test(part)){
+        var n = parseInt(part,10);
+        if(n < 1 || n > total) return { error: 'Page ' + n + ' does not exist — this PDF has only ' + total + ' page' + (total===1?'':'s') + '.' };
+        ranges.push({ label: part, pages: [n] });
+      } else {
+        return { error: '"' + part + '" is not a valid range. Use ranges like 1-3,4-6.' };
+      }
+    }
+    if(!ranges.length) return { error: 'Type at least one page range, for example 1-3,4-6.' };
+    return { ranges: ranges };
+    function rangeList(a,b){ var out=[]; for(var p=a;p<=b;p++) out.push(p); return out; }
+  }
+  fileInput.addEventListener('change', async function(){
+    var f = fileInput.files[0];
+    totalPages = 0;
+    if(!f){ info.textContent = 'No file chosen yet.'; return; }
+    baseName = f.name.replace(/\.pdf$/i,'') || 'split';
+    info.textContent = f.name + ' — ' + fmtBytes(f.size) + ' — reading page count…';
+    try{
+      var src = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      totalPages = src.getPageCount();
+      info.textContent = f.name + ' — ' + fmtBytes(f.size) + ' — ' + totalPages + ' page' + (totalPages===1?'':'s') + '.';
+    }catch(err){
+      info.textContent = f.name + ' — ' + fmtBytes(f.size);
+      showMsg('Could not read this PDF. It may be damaged or password-protected.','alert-bad');
+    }
+  });
+  document.getElementById('psp-clear').addEventListener('click', function(){
+    fileInput.value=''; rangesInput.value=''; totalPages=0;
+    info.textContent='No file chosen yet.'; statusEl.innerHTML=''; resultsEl.innerHTML='';
+  });
+  document.getElementById('psp-split').addEventListener('click', async function(){
+    var f = fileInput.files[0];
+    if(!f){ showMsg('Please choose a PDF file first.','alert-warn'); return; }
+    if(!totalPages){ showMsg('The page count is not known yet — the file may still be loading or could not be read. Please choose the file again.','alert-warn'); return; }
+    var parsed = parseRanges(rangesInput.value, totalPages);
+    if(parsed.error){ showMsg(parsed.error,'alert-warn'); return; }
+    resultsEl.innerHTML = '';
+    showMsg('Splitting into ' + parsed.ranges.length + ' part' + (parsed.ranges.length===1?'':'s') + '…','alert-ok');
+    try{
+      var src = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      for(var i=0; i<parsed.ranges.length; i++){
+        var r = parsed.ranges[i];
+        var out = await PDFLib.PDFDocument.create();
+        var copied = await out.copyPages(src, r.pages.map(function(n){ return n-1; }));
+        copied.forEach(function(pg){ out.addPage(pg); });
+        var bytes = await out.save();
+        var blob = new Blob([bytes], { type: 'application/pdf' });
+        var url = URL.createObjectURL(blob);
+        var row = document.createElement('div');
+        row.className = 'row'; row.style.alignItems = 'center';
+        var label = document.createElement('span');
+        label.className = 'file-info';
+        label.textContent = 'Part ' + (i+1) + ' — pages ' + r.label + ' (' + r.pages.length + ' page' + (r.pages.length===1?'':'s') + ', ' + fmtBytes(bytes.length) + ')';
+        var btn = document.createElement('button');
+        btn.className = 'btn'; btn.type = 'button';
+        btn.textContent = 'Download Part ' + (i+1) + ' (pages ' + r.label + ')';
+        (function(u, fname){
+          btn.addEventListener('click', function(){
+            var a = document.createElement('a'); a.href = u; a.download = fname;
+            document.body.appendChild(a); a.click(); a.remove();
+          });
+        })(url, baseName + '-part-' + (i+1) + '-pages-' + r.label + '.pdf');
+        row.appendChild(label); row.appendChild(btn);
+        resultsEl.appendChild(row);
+      }
+      showMsg('Done — split into ' + parsed.ranges.length + ' part' + (parsed.ranges.length===1?'':'s') + '. Download each part below.','alert-ok');
+    }catch(err){
+      showMsg('Could not split this PDF. It may be damaged or password-protected.','alert-bad');
+    }
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

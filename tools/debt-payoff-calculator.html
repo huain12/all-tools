@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debt Payoff Calculator – Plan Your Debt-Free Date</title>
+<meta name="description" content="Plan your debt payoff for free. Enter balance, interest rate and monthly payment to see your debt-free date and total interest paid.">
+<meta name="keywords" content="debt payoff calculator, debt repayment calculator, pay off debt planner">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/debt-payoff-calculator.html">
+<meta property="og:title" content="Debt Payoff Calculator – Plan Your Debt-Free Date">
+<meta property="og:description" content="Plan your debt payoff for free. Enter balance, interest rate and monthly payment to see your debt-free date and total interest paid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/debt-payoff-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Debt Payoff Calculator – Plan Your Debt-Free Date">
+<meta name="twitter:description" content="Plan your debt payoff for free. Enter balance, interest rate and monthly payment to see your debt-free date and total interest paid.">
+<meta name="ath-tool" content="Debt Payoff Calculator" data-href="/all-tools/tools/debt-payoff-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Debt Payoff Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/debt-payoff-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "description": "Plan your debt payoff for free. Enter balance, interest rate and monthly payment to see your debt-free date and total interest paid.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Finance Tools", "item": "https://huain12.github.io/all-tools/categories/finance-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Debt Payoff Calculator", "item": "https://huain12.github.io/all-tools/tools/debt-payoff-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/finance-tools.html">Finance Tools</a> &raquo; Debt Payoff Calculator</nav>
+<h1>Debt Payoff Calculator</h1>
+<p class="page-intro">Plan your way to debt-free. Enter your balance, annual interest rate (APR) and monthly payment to see how many months it will take, how much interest you will pay, and your debt-free date.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field">
+<label for="dbt-balance">Current balance</label>
+<input type="number" id="dbt-balance" min="0" step="0.01" placeholder="e.g. 5000">
+</div>
+<div class="field">
+<label for="dbt-apr">Annual interest rate / APR (%)</label>
+<input type="number" id="dbt-apr" min="0" step="0.01" placeholder="e.g. 18">
+</div>
+<div class="field">
+<label for="dbt-payment">Monthly payment</label>
+<input type="number" id="dbt-payment" min="0" step="0.01" placeholder="e.g. 200">
+</div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="dbt-calc" type="button">Calculate payoff plan</button>
+<button class="btn btn-secondary" id="dbt-reset" type="button">Reset</button>
+</div>
+<div id="dbt-error" class="alert alert-warn hidden" role="alert"></div>
+<div id="dbt-results" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="dbt-stat-months">0</span><span class="lbl">Months to pay off</span></div>
+<div class="stat"><span class="num" id="dbt-stat-interest">$0.00</span><span class="lbl">Total interest paid</span></div>
+<div class="stat"><span class="num" id="dbt-stat-total">$0.00</span><span class="lbl">Total paid</span></div>
+<div class="stat"><span class="num" id="dbt-stat-date">—</span><span class="lbl">Debt-free date</span></div>
+</div>
+<div id="dbt-note"></div>
+<h3>Payoff by year</h3>
+<table class="data-table">
+<thead><tr><th>Year</th><th>Paid that year</th><th>Interest that year</th><th>Balance left</th></tr></thead>
+<tbody id="dbt-tbody"></tbody>
+</table>
+<div class="output" id="dbt-summary"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn btn-secondary btn-small" type="button" data-copy="#dbt-summary">Copy summary</button>
+<button class="btn btn-secondary btn-small" type="button" data-download="#dbt-summary" data-filename="debt-payoff-summary.txt">Download summary</button>
+</div>
+</div>
+<h3>Formula and assumptions</h3>
+<p class="note">Monthly interest rate i = APR &divide; 12 &divide; 100. Each month, interest = balance &times; i, then your payment reduces the balance. The last payment is smaller — just enough to clear what is left.<br>
+Months to pay off can also be estimated with: n = &minus;ln(1 &minus; balance &times; i &divide; payment) &divide; ln(1 + i).<br>
+Total interest = total paid &minus; starting balance.<br>
+Assumptions: the APR stays fixed, you pay the same amount every month on time, and no new charges, fees or late payments are added. If your monthly payment is equal to or less than the monthly interest, the balance never falls and the debt is never paid off.</p>
+<p class="note">Results are estimates for planning only, not financial advice.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter your current debt balance.</li>
+<li>Enter the annual interest rate (APR) on the debt.</li>
+<li>Enter the fixed amount you can pay every month.</li>
+<li>Click "Calculate payoff plan" to see your months to payoff, total interest, total paid and debt-free date.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Why does it warn that my debt will never be paid off?</h3><p>If your monthly payment is less than or equal to the interest charged each month, the balance never goes down. You need to pay more than the monthly interest for the balance to fall.</p></div>
+<div class="faq-item"><h3>Does paying more each month really save money?</h3><p>Yes. A larger monthly payment shortens the payoff time, and fewer months of interest means less total interest paid.</p></div>
+<div class="faq-item"><h3>What if I make extra payments some months?</h3><p>Extra payments help even more. This calculator assumes one fixed payment each month, so treat extra payments as a bonus that brings the debt-free date forward.</p></div>
+<div class="faq-item"><h3>Does this include fees or new purchases?</h3><p>No. Fees, penalties and new charges are not included, so keep the card unused while you pay it down for the estimate to hold.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+<a href="monthly-budget-planner.html">Monthly Budget Planner</a>
+<a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function money(n) { return "$" + n.toFixed(2); }
+  function showError(msg, bad) {
+    var e = document.getElementById("dbt-error");
+    e.textContent = msg;
+    e.className = "alert " + (bad ? "alert-bad" : "alert-warn");
+    document.getElementById("dbt-results").classList.add("hidden");
+  }
+  document.getElementById("dbt-calc").addEventListener("click", function () {
+    var balance = parseFloat(document.getElementById("dbt-balance").value);
+    var apr = parseFloat(document.getElementById("dbt-apr").value);
+    var payment = parseFloat(document.getElementById("dbt-payment").value);
+    if (isNaN(balance) || balance <= 0) { showError("Please enter a valid balance greater than 0.", false); return; }
+    if (isNaN(apr) || apr < 0) { showError("Please enter a valid APR (0 or more).", false); return; }
+    if (isNaN(payment) || payment <= 0) { showError("Please enter a valid monthly payment greater than 0.", false); return; }
+    var i = apr / 100 / 12;
+    var monthlyInterest = balance * i;
+    if (i > 0 && payment <= monthlyInterest) {
+      showError("Warning: your monthly payment of " + money(payment) + " is not more than the monthly interest of " + money(monthlyInterest) + ". The balance will never go down — increase your payment to pay off this debt.", true);
+      return;
+    }
+    // Amortisation simulation, month by month.
+    var remaining = balance;
+    var totalInterest = 0;
+    var totalPaid = 0;
+    var months = 0;
+    var yearsRows = [];
+    var yearPaid = 0, yearInterest = 0, yearNum = 1;
+    while (remaining > 0.005 && months < 1200) {
+      var interest = remaining * i;
+      var pay = payment;
+      if (pay > remaining + interest) pay = remaining + interest;
+      remaining = remaining + interest - pay;
+      totalInterest += interest;
+      totalPaid += pay;
+      yearPaid += pay;
+      yearInterest += interest;
+      months++;
+      if (months % 12 === 0 || remaining <= 0.005) {
+        yearsRows.push([yearNum, yearPaid, yearInterest, Math.max(0, remaining)]);
+        yearPaid = 0; yearInterest = 0; yearNum++;
+      }
+    }
+    if (months >= 1200) { showError("This debt would take more than 100 years to pay off at this payment. Increase your monthly payment.", false); return; }
+    var freeDate = new Date();
+    freeDate.setMonth(freeDate.getMonth() + months);
+    var dateStr = freeDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    document.getElementById("dbt-error").className = "alert alert-warn hidden";
+    document.getElementById("dbt-stat-months").textContent = String(months);
+    document.getElementById("dbt-stat-interest").textContent = money(totalInterest);
+    document.getElementById("dbt-stat-total").textContent = money(totalPaid);
+    document.getElementById("dbt-stat-date").textContent = dateStr;
+    document.getElementById("dbt-note").innerHTML = '<div class="alert alert-ok">Paying ' + money(payment) + ' a month clears this debt in ' + months + ' month' + (months === 1 ? '' : 's') + '.</div>';
+    var rows = "";
+    yearsRows.forEach(function (r) {
+      rows += "<tr><td>" + r[0] + "</td><td>" + money(r[1]) + "</td><td>" + money(r[2]) + "</td><td>" + money(r[3]) + "</td></tr>";
+    });
+    document.getElementById("dbt-tbody").innerHTML = rows;
+    var lines = "Debt Payoff Summary\n";
+    lines += "Starting balance: " + money(balance) + "\n";
+    lines += "APR: " + apr.toFixed(2) + "%\n";
+    lines += "Monthly payment: " + money(payment) + "\n";
+    lines += "Months to pay off: " + months + "\n";
+    lines += "Total interest paid: " + money(totalInterest) + "\n";
+    lines += "Total paid: " + money(totalPaid) + "\n";
+    lines += "Debt-free date: " + dateStr + "\n";
+    lines += "Estimates for planning only, not financial advice.";
+    document.getElementById("dbt-summary").textContent = lines;
+    document.getElementById("dbt-results").classList.remove("hidden");
+  });
+  document.getElementById("dbt-reset").addEventListener("click", function () {
+    ["dbt-balance", "dbt-apr", "dbt-payment"].forEach(function (id) {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("dbt-error").className = "alert alert-warn hidden";
+    document.getElementById("dbt-results").classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

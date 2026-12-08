@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Minifier – Minify JS Online Free</title>
+<meta name="description" content="Minify JavaScript online for free. Remove comments and extra spaces to reduce file size and speed up your website.">
+<meta name="keywords" content="javascript minifier, js minifier, minify js online">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/javascript-minifier.html">
+<meta property="og:title" content="JavaScript Minifier – Minify JS Online Free">
+<meta property="og:description" content="Minify JavaScript online for free. Remove comments and extra spaces to reduce file size and speed up your website.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/javascript-minifier.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JavaScript Minifier – Minify JS Online Free">
+<meta name="twitter:description" content="Minify JavaScript online for free. Remove comments and extra spaces to reduce file size and speed up your website.">
+<meta name="ath-tool" content="JavaScript Minifier" data-href="/all-tools/tools/javascript-minifier.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JavaScript Minifier",
+  "url": "https://huain12.github.io/all-tools/tools/javascript-minifier.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "description": "Minify JavaScript online for free. Remove comments and extra spaces to reduce file size and speed up your website.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Web Developer Tools", "item": "https://huain12.github.io/all-tools/categories/web-developer-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "JavaScript Minifier", "item": "https://huain12.github.io/all-tools/tools/javascript-minifier.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/web-developer-tools.html">Web Developer Tools</a> &raquo; JavaScript Minifier</nav>
+<h1>JavaScript Minifier</h1>
+<p class="page-intro">Shrink your JavaScript by removing comments and extra whitespace, so your scripts download faster. Everything runs in your browser — your code never leaves your device.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<p class="alert alert-warn">Simple minifier, not a full parser: it removes comments with a small state machine that respects strings, then collapses whitespace. It does not rename variables or fully understand regex literals, so please check the result before using it in production.</p>
+<div class="field"><label for="jsm-input">Paste your JavaScript</label>
+<textarea id="jsm-input" rows="10" placeholder="function greet(name) { return 'Hello, ' + name; }"></textarea></div>
+<div class="row">
+<button class="btn btn-primary" id="jsm-minify" type="button">Minify JavaScript</button>
+<button class="btn btn-secondary" id="jsm-sample" type="button">Load sample</button>
+<button class="btn btn-secondary" id="jsm-clear" type="button">Clear</button>
+</div>
+<div id="jsm-alert"></div>
+<div class="field"><label for="jsm-output">Minified JavaScript</label>
+<textarea id="jsm-output" rows="10" readonly placeholder="Your minified JavaScript will appear here."></textarea></div>
+<div class="row">
+<button class="btn btn-primary" type="button" data-copy="#jsm-output">Copy result</button>
+<button class="btn btn-secondary" type="button" data-download="#jsm-output" data-filename="minified.js">Download .js</button>
+</div>
+<div class="stat-grid" id="jsm-stats"></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Paste your JavaScript into the input box, or click "Load sample" to try an example.</li>
+<li>Click "Minify JavaScript" to strip comments and collapse extra whitespace.</li>
+<li>Check the before and after sizes and the percentage saved.</li>
+<li>Copy the minified code or download it as a .js file.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Does minifying change how my code runs?</h3><p>Removing comments and whitespace does not change what the code does. This tool keeps string contents untouched, so text inside quotes stays exactly the same.</p></div>
+<div class="faq-item"><h3>Does it rename my variables?</h3><p>No. This is a simple minifier, not a full parser, so variable and function names are left as they are.</p></div>
+<div class="faq-item"><h3>What about regular expressions in my code?</h3><p>Regex literals are a known limit of simple minifiers: a slash inside a regex could be misread. Check the output carefully if your code uses regular expressions.</p></div>
+<div class="faq-item"><h3>Is my code uploaded anywhere?</h3><p>No. Minifying happens entirely in your browser, so your code never leaves your device.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="css-minifier.html">🗜️ CSS Minifier</a>
+<a href="json-formatter.html">📄 JSON Formatter</a>
+<a href="regex-tester.html">🔎 Regex Tester</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("jsm-input");
+  var output = document.getElementById("jsm-output");
+  var alertBox = document.getElementById("jsm-alert");
+  var stats = document.getElementById("jsm-stats");
+  function bytes(s) { return new Blob([s]).size; }
+  function minifyJs(src) {
+    var out = "";
+    var i = 0, n = src.length;
+    var str = null; /* "'", '"' or '`' when inside a string */
+    while (i < n) {
+      var c = src[i], nx = src[i + 1] || "";
+      if (str) {
+        out += c;
+        if (c === "\\" && i + 1 < n) { out += src[i + 1]; i += 2; continue; }
+        if (c === str) str = null;
+        i++;
+        continue;
+      }
+      if (c === "'" || c === '"' || c === "`") { str = c; out += c; i++; continue; }
+      if (c === "/" && nx === "/") { while (i < n && src[i] !== "\n") i++; continue; }
+      if (c === "/" && nx === "*") {
+        i += 2;
+        while (i < n && !(src[i] === "*" && src[i + 1] === "/")) i++;
+        i += 2;
+        continue;
+      }
+      out += c;
+      i++;
+    }
+    out = out.replace(/\s+/g, " ");
+    out = out.replace(/\s*([{}();,:=\[\]<>!&|?*%])\s*/g, "$1");
+    return out.trim();
+  }
+  document.getElementById("jsm-minify").addEventListener("click", function () {
+    var raw = input.value;
+    if (!raw.trim()) {
+      alertBox.innerHTML = '<div class="alert alert-warn">Please paste some JavaScript first.</div>';
+      output.value = ""; stats.innerHTML = "";
+      return;
+    }
+    var min = minifyJs(raw);
+    output.value = min;
+    alertBox.innerHTML = "";
+    var before = bytes(raw), after = bytes(min);
+    var saved = before > 0 ? ((before - after) / before * 100) : 0;
+    stats.innerHTML = '<div class="stat"><span class="num">' + before + '</span><span class="lbl">Bytes before</span></div>' +
+      '<div class="stat"><span class="num">' + after + '</span><span class="lbl">Bytes after</span></div>' +
+      '<div class="stat"><span class="num">' + saved.toFixed(1) + '%</span><span class="lbl">Saved</span></div>';
+  });
+  document.getElementById("jsm-sample").addEventListener("click", function () {
+    input.value = "// Greet the user\nfunction greet(name) {\n  var message = \"Hello, \" + name + \"!\"; // build the greeting\n  return message;\n}\n\n/* Show the greeting */\nconsole.log( greet(\"World\") );";
+    alertBox.innerHTML = ""; output.value = ""; stats.innerHTML = "";
+  });
+  document.getElementById("jsm-clear").addEventListener("click", function () {
+    input.value = ""; output.value = ""; alertBox.innerHTML = ""; stats.innerHTML = "";
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

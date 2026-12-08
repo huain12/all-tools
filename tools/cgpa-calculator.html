@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- REPLACE: keep title 20-70 chars, description 100-170 chars -->
+<title>CGPA Calculator – Calculate Cumulative GPA Free</title>
+<meta name="description" content="Calculate your CGPA online for free. Enter semester GPAs and credit hours to find your cumulative grade point average in seconds.">
+<meta name="keywords" content="cgpa calculator, calculate cgpa, cumulative gpa calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/cgpa-calculator.html">
+<meta property="og:title" content="CGPA Calculator – Calculate Cumulative GPA Free">
+<meta property="og:description" content="Calculate your CGPA online for free. Enter semester GPAs and credit hours to find your cumulative grade point average in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/cgpa-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CGPA Calculator – Calculate Cumulative GPA Free">
+<meta name="twitter:description" content="Calculate your CGPA online for free. Enter semester GPAs and credit hours to find your cumulative grade point average in seconds.">
+<!-- ath-tool meta: used by js/main.js for Recently Used Tools (content = tool name, data-href = site-root-relative URL) -->
+<meta name="ath-tool" content="CGPA Calculator" data-href="/all-tools/tools/cgpa-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CGPA Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/cgpa-calculator.html",
+  "applicationCategory": "Education",
+  "operatingSystem": "Any",
+  "description": "Calculate your CGPA online for free. Enter semester GPAs and credit hours to find your cumulative grade point average in seconds.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Education Tools", "item": "https://huain12.github.io/all-tools/categories/education-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "CGPA Calculator", "item": "https://huain12.github.io/all-tools/tools/cgpa-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/education-tools.html">Education Tools</a> &raquo; CGPA Calculator</nav>
+<h1>CGPA Calculator</h1>
+<p class="page-intro">Work out your CGPA from semester GPAs and credits. Add each semester with its GPA and credit hours, and your cumulative average is calculated in seconds.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+
+<div id="cgp-rows"></div>
+<div class="row" style="margin-top:6px">
+<button class="btn btn-secondary" id="cgp-add" type="button">+ Add Semester</button>
+<button class="btn btn-secondary" id="cgp-reset" type="button">Reset</button>
+<button class="btn btn-primary" id="cgp-calc" type="button">Calculate CGPA</button>
+</div>
+<div id="cgp-msg"></div>
+<div id="cgp-result-wrap" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="cgp-value">&ndash;</span><span class="lbl">Your CGPA</span></div>
+<div class="stat"><span class="num" id="cgp-credits">&ndash;</span><span class="lbl">Total Credits</span></div>
+<div class="stat"><span class="num" id="cgp-sems">&ndash;</span><span class="lbl">Semesters</span></div>
+</div>
+<pre class="output" id="cgp-result"></pre>
+<button class="btn btn-secondary btn-small" type="button" data-copy="#cgp-result">Copy Result</button>
+<div id="cgp-breakdown" style="margin-top:12px"></div>
+</div>
+<p class="note">CGPA = sum of (semester GPA &times; semester credits) &divide; total credits. Enter each semester GPA on the same 4.0 scale.</p>
+
+</div>
+<h2>How it works</h2>
+<ol class="steps"><li>Add a row for each semester you have completed.</li><li>Enter that semester's GPA (on the 4.0 scale) and its total credit hours.</li><li>Click Calculate CGPA to see your cumulative GPA, total credits and the full formula.</li><li>Use Copy Result to save or share your CGPA.</li></ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is CGPA calculated?</h3><p>CGPA = sum of (semester GPA x semester credits) divided by total credits. Semesters with more credits count more towards your CGPA.</p></div><div class="faq-item"><h3>Can I calculate CGPA from just one semester?</h3><p>Yes. With one semester entered, your CGPA equals that semester's GPA.</p></div><div class="faq-item"><h3>What if my university uses a 10-point scale?</h3><p>This calculator uses the 4.0 scale. If your university uses a 10-point scale, convert each semester GPA to the 4.0 scale first, or use the percentage equivalent your university publishes.</p></div><div class="faq-item"><h3>Do failed courses count in CGPA?</h3><p>In most universities, yes — a failed course still carries its credits with a GPA of 0. Enter it as a semester GPA of 0 with its credits to see the effect.</p></div>
+<h2>Related tools</h2>
+<div class="related"><a href="gpa-calculator.html">🎓 GPA Calculator</a><a href="grade-calculator.html">📝 Grade Calculator</a><a href="study-timetable-planner.html">📅 Study Timetable Planner</a></div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+
+var cgpRows = document.getElementById("cgp-rows");
+var cgpMsg = document.getElementById("cgp-msg");
+function cgpAddRow(label, gpa, credits) {
+  var d = document.createElement("div");
+  d.innerHTML = '<div class="row cgp-row" style="align-items:flex-end">' +
+    '<div class="field"><label>Semester</label><input type="text" class="cgp-label" placeholder="e.g. Semester 1" value="' + (label || "") + '"></div>' +
+    '<div class="field"><label>Semester GPA (0&ndash;4)</label><input type="number" class="cgp-gpa" min="0" max="4" step="0.01" placeholder="3.5" value="' + (gpa || "") + '"></div>' +
+    '<div class="field"><label>Credit hours</label><input type="number" class="cgp-credits-in" min="0" step="0.5" placeholder="15" value="' + (credits || "") + '"></div>' +
+    '<div class="field"><button class="btn btn-secondary btn-small cgp-remove" type="button">Remove</button></div></div>';
+  cgpRows.appendChild(d.firstChild);
+}
+cgpAddRow("Semester 1", "3.5", 15); cgpAddRow("Semester 2", "3.8", 15);
+cgpRows.addEventListener("click", function (e) {
+  if (e.target.classList.contains("cgp-remove")) {
+    if (cgpRows.querySelectorAll(".cgp-row").length <= 1) {
+      cgpMsg.innerHTML = '<div class="alert alert-warn">You need at least one semester to calculate a CGPA.</div>';
+      return;
+    }
+    e.target.closest(".cgp-row").remove();
+  }
+});
+document.getElementById("cgp-add").addEventListener("click", function () { cgpAddRow("", "", ""); });
+document.getElementById("cgp-reset").addEventListener("click", function () {
+  cgpRows.innerHTML = ""; cgpAddRow("", "", ""); cgpAddRow("", "", "");
+  document.getElementById("cgp-result-wrap").classList.add("hidden"); cgpMsg.innerHTML = "";
+});
+document.getElementById("cgp-calc").addEventListener("click", function () {
+  var rows = cgpRows.querySelectorAll(".cgp-row");
+  var totalPoints = 0, totalCredits = 0, lines = [], ok = true;
+  rows.forEach(function (r, i) {
+    var label = r.querySelector(".cgp-label").value.trim() || ("Semester " + (i + 1));
+    var gpa = parseFloat(r.querySelector(".cgp-gpa").value);
+    var credits = parseFloat(r.querySelector(".cgp-credits-in").value);
+    if (isNaN(gpa) || gpa < 0 || gpa > 4 || isNaN(credits) || credits <= 0) { ok = false; return; }
+    totalPoints += gpa * credits; totalCredits += credits;
+    lines.push({ label: label, gpa: gpa, credits: credits, pts: gpa * credits });
+  });
+  if (!ok || rows.length === 0 || totalCredits <= 0) {
+    cgpMsg.innerHTML = '<div class="alert alert-warn">Please enter a semester GPA between 0 and 4 and credits greater than 0 for every semester.</div>';
+    document.getElementById("cgp-result-wrap").classList.add("hidden");
+    return;
+  }
+  var cgpa = totalPoints / totalCredits;
+  cgpMsg.innerHTML = "";
+  document.getElementById("cgp-value").textContent = cgpa.toFixed(2);
+  document.getElementById("cgp-credits").textContent = totalCredits;
+  document.getElementById("cgp-sems").textContent = rows.length;
+  var formulaParts = lines.map(function (l) { return l.gpa + " x " + l.credits; }).join(" + ");
+  document.getElementById("cgp-result").textContent =
+    "Your CGPA is " + cgpa.toFixed(2) + " out of 4.0\nTotal credits: " + totalCredits +
+    "\nFormula: CGPA = (" + formulaParts + ") / " + totalCredits + " = " + totalPoints.toFixed(2) + " / " + totalCredits + " = " + cgpa.toFixed(2);
+  document.getElementById("cgp-breakdown").innerHTML =
+    '<table class="data-table"><thead><tr><th>Semester</th><th>GPA</th><th>Credits</th><th>GPA x credits</th></tr></thead><tbody>' +
+    lines.map(function (l) { return "<tr><td>" + l.label.replace(/</g, "&lt;") + "</td><td>" + l.gpa.toFixed(2) + "</td><td>" + l.credits + "</td><td>" + l.pts.toFixed(2) + "</td></tr>"; }).join("") +
+    "</tbody></table>";
+  document.getElementById("cgp-result-wrap").classList.remove("hidden");
+});
+
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

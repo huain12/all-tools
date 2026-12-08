@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>60-Second Typing Challenge – 1 Minute Typing Test</title>
+<meta name="description" content="Take the 60-second typing challenge for free. Type as many words as you can in one minute and get your WPM and accuracy score.">
+<meta name="keywords" content="60 second typing test, 1 minute typing test, typing challenge">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/60-second-typing-challenge.html">
+<meta property="og:title" content="60-Second Typing Challenge – 1 Minute Typing Test">
+<meta property="og:description" content="Take the 60-second typing challenge for free. Type as many words as you can in one minute and get your WPM and accuracy score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/60-second-typing-challenge.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="60-Second Typing Challenge – 1 Minute Typing Test">
+<meta name="twitter:description" content="Take the 60-second typing challenge for free. Type as many words as you can in one minute and get your WPM and accuracy score.">
+<meta name="ath-tool" content="60-Second Typing Challenge" data-href="/all-tools/tools/60-second-typing-challenge.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "60-Second Typing Challenge",
+  "url": "https://huain12.github.io/all-tools/tools/60-second-typing-challenge.html",
+  "applicationCategory": "Utilities",
+  "operatingSystem": "Any",
+  "description": "Take the 60-second typing challenge for free. Type as many words as you can in one minute and get your WPM and accuracy score.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Typing Tools", "item": "https://huain12.github.io/all-tools/categories/typing-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "60-Second Typing Challenge", "item": "https://huain12.github.io/all-tools/tools/60-second-typing-challenge.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/typing-tools.html">Typing Tools</a> &raquo; 60-Second Typing Challenge</nav>
+<h1>60-Second Typing Challenge</h1>
+<p class="page-intro">Type as much as you can in 60 seconds. New words keep appearing as you type — how many words can you finish before the clock runs out?</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="row" style="align-items:center">
+<div class="field" style="margin-bottom:0"><label>Time left</label><div class="output" id="ch6-time" style="min-height:0;font-weight:700;font-size:1.2rem">60s</div></div>
+<div class="field" style="margin-bottom:0"><label>Words completed</label><div class="output" id="ch6-words" style="min-height:0;font-weight:700;font-size:1.2rem">0</div></div>
+<div class="field" style="margin-bottom:0"><label>Best score (words)</label><div class="output" id="ch6-best" style="min-height:0;font-weight:700;font-size:1.2rem">0</div></div>
+</div>
+<div class="typing-box" id="ch6-box" tabindex="0" role="textbox" aria-label="Word stream. Click here and start typing."></div>
+<input type="text" id="ch6-hidden" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+<p class="note">Click Start, then type the words in order. A new random word appears every time you finish one — the stream never ends.</p>
+<div class="row">
+<button class="btn btn-primary" id="ch6-start" type="button">Start challenge</button>
+<button class="btn btn-secondary" id="ch6-restart" type="button">Restart</button>
+</div>
+<div id="ch6-results" class="hidden">
+<h3>Your results</h3>
+<div class="stat-grid">
+<div class="stat"><span class="num" id="ch6-wpm">0</span><span class="lbl">Words per minute (WPM)</span></div>
+<div class="stat"><span class="num" id="ch6-acc">0%</span><span class="lbl">Accuracy</span></div>
+<div class="stat"><span class="num" id="ch6-done">0</span><span class="lbl">Words completed</span></div>
+<div class="stat"><span class="num" id="ch6-best2">0</span><span class="lbl">Best score (words)</span></div>
+</div>
+<p class="note" id="ch6-note"></p>
+</div>
+<div id="ch6-msg" class="alert alert-ok hidden"></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Click Start challenge — the 60-second countdown begins at once.</li>
+<li>Type the words in order, including the space after each word. Correct letters turn green, mistakes turn red.</li>
+<li>Every time you finish a word, a new random word appears at the end of the stream, so you never run out of text.</li>
+<li>Press Backspace to fix a mistake; the cursor moves back and the letter is un-marked.</li>
+<li>When time runs out, your WPM, accuracy and words completed appear — and your best score is saved on this device.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is the score counted?</h3><p>Your score is the number of words you completed (typed, including the space after the word) in 60 seconds. In a 60-second test, words completed equals your WPM.</p></div>
+<div class="faq-item"><h3>Where is my best score saved?</h3><p>In your browser on this device only, using local storage. It is shown at the top of the tool and in your results each time you beat it.</p></div>
+<div class="faq-item"><h3>Do mistakes lower my score?</h3><p>A word only counts as completed when you move past it, and accuracy is reported separately — so fast but sloppy typing shows up as a low accuracy score.</p></div>
+<div class="faq-item"><h3>Can I restart mid-challenge?</h3><p>Yes — Restart gives you a fresh random word stream and a fresh 60 seconds.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="typing-speed-test.html">⌨️ Typing Speed Test</a>
+<a href="typing-accuracy-test.html">🎯 Typing Accuracy Test</a>
+<a href="keyboard-practice-tool.html">🎹 Keyboard Practice Tool</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var WORDS = ["time","day","home","book","water","light","green","happy","quick","brown","river","stone","music","plant","world","dream","smile","cloud","bread","field","apple","train","house","night","morning","friend","school","garden","window","market","letter","summer","winter","travel","animal","people","family","little","better","always","before","after","under","above","around","between","because","through","another","morning","evening","picture","country","journey","weather","beautiful","important","together","morning"];
+  var box = document.getElementById("ch6-box");
+  var hidden = document.getElementById("ch6-hidden");
+  var BEST_KEY = "ath-typing-best";
+  function getBest() { try { return parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+  function setBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
+  var text = "", pos = 0, correct = 0, wrong = 0, wordsDone = 0, started = false, finished = false;
+  var startTime = 0, remaining = 60, timer = null, marks = [], wordStart = 0;
+  function randomWord() { return WORDS[Math.floor(Math.random() * WORDS.length)]; }
+  function addWords(n) { for (var i = 0; i < n; i++) { text += (text ? " " : "") + randomWord(); } }
+  function render() {
+    box.innerHTML = "";
+    for (var i = 0; i < text.length; i++) {
+      var s = document.createElement("span");
+      s.textContent = text[i];
+      if (marks[i] === true) s.className = "ok";
+      else if (marks[i] === false) s.className = "bad";
+      else if (i === pos && !finished) s.className = "current";
+      box.appendChild(s);
+    }
+  }
+  function updateLive() {
+    document.getElementById("ch6-time").textContent = remaining + "s";
+    document.getElementById("ch6-words").textContent = wordsDone;
+    document.getElementById("ch6-best").textContent = getBest();
+  }
+  function finish() {
+    if (finished) return;
+    finished = true;
+    if (timer) { clearInterval(timer); timer = null; }
+    var typed = correct + wrong;
+    var acc = typed ? Math.round(correct / typed * 100) : 100;
+    var wpm = wordsDone;
+    var best = getBest();
+    var isNewBest = wordsDone > best;
+    if (isNewBest) { setBest(wordsDone); best = wordsDone; }
+    document.getElementById("ch6-wpm").textContent = wpm;
+    document.getElementById("ch6-acc").textContent = acc + "%";
+    document.getElementById("ch6-done").textContent = wordsDone;
+    document.getElementById("ch6-best2").textContent = best;
+    document.getElementById("ch6-note").textContent = isNewBest ? "New best score — well done." : "Best score on this device: " + best + " words.";
+    document.getElementById("ch6-results").classList.remove("hidden");
+    var m = document.getElementById("ch6-msg");
+    m.textContent = "Time is up: " + wordsDone + " words at " + acc + "% accuracy." + (isNewBest ? " New best score." : "");
+    m.classList.remove("hidden");
+    updateLive(); render();
+  }
+  function reset() {
+    text = ""; pos = 0; correct = 0; wrong = 0; wordsDone = 0; started = false; finished = false; remaining = 60; marks = []; wordStart = 0;
+    if (timer) { clearInterval(timer); timer = null; }
+    addWords(30);
+    document.getElementById("ch6-results").classList.add("hidden");
+    document.getElementById("ch6-msg").classList.add("hidden");
+    render(); updateLive();
+  }
+  function start() {
+    reset();
+    started = true; startTime = Date.now();
+    timer = setInterval(function () {
+      remaining = 60 - Math.floor((Date.now() - startTime) / 1000);
+      if (remaining <= 0) { remaining = 0; updateLive(); finish(); return; }
+      updateLive();
+    }, 250);
+    hidden.focus();
+  }
+  hidden.addEventListener("keydown", function (e) {
+    if (finished || !started) return;
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      if (pos > 0) {
+        pos--;
+        if (marks[pos] === true) correct--; else if (marks[pos] === false) wrong--;
+        marks[pos] = undefined;
+        if (text[pos] === " " && wordsDone > 0) { wordsDone--; wordStart = 0; }
+        render();
+      }
+      return;
+    }
+    if (e.key.length !== 1) return;
+    if (pos >= text.length) return;
+    var ok = e.key === text[pos];
+    marks[pos] = ok; if (ok) correct++; else wrong++;
+    if (text[pos] === " ") { wordsDone++; wordStart = pos + 1; if (text.length - pos < 40) addWords(10); }
+    pos++; render(); updateLive();
+  });
+  box.addEventListener("click", function () { hidden.focus(); });
+  document.getElementById("ch6-start").addEventListener("click", start);
+  document.getElementById("ch6-restart").addEventListener("click", function () { start(); });
+  reset();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

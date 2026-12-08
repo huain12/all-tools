@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Fund Calculator – How Much to Save?</title>
+<meta name="description" content="Calculate your emergency fund for free. Enter your monthly expenses to find out how much you should save for 3 to 6 months of cover.">
+<meta name="keywords" content="emergency fund calculator, emergency savings calculator, rainy day fund">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/emergency-fund-calculator.html">
+<meta property="og:title" content="Emergency Fund Calculator – How Much to Save?">
+<meta property="og:description" content="Calculate your emergency fund for free. Enter your monthly expenses to find out how much you should save for 3 to 6 months of cover.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/emergency-fund-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Emergency Fund Calculator – How Much to Save?">
+<meta name="twitter:description" content="Calculate your emergency fund for free. Enter your monthly expenses to find out how much you should save for 3 to 6 months of cover.">
+<meta name="ath-tool" content="Emergency Fund Calculator" data-href="/all-tools/tools/emergency-fund-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Emergency Fund Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/emergency-fund-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate your emergency fund for free. Enter your monthly expenses to find out how much you should save for 3 to 6 months of cover.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Finance Tools", "item": "https://huain12.github.io/all-tools/categories/finance-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Emergency Fund Calculator", "item": "https://huain12.github.io/all-tools/tools/emergency-fund-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/finance-tools.html">Finance Tools</a> &raquo; Emergency Fund Calculator</nav>
+<h1>Emergency Fund Calculator</h1>
+<p class="page-intro">How big should your emergency fund be? Add up your essential monthly expenses and pick how many months of cover you want, to see your target fund for 3, 6, 9 and 12 months.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<h3>Essential monthly expenses</h3>
+<div class="grid-2">
+<div class="field"><label for="emf-housing">Housing (rent / mortgage)</label><input type="number" id="emf-housing" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="emf-food">Food &amp; groceries</label><input type="number" id="emf-food" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="emf-transport">Transport</label><input type="number" id="emf-transport" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="emf-bills">Bills &amp; utilities</label><input type="number" id="emf-bills" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="emf-insurance">Insurance &amp; health</label><input type="number" id="emf-insurance" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="emf-other">Other essentials</label><input type="number" id="emf-other" min="0" step="0.01" placeholder="0"></div>
+</div>
+<div class="field">
+<label for="emf-months">Months of cover you want</label>
+<select id="emf-months">
+<option value="3">3 months</option>
+<option value="6" selected>6 months</option>
+<option value="9">9 months</option>
+<option value="12">12 months</option>
+</select>
+<span class="hint">The common recommendation is 3–6 months of essential expenses.</span>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="emf-calc" type="button">Calculate emergency fund</button>
+<button class="btn btn-secondary" id="emf-reset" type="button">Reset</button>
+</div>
+<div id="emf-error" class="alert alert-warn hidden" role="alert"></div>
+<div id="emf-results" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="emf-stat-monthly">$0.00</span><span class="lbl">Monthly essentials</span></div>
+<div class="stat"><span class="num" id="emf-stat-target">$0.00</span><span class="lbl">Your target fund</span></div>
+<div class="stat"><span class="num" id="emf-stat-cover">0</span><span class="lbl">Months of cover</span></div>
+</div>
+<div id="emf-note"></div>
+<h3>Target fund for each option</h3>
+<table class="data-table">
+<thead><tr><th>Months of cover</th><th>Target fund</th><th>Note</th></tr></thead>
+<tbody id="emf-tbody"></tbody>
+</table>
+<div class="output" id="emf-summary"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn btn-secondary btn-small" type="button" data-copy="#emf-summary">Copy summary</button>
+<button class="btn btn-secondary btn-small" type="button" data-download="#emf-summary" data-filename="emergency-fund-summary.txt">Download summary</button>
+</div>
+</div>
+<h3>Formula and assumptions</h3>
+<p class="note">Monthly essential expenses = Housing + Food + Transport + Bills + Insurance &amp; health + Other essentials.<br>
+Target fund = Monthly essential expenses &times; Months of cover.<br>
+Assumptions: only essential spending counts (not holidays or luxuries); your expenses stay the same each month; the fund is kept in an easily accessible savings account and only used for real emergencies. The common recommendation is 3–6 months of essential expenses; people with variable income or a single income often aim for 6–12 months.</p>
+<p class="note">Results are estimates for planning only, not financial advice.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter your essential monthly expenses in each category. Skip luxuries — only count what you must pay to live.</li>
+<li>Choose how many months of cover you want (3, 6, 9 or 12).</li>
+<li>Click "Calculate emergency fund" to see your monthly essentials and your target fund.</li>
+<li>Compare all four options in the table — your selected option is highlighted.</li>
+<li>Use Copy or Download to keep a copy of your target.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How many months should I save for?</h3><p>The common recommendation is 3–6 months of essential expenses. If your income is variable, or you are the only earner in your household, 6–12 months gives more safety.</p></div>
+<div class="faq-item"><h3>Should I count luxuries like streaming or eating out?</h3><p>No. An emergency fund covers essentials only — housing, food, transport, bills, insurance and health. Luxuries can be paused in an emergency.</p></div>
+<div class="faq-item"><h3>Where should I keep my emergency fund?</h3><p>In a separate, easily accessible savings account — not invested, and not in the same account as your everyday spending, so you are not tempted to dip into it.</p></div>
+<div class="faq-item"><h3>What if I cannot save the full amount at once?</h3><p>That is normal. Start with a smaller first goal, such as one month of expenses, then build up month by month until you reach your target.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="monthly-budget-planner.html">Monthly Budget Planner</a>
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="personal-expense-tracker.html">Personal Expense Tracker</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function money(n) { return "$" + n.toFixed(2); }
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) ? 0 : v;
+  }
+  function showError(msg) {
+    var e = document.getElementById("emf-error");
+    e.textContent = msg;
+    e.classList.remove("hidden");
+    document.getElementById("emf-results").classList.add("hidden");
+  }
+  document.getElementById("emf-calc").addEventListener("click", function () {
+    var fields = [
+      ["Housing", num("emf-housing")],
+      ["Food & groceries", num("emf-food")],
+      ["Transport", num("emf-transport")],
+      ["Bills & utilities", num("emf-bills")],
+      ["Insurance & health", num("emf-insurance")],
+      ["Other essentials", num("emf-other")]
+    ];
+    var bad = false;
+    fields.forEach(function (f) { if (f[1] < 0) bad = true; });
+    if (bad) { showError("Expense amounts cannot be negative."); return; }
+    var monthly = 0;
+    fields.forEach(function (f) { monthly += f[1]; });
+    if (monthly <= 0) { showError("Please enter at least one essential expense greater than 0."); return; }
+    var selected = parseInt(document.getElementById("emf-months").value, 10);
+    var target = monthly * selected;
+    document.getElementById("emf-error").classList.add("hidden");
+    document.getElementById("emf-stat-monthly").textContent = money(monthly);
+    document.getElementById("emf-stat-target").textContent = money(target);
+    document.getElementById("emf-stat-cover").textContent = String(selected);
+    var note = document.getElementById("emf-note");
+    if (selected <= 6) {
+      note.innerHTML = '<div class="alert alert-ok">' + selected + ' months of cover matches the common 3–6 month recommendation.</div>';
+    } else {
+      note.innerHTML = '<div class="alert alert-warn">' + selected + ' months of cover is above the common 3–6 month recommendation — a strong safety net for variable or single incomes.</div>';
+    }
+    var options = [
+      [3, "Starter fund — the minimum most guides suggest"],
+      [6, "Common recommendation"],
+      [9, "Extra safety for variable income"],
+      [12, "A full year of essentials"]
+    ];
+    var rows = "";
+    options.forEach(function (o) {
+      var val = monthly * o[0];
+      var hl = o[0] === selected ? ' style="background:var(--primary-soft);font-weight:700"' : "";
+      var tag = o[0] === selected ? " — your selection" : "";
+      rows += "<tr" + hl + "><td>" + o[0] + " months" + tag + "</td><td>" + money(val) + "</td><td>" + o[1] + "</td></tr>";
+    });
+    document.getElementById("emf-tbody").innerHTML = rows;
+    var lines = "Emergency Fund Summary\n";
+    lines += "Monthly essential expenses: " + money(monthly) + "\n";
+    options.forEach(function (o) { lines += o[0] + " months: " + money(monthly * o[0]) + "\n"; });
+    lines += "Your selected cover: " + selected + " months = " + money(target) + "\n";
+    lines += "The common recommendation is 3-6 months of essential expenses.\n";
+    lines += "Estimates for planning only, not financial advice.";
+    document.getElementById("emf-summary").textContent = lines;
+    document.getElementById("emf-results").classList.remove("hidden");
+  });
+  document.getElementById("emf-reset").addEventListener("click", function () {
+    ["emf-housing", "emf-food", "emf-transport", "emf-bills", "emf-insurance", "emf-other"].forEach(function (id) {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("emf-months").value = "6";
+    document.getElementById("emf-error").classList.add("hidden");
+    document.getElementById("emf-results").classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brick Calculator – How Many Bricks Do You Need?</title>
+<meta name="description" content="Calculate the number of bricks you need for free. Enter wall length, height and thickness to get an accurate brick count with mortar.">
+<meta name="keywords" content="brick calculator, bricks needed calculator, brick wall calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/brick-calculator.html">
+<meta property="og:title" content="Brick Calculator – How Many Bricks Do You Need?">
+<meta property="og:description" content="Calculate the number of bricks you need for free. Enter wall length, height and thickness to get an accurate brick count with mortar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/brick-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Brick Calculator – How Many Bricks Do You Need?">
+<meta name="twitter:description" content="Calculate the number of bricks you need for free. Enter wall length, height and thickness to get an accurate brick count with mortar.">
+<meta name="ath-tool" content="Brick Calculator" data-href="/all-tools/tools/brick-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Brick Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/brick-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate the number of bricks you need for free. Enter wall length, height and thickness to get an accurate brick count with mortar.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Construction Calculators", "item": "https://huain12.github.io/all-tools/categories/construction-calculators.html" },
+    { "@type": "ListItem", "position": 3, "name": "Brick Calculator", "item": "https://huain12.github.io/all-tools/tools/brick-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/construction-calculators.html">Construction Calculators</a> &raquo; Brick Calculator</nav>
+<h1>Brick Calculator</h1>
+<p class="page-intro">Work out how many bricks your wall needs, plus the cement and sand for the mortar. Enter the wall size, choose a brick size, and get an accurate count in seconds.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label class="lbl" for="brk-length">Wall length (m)</label><input class="num" type="number" id="brk-length" min="0" step="0.01" placeholder="e.g. 3" value="3"></div>
+<div class="field"><label class="lbl" for="brk-height">Wall height (m)</label><input class="num" type="number" id="brk-height" min="0" step="0.01" placeholder="e.g. 3" value="3"></div>
+<div class="field"><label class="lbl" for="brk-thickness">Wall thickness</label>
+<select id="brk-thickness">
+<option value="0.115" selected>Half brick — 115 mm</option>
+<option value="0.23">One brick — 230 mm</option>
+</select></div>
+<div class="field"><label class="lbl" for="brk-size">Brick size</label>
+<select id="brk-size">
+<option value="0.19,0.09,0.09" selected>Standard — 190 &times; 90 &times; 90 mm</option>
+<option value="0.23,0.11,0.07">Modular — 230 &times; 110 &times; 70 mm</option>
+</select></div>
+<div class="field"><label class="lbl" for="brk-wastage">Wastage allowance (%)</label><input class="num" type="number" id="brk-wastage" min="0" max="30" step="1" value="5"></div>
+<div class="field"><label class="lbl" for="brk-mortar">Mortar mix (cement : sand)</label>
+<select id="brk-mortar">
+<option value="1,6" selected>1 : 6 — general brickwork</option>
+<option value="1,4">1 : 4 — load-bearing walls</option>
+<option value="1,3">1 : 3 — exposed / rich mix</option>
+</select></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="brk-calc" type="button">Calculate</button>
+<button class="btn btn-secondary" id="brk-reset" type="button">Reset</button>
+</div>
+<div class="alert alert-warn hidden" id="brk-error" role="alert"></div>
+<div class="output hidden" id="brk-output"></div>
+<div class="row hidden" id="brk-copy-row"><button class="btn btn-small" type="button" data-copy="#brk-output">Copy results</button></div>
+<p class="note"><strong>Formula:</strong> Wall volume = length &times; height &times; thickness. One brick with a 10 mm mortar joint = (length + 0.01) &times; (height + 0.01) &times; (width + 0.01). Brick count = wall volume &divide; volume of one brick with mortar. Mortar volume = wall volume &minus; (bricks &times; volume of one brick without mortar). Dry mortar = wet mortar &times; 1.33, split by the mortar mix ratio; cement bags = cement volume &times; 1,440 kg/m&sup3; &divide; 50 kg.</p>
+<p class="note"><strong>Example:</strong> a 3 m &times; 3 m &times; 0.23 m wall with standard 190 &times; 90 &times; 90 mm bricks needs about 1,035 bricks, 2.61 bags of cement and 0.54 m&sup3; of sand for the mortar (before wastage).</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Measure the wall's length and height in metres and choose its thickness (half brick or one brick).</li>
+<li>Select the brick size you will buy — standard 190 &times; 90 &times; 90 mm or modular 230 &times; 110 &times; 70 mm.</li>
+<li>Set a wastage allowance (5% is normal) and the mortar mix, then click Calculate.</li>
+<li>Order the brick count shown, plus the cement bags and sand for the mortar.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How many bricks are in 1 cubic metre of wall?</h3><p>With standard 190 &times; 90 &times; 90 mm bricks and 10 mm mortar joints, about 500 bricks make 1 m&sup3; of wall. A one-brick (230 mm) wall of 3 m &times; 3 m needs about 1,035 bricks.</p></div>
+<div class="faq-item"><h3>How much mortar do I need per 1,000 bricks?</h3><p>About 0.46 m&sup3; of wet mortar (0.61 m&sup3; dry) per 1,000 standard bricks. With a 1:6 mix that is roughly 2.5 bags of cement and 0.53 m&sup3; of sand.</p></div>
+<div class="faq-item"><h3>Should I add wastage to my brick order?</h3><p>Yes. Allow 5% for breakage and cutting on straight walls, and 7–10% if the wall has many openings, corners or curves.</p></div>
+<div class="faq-item"><h3>What mortar mix should I use for brickwork?</h3><p>1:6 (cement : sand) is standard for general brickwork. Use 1:4 for load-bearing walls and 1:3 where the brickwork will be exposed to weather.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="cement-calculator.html">🏗️ Cement Calculator</a>
+<a href="concrete-calculator.html">🏢 Concrete Calculator</a>
+<a href="paint-quantity-calculator.html">🎨 Paint Quantity Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var lenEl = document.getElementById("brk-length");
+  var hgtEl = document.getElementById("brk-height");
+  var thkEl = document.getElementById("brk-thickness");
+  var sizeEl = document.getElementById("brk-size");
+  var wstEl = document.getElementById("brk-wastage");
+  var morEl = document.getElementById("brk-mortar");
+  var errEl = document.getElementById("brk-error");
+  var outEl = document.getElementById("brk-output");
+  var copyRow = document.getElementById("brk-copy-row");
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  }
+  function fmt(n, d) { return n.toFixed(d === undefined ? 3 : d); }
+  document.getElementById("brk-calc").addEventListener("click", function () {
+    var L = parseFloat(lenEl.value), H = parseFloat(hgtEl.value);
+    var T = parseFloat(thkEl.value);
+    var wst = parseFloat(wstEl.value);
+    if (isNaN(L) || isNaN(H) || L <= 0 || H <= 0) {
+      showError("Please enter a wall length and height greater than zero (in metres).");
+      return;
+    }
+    if (isNaN(wst) || wst < 0 || wst > 30) {
+      showError("Please enter a wastage allowance between 0% and 30%.");
+      return;
+    }
+    var dims = sizeEl.value.split(",").map(function (x) { return parseFloat(x); });
+    var mortar = morEl.value.split(",").map(function (x) { return parseFloat(x); });
+    var mortarTotal = mortar[0] + mortar[1];
+    var wallVol = L * H * T;
+    var brickVol = dims[0] * dims[1] * dims[2];
+    var brickVolMortar = (dims[0] + 0.01) * (dims[1] + 0.01) * (dims[2] + 0.01);
+    var bricks = Math.ceil(wallVol / brickVolMortar - 1e-9);
+    var mortarWet = wallVol - bricks * brickVol;
+    if (mortarWet < 0) { mortarWet = 0; }
+    var mortarDry = mortarWet * 1.33;
+    var cemVol = mortarDry * mortar[0] / mortarTotal;
+    var sandVol = mortarDry * mortar[1] / mortarTotal;
+    var cemKg = cemVol * 1440;
+    var bags = cemKg / 50;
+    var bricksWithWastage = Math.ceil(bricks * (1 + wst / 100));
+    errEl.classList.add("hidden");
+    outEl.innerHTML =
+      '<div class="stat-grid">' +
+      '<div><strong>' + bricks.toLocaleString() + '</strong><span>Bricks needed</span></div>' +
+      '<div><strong>' + bricksWithWastage.toLocaleString() + '</strong><span>With ' + wst + '% wastage</span></div>' +
+      '<div><strong>' + bags.toFixed(2) + ' bags</strong><span>Cement for mortar (50 kg)</span></div>' +
+      '<div><strong>' + fmt(sandVol) + ' m&sup3;</strong><span>Sand for mortar</span></div>' +
+      '<div><strong>' + fmt(mortarWet) + ' m&sup3;</strong><span>Wet mortar volume</span></div>' +
+      '<div><strong>' + fmt(wallVol) + ' m&sup3;</strong><span>Wall volume</span></div>' +
+      '</div>' +
+      '<table class="data-table"><thead><tr><th>Item</th><th>Quantity</th></tr></thead><tbody>' +
+      '<tr><td>Bricks</td><td>' + bricks.toLocaleString() + ' (' + bricksWithWastage.toLocaleString() + ' with ' + wst + '% wastage)</td></tr>' +
+      '<tr><td>Cement (mortar)</td><td>' + bags.toFixed(2) + ' bags (' + cemKg.toFixed(1) + ' kg)</td></tr>' +
+      '<tr><td>Sand (mortar)</td><td>' + fmt(sandVol) + ' m&sup3;</td></tr>' +
+      '<tr><td>Wet mortar</td><td>' + fmt(mortarWet) + ' m&sup3;</td></tr>' +
+      '</tbody></table>' +
+      '<p class="note">Formula: wall volume = ' + fmt(wallVol) + ' m&sup3;; one brick with mortar = ' + fmt(brickVolMortar, 5) + ' m&sup3;; bricks = ' + fmt(wallVol) + ' &divide; ' + fmt(brickVolMortar, 5) + ' = ' + bricks + '. Mortar = ' + fmt(wallVol) + ' &minus; (' + bricks + ' &times; ' + fmt(brickVol, 5) + ') = ' + fmt(mortarWet) + ' m&sup3; wet.</p>';
+    outEl.classList.remove("hidden");
+    copyRow.classList.remove("hidden");
+  });
+  document.getElementById("brk-reset").addEventListener("click", function () {
+    lenEl.value = ""; hgtEl.value = ""; wstEl.value = "5";
+    errEl.classList.add("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

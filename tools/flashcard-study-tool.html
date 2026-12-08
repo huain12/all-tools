@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- REPLACE: keep title 20-70 chars, description 100-170 chars -->
+<title>Flashcard Study Tool – Make Flashcards Online Free</title>
+<meta name="description" content="Make free flashcards online and study by flipping them. Add your own questions and answers, shuffle the deck, and learn faster.">
+<meta name="keywords" content="flashcard maker, study flashcards online, flashcard study tool">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/flashcard-study-tool.html">
+<meta property="og:title" content="Flashcard Study Tool – Make Flashcards Online Free">
+<meta property="og:description" content="Make free flashcards online and study by flipping them. Add your own questions and answers, shuffle the deck, and learn faster.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/flashcard-study-tool.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flashcard Study Tool – Make Flashcards Online Free">
+<meta name="twitter:description" content="Make free flashcards online and study by flipping them. Add your own questions and answers, shuffle the deck, and learn faster.">
+<!-- ath-tool meta: used by js/main.js for Recently Used Tools (content = tool name, data-href = site-root-relative URL) -->
+<meta name="ath-tool" content="Flashcard Study Tool" data-href="/all-tools/tools/flashcard-study-tool.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Flashcard Study Tool",
+  "url": "https://huain12.github.io/all-tools/tools/flashcard-study-tool.html",
+  "applicationCategory": "Education",
+  "operatingSystem": "Any",
+  "description": "Make free flashcards online and study by flipping them. Add your own questions and answers, shuffle the deck, and learn faster.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Education Tools", "item": "https://huain12.github.io/all-tools/categories/education-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Flashcard Study Tool", "item": "https://huain12.github.io/all-tools/tools/flashcard-study-tool.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/education-tools.html">Education Tools</a> &raquo; Flashcard Study Tool</nav>
+<h1>Flashcard Study Tool</h1>
+<p class="page-intro">Create flashcards and flip through them to memorize faster. Add your own questions and answers, flip the card to check yourself, and shuffle the deck when you are ready for a challenge.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+
+<div class="grid-2">
+<div class="field"><label for="flc-q">Question</label>
+<input type="text" id="flc-q" placeholder="e.g. What is the capital of France?"></div>
+<div class="field"><label for="flc-a">Answer</label>
+<input type="text" id="flc-a" placeholder="e.g. Paris"></div>
+</div>
+<button class="btn btn-primary" id="flc-add" type="button">Add Flashcard</button>
+<div id="flc-msg"></div>
+<div class="flashcard" id="flc-card" tabindex="0" role="button" aria-label="Flashcard, click to flip">
+<span id="flc-card-text">Add a flashcard to start studying.</span>
+</div>
+<p class="note" id="flc-hint" style="text-align:center">Click the card to flip it between question and answer.</p>
+<div class="row" style="justify-content:center">
+<button class="btn btn-secondary" id="flc-prev" type="button">&larr; Previous</button>
+<button class="btn btn-secondary" id="flc-next" type="button">Next &rarr;</button>
+<button class="btn btn-secondary" id="flc-shuffle" type="button">Shuffle Deck</button>
+<button class="btn btn-secondary" id="flc-clear" type="button">Clear Deck</button>
+</div>
+<p style="text-align:center"><strong id="flc-progress">Card 0 of 0</strong></p>
+<div id="flc-list"></div>
+
+</div>
+<h2>How it works</h2>
+<ol class="steps"><li>Type a question and its answer, then click Add Flashcard.</li><li>Repeat for every fact you want to memorize — three starter cards are already in the deck.</li><li>Click the card (or press Enter on it) to flip between the question and the answer.</li><li>Use Next and Previous to move through the deck, and Shuffle Deck to mix the order.</li><li>Remove any card from the deck list when you have learned it.</li></ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How many flashcards can I add?</h3><p>As many as you like. There is no limit — build a deck for a whole chapter or a whole subject.</p></div><div class="faq-item"><h3>How does shuffling help me study?</h3><p>Shuffling mixes the order of the cards, so you learn the answers themselves instead of memorizing the order they appear in.</p></div><div class="faq-item"><h3>Are my flashcards saved?</h3><p>No. Your cards stay in your browser while the page is open and are not uploaded anywhere. Keep the page open while you study, or write your deck down to reuse it.</p></div><div class="faq-item"><h3>Can I use this on my phone?</h3><p>Yes. The card is large and tappable, and the Next, Previous and Shuffle buttons work with touch.</p></div>
+<h2>Related tools</h2>
+<div class="related"><a href="study-timetable-planner.html">📅 Study Timetable Planner</a><a href="grade-calculator.html">📝 Grade Calculator</a><a href="gpa-calculator.html">🎓 GPA Calculator</a></div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+
+var flcCards = [
+  { q: "What is the capital of France?", a: "Paris" },
+  { q: "What is 9 x 7?", a: "63" },
+  { q: "What is the chemical symbol for water?", a: "H2O" }
+];
+var flcIndex = 0;
+var flcShowingAnswer = false;
+var flcCard = document.getElementById("flc-card");
+var flcText = document.getElementById("flc-card-text");
+var flcProgress = document.getElementById("flc-progress");
+var flcMsg = document.getElementById("flc-msg");
+function flcRender() {
+  var list = document.getElementById("flc-list");
+  if (!flcCards.length) {
+    flcText.textContent = "No flashcards yet. Add a question and answer above to start.";
+    flcProgress.textContent = "Card 0 of 0";
+    list.innerHTML = "";
+    return;
+  }
+  if (flcIndex >= flcCards.length) flcIndex = 0;
+  if (flcIndex < 0) flcIndex = flcCards.length - 1;
+  var card = flcCards[flcIndex];
+  flcText.textContent = (flcShowingAnswer ? "Answer: " : "Question: ") + (flcShowingAnswer ? card.a : card.q);
+  flcProgress.textContent = "Card " + (flcIndex + 1) + " of " + flcCards.length;
+  list.innerHTML = '<h3>Your deck (' + flcCards.length + ' cards)</h3><ul class="checklist">' +
+    flcCards.map(function (c, i) {
+      return '<li><span><strong>' + (i + 1) + '.</strong> ' + c.q.replace(/</g, "&lt;") + ' &mdash; ' + c.a.replace(/</g, "&lt;") + '</span>' +
+        ' <button class="btn btn-secondary btn-small flc-del" type="button" data-idx="' + i + '">Remove</button></li>';
+    }).join("") + "</ul>";
+}
+function flcFlip() {
+  if (!flcCards.length) return;
+  flcShowingAnswer = !flcShowingAnswer;
+  flcRender();
+}
+flcCard.addEventListener("click", flcFlip);
+flcCard.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flcFlip(); }
+});
+document.getElementById("flc-next").addEventListener("click", function () {
+  if (!flcCards.length) return;
+  flcIndex = (flcIndex + 1) % flcCards.length; flcShowingAnswer = false; flcRender();
+});
+document.getElementById("flc-prev").addEventListener("click", function () {
+  if (!flcCards.length) return;
+  flcIndex = (flcIndex - 1 + flcCards.length) % flcCards.length; flcShowingAnswer = false; flcRender();
+});
+document.getElementById("flc-shuffle").addEventListener("click", function () {
+  if (flcCards.length < 2) { flcMsg.innerHTML = '<div class="alert alert-warn">Add at least two flashcards before shuffling.</div>'; return; }
+  for (var i = flcCards.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = flcCards[i]; flcCards[i] = flcCards[j]; flcCards[j] = tmp;
+  }
+  flcIndex = 0; flcShowingAnswer = false; flcMsg.innerHTML = ""; flcRender();
+});
+document.getElementById("flc-add").addEventListener("click", function () {
+  var q = document.getElementById("flc-q").value.trim();
+  var a = document.getElementById("flc-a").value.trim();
+  if (!q || !a) {
+    flcMsg.innerHTML = '<div class="alert alert-warn">Please enter both a question and an answer.</div>';
+    return;
+  }
+  flcCards.push({ q: q, a: a });
+  document.getElementById("flc-q").value = "";
+  document.getElementById("flc-a").value = "";
+  flcIndex = flcCards.length - 1; flcShowingAnswer = false; flcMsg.innerHTML = "";
+  flcRender();
+});
+document.getElementById("flc-clear").addEventListener("click", function () {
+  flcCards = []; flcIndex = 0; flcShowingAnswer = false; flcMsg.innerHTML = ""; flcRender();
+});
+document.getElementById("flc-list").addEventListener("click", function (e) {
+  var btn = e.target.closest(".flc-del");
+  if (!btn) return;
+  flcCards.splice(parseInt(btn.getAttribute("data-idx"), 10), 1);
+  flcShowingAnswer = false; flcRender();
+});
+flcRender();
+
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

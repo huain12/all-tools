@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trip Budget Calculator – Plan Your Travel Budget</title>
+<meta name="description" content="Plan your trip budget for free. Add flights, hotel, food and activities to see your total cost and daily spending allowance.">
+<meta name="keywords" content="trip budget calculator, travel budget planner, vacation budget calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/trip-budget-calculator.html">
+<meta property="og:title" content="Trip Budget Calculator – Plan Your Travel Budget">
+<meta property="og:description" content="Plan your trip budget for free. Add flights, hotel, food and activities to see your total cost and daily spending allowance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/trip-budget-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Trip Budget Calculator – Plan Your Travel Budget">
+<meta name="twitter:description" content="Plan your trip budget for free. Add flights, hotel, food and activities to see your total cost and daily spending allowance.">
+<meta name="ath-tool" content="Trip Budget Calculator" data-href="/all-tools/tools/trip-budget-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Trip Budget Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/trip-budget-calculator.html",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "description": "Plan your trip budget for free. Add flights, hotel, food and activities to see your total cost and daily spending allowance.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Travel Tools", "item": "https://huain12.github.io/all-tools/categories/travel-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Trip Budget Calculator", "item": "https://huain12.github.io/all-tools/tools/trip-budget-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/travel-tools.html">Travel Tools</a> &raquo; Trip Budget Calculator</nav>
+<h1>Trip Budget Calculator</h1>
+<p class="page-intro">Plan your trip budget: flights, hotel, food and more. Enter your costs below and see your total trip cost, your daily spending allowance, and a full breakdown.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="tbc-days">Trip length (days)</label><input id="tbc-days" type="number" min="1" step="1" value="7" placeholder="e.g. 7"></div>
+<div class="field"><label for="tbc-nights">Hotel nights</label><input id="tbc-nights" type="number" min="0" step="1" value="6" placeholder="e.g. 6"></div>
+<div class="field"><label for="tbc-flights">Flights ($) — total</label><input id="tbc-flights" type="number" min="0" step="0.01" value="350" placeholder="e.g. 350"></div>
+<div class="field"><label for="tbc-hotel">Hotel per night ($)</label><input id="tbc-hotel" type="number" min="0" step="0.01" value="80" placeholder="e.g. 80"></div>
+<div class="field"><label for="tbc-food">Food per day ($)</label><input id="tbc-food" type="number" min="0" step="0.01" value="40" placeholder="e.g. 40"></div>
+<div class="field"><label for="tbc-transport">Local transport ($) — total</label><input id="tbc-transport" type="number" min="0" step="0.01" value="60" placeholder="e.g. 60"></div>
+<div class="field"><label for="tbc-activities">Activities &amp; tickets ($) — total</label><input id="tbc-activities" type="number" min="0" step="0.01" value="150" placeholder="e.g. 150"></div>
+<div class="field"><label for="tbc-other">Other costs ($)</label><input id="tbc-other" type="number" min="0" step="0.01" value="50" placeholder="e.g. 50"></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="tbc-calc" type="button">Calculate Budget</button>
+<button class="btn btn-secondary" id="tbc-reset" type="button">Reset</button>
+</div>
+<div id="tbc-alert"></div>
+<div id="tbc-result" class="output" hidden>
+<div class="stat-grid">
+<div class="stat"><span class="stat-label">Total trip cost</span><span class="stat-value" id="tbc-total">$0.00</span></div>
+<div class="stat"><span class="stat-label">Cost per day</span><span class="stat-value" id="tbc-perday">$0.00</span></div>
+<div class="stat"><span class="stat-label">Hotel total</span><span class="stat-value" id="tbc-hoteltotal">$0.00</span></div>
+</div>
+<table class="data-table">
+<thead><tr><th>Category</th><th>Calculation</th><th>Amount</th></tr></thead>
+<tbody id="tbc-breakdown"></tbody>
+</table>
+<p class="file-info" id="tbc-formula"></p>
+</div>
+<div class="row" id="tbc-actions" hidden>
+<button class="btn" type="button" data-copy="#tbc-result">Copy Result</button>
+<button class="btn" type="button" data-download="#tbc-result" data-filename="trip-budget.txt">Download Result</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter your trip length in days and the number of hotel nights.</li>
+<li>Add your flights, hotel price per night, food per day, transport, activities and any other costs.</li>
+<li>Click <strong>Calculate Budget</strong> to see your total trip cost and cost per day.</li>
+<li>Check the breakdown table to see where your money goes, then copy or download the result.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is the hotel cost calculated?</h3><p>Hotel cost is the price per night multiplied by the number of nights you enter. A 7-day trip usually means 6 nights.</p></div>
+<div class="faq-item"><h3>What is cost per day?</h3><p>Your total trip cost divided by the number of trip days. It is a simple daily spending allowance for planning.</p></div>
+<div class="faq-item"><h3>Are the costs per person or for the whole group?</h3><p>Enter costs for whoever you are budgeting for. For a group, enter the group total, or run the calculator once per person.</p></div>
+<div class="faq-item"><h3>Does the calculator save my data?</h3><p>No. All calculations happen in your browser and nothing is uploaded or stored.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="fuel-cost-calculator.html">⛽ Fuel Cost Calculator</a>
+<a href="road-trip-cost-calculator.html">&#128663; Road Trip Cost Calculator</a>
+<a href="trip-savings-planner.html">&#127964; Trip Savings Planner</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? NaN : v; }
+  function money(n) { return "$" + n.toFixed(2); }
+  function showAlert(msg) { $("tbc-alert").innerHTML = '<div class="alert alert-warn">' + msg + "</div>"; }
+  $("tbc-calc").addEventListener("click", function () {
+    var days = num("tbc-days"), nights = num("tbc-nights"), flights = num("tbc-flights"),
+        hotel = num("tbc-hotel"), food = num("tbc-food"), transport = num("tbc-transport"),
+        activities = num("tbc-activities"), other = num("tbc-other");
+    if (isNaN(days) || days < 1) { showAlert("Please enter a valid trip length of at least 1 day."); return; }
+    if (isNaN(nights) || nights < 0) { showAlert("Please enter a valid number of hotel nights (0 or more)."); return; }
+    var vals = [flights, hotel, food, transport, activities, other];
+    for (var i = 0; i < vals.length; i++) {
+      if (isNaN(vals[i]) || vals[i] < 0) { showAlert("Please enter valid costs (0 or more) in every cost field."); return; }
+    }
+    $("tbc-alert").innerHTML = "";
+    var hotelTotal = hotel * nights, foodTotal = food * days;
+    var total = flights + hotelTotal + foodTotal + transport + activities + other;
+    var perDay = total / days;
+    $("tbc-total").textContent = money(total);
+    $("tbc-perday").textContent = money(perDay);
+    $("tbc-hoteltotal").textContent = money(hotelTotal);
+    var rows = [
+      ["Flights", money(flights), money(flights)],
+      ["Hotel", money(hotel) + " x " + nights + " nights", money(hotelTotal)],
+      ["Food", money(food) + " x " + days + " days", money(foodTotal)],
+      ["Local transport", "Total", money(transport)],
+      ["Activities & tickets", "Total", money(activities)],
+      ["Other", "Total", money(other)],
+      ["Total trip cost", "", money(total)]
+    ];
+    var html = "";
+    rows.forEach(function (r) { html += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; });
+    $("tbc-breakdown").innerHTML = html;
+    $("tbc-formula").textContent = "Formula: total = flights + (hotel per night x nights) + (food per day x days) + transport + activities + other. Cost per day = total / days.";
+    $("tbc-result").hidden = false;
+    $("tbc-actions").hidden = false;
+  });
+  $("tbc-reset").addEventListener("click", function () {
+    ["tbc-days","tbc-nights","tbc-flights","tbc-hotel","tbc-food","tbc-transport","tbc-activities","tbc-other"].forEach(function (id) { $(id).value = ""; });
+    $("tbc-alert").innerHTML = "";
+    $("tbc-result").hidden = true;
+    $("tbc-actions").hidden = true;
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

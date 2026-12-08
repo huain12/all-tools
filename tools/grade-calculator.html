@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- REPLACE: keep title 20-70 chars, description 100-170 chars -->
+<title>Grade Calculator – Find Your Final Grade Online</title>
+<meta name="description" content="Use our free grade calculator to find your current grade, the score you need on your final exam, and your weighted class average.">
+<meta name="keywords" content="grade calculator, final grade calculator, test grade calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/grade-calculator.html">
+<meta property="og:title" content="Grade Calculator – Find Your Final Grade Online">
+<meta property="og:description" content="Use our free grade calculator to find your current grade, the score you need on your final exam, and your weighted class average.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/grade-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Grade Calculator – Find Your Final Grade Online">
+<meta name="twitter:description" content="Use our free grade calculator to find your current grade, the score you need on your final exam, and your weighted class average.">
+<!-- ath-tool meta: used by js/main.js for Recently Used Tools (content = tool name, data-href = site-root-relative URL) -->
+<meta name="ath-tool" content="Grade Calculator" data-href="/all-tools/tools/grade-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Grade Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/grade-calculator.html",
+  "applicationCategory": "Education",
+  "operatingSystem": "Any",
+  "description": "Use our free grade calculator to find your current grade, the score you need on your final exam, and your weighted class average.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Education Tools", "item": "https://huain12.github.io/all-tools/categories/education-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Grade Calculator", "item": "https://huain12.github.io/all-tools/tools/grade-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/education-tools.html">Education Tools</a> &raquo; Grade Calculator</nav>
+<h1>Grade Calculator</h1>
+<p class="page-intro">Find the grade you need on your next test or assignment. Enter your weighted categories and scores to see your current grade and what you need on the remaining work to hit your target.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+
+<div id="grd-rows"></div>
+<div class="row" style="margin-top:6px">
+<button class="btn btn-secondary" id="grd-add" type="button">+ Add Category</button>
+<button class="btn btn-secondary" id="grd-reset" type="button">Reset</button>
+</div>
+<div class="grid-2" style="margin-top:14px">
+<div class="field"><label for="grd-target">Target grade (%)</label>
+<input type="number" id="grd-target" min="0" max="100" step="0.5" placeholder="e.g. 85" value="85">
+<span class="hint">The final grade you want in this course.</span></div>
+</div>
+<button class="btn btn-primary" id="grd-calc" type="button">Calculate Grade</button>
+<div id="grd-msg"></div>
+<div id="grd-result-wrap" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="grd-current">&ndash;</span><span class="lbl">Current Weighted Grade</span></div>
+<div class="stat"><span class="num" id="grd-needed">&ndash;</span><span class="lbl">Needed on Remaining Work</span></div>
+<div class="stat"><span class="num" id="grd-remaining">&ndash;</span><span class="lbl">Weight Remaining</span></div>
+</div>
+<pre class="output" id="grd-result"></pre>
+<button class="btn btn-secondary btn-small" type="button" data-copy="#grd-result">Copy Result</button>
+</div>
+<p class="note">Weights should add up to 100%. Leave the score blank for work that has not been graded yet — that weight counts as remaining work.</p>
+
+</div>
+<h2>How it works</h2>
+<ol class="steps"><li>Add a row for each graded category in your course, such as assignments, quizzes and exams.</li><li>Enter the weight of each category (weights add up to 100%) and your score so far — leave the score blank for work not graded yet.</li><li>Enter the target grade you want to finish with.</li><li>Click Calculate Grade to see your current weighted grade and the score you need on the remaining work.</li><li>Use Copy Result to save your grade plan.</li></ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is a weighted grade calculated?</h3><p>Each category contributes its weight times your score, divided by 100. For example, assignments worth 30% with a score of 80% contribute 24 points to your final grade.</p></div><div class="faq-item"><h3>What should I enter for work that is not graded yet?</h3><p>Leave the score blank. That category's weight is treated as remaining work, and the calculator tells you the average score you need on it to reach your target.</p></div><div class="faq-item"><h3>What if my weights add up to less than 100%?</h3><p>That is fine — the calculator uses the total weight you entered. For a full final grade, your weights should add up to 100%.</p></div><div class="faq-item"><h3>What does it mean if the needed score is over 100%?</h3><p>It means your target grade can no longer be reached, even with a perfect score on the remaining work. Try a lower target grade.</p></div>
+<h2>Related tools</h2>
+<div class="related"><a href="gpa-calculator.html">🎓 GPA Calculator</a><a href="final-exam-marks-calculator.html">🎯 Final Exam Marks Calculator</a><a href="cgpa-calculator.html">🎓 CGPA Calculator</a></div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+
+var grdRows = document.getElementById("grd-rows");
+var grdMsg = document.getElementById("grd-msg");
+function grdAddRow(name, weight, score) {
+  var d = document.createElement("div");
+  d.innerHTML = '<div class="row grd-row" style="align-items:flex-end">' +
+    '<div class="field"><label>Category</label><input type="text" class="grd-name" placeholder="e.g. Assignments" value="' + (name || "") + '"></div>' +
+    '<div class="field"><label>Weight (%)</label><input type="number" class="grd-weight" min="0" max="100" step="0.5" placeholder="30" value="' + (weight || "") + '"></div>' +
+    '<div class="field"><label>Your score (%) — blank if not graded</label><input type="number" class="grd-score" min="0" max="100" step="0.5" placeholder="80" value="' + (score || "") + '"></div>' +
+    '<div class="field"><button class="btn btn-secondary btn-small grd-remove" type="button">Remove</button></div></div>';
+  grdRows.appendChild(d.firstChild);
+}
+grdAddRow("Assignments", 30, 82); grdAddRow("Midterm exam", 30, 76); grdAddRow("Final exam", 40, "");
+grdRows.addEventListener("click", function (e) {
+  if (e.target.classList.contains("grd-remove")) {
+    if (grdRows.querySelectorAll(".grd-row").length <= 1) {
+      grdMsg.innerHTML = '<div class="alert alert-warn">You need at least one category to calculate a grade.</div>';
+      return;
+    }
+    e.target.closest(".grd-row").remove();
+  }
+});
+document.getElementById("grd-add").addEventListener("click", function () { grdAddRow("", "", ""); });
+document.getElementById("grd-reset").addEventListener("click", function () {
+  grdRows.innerHTML = ""; grdAddRow("", "", ""); grdAddRow("", "", "");
+  document.getElementById("grd-result-wrap").classList.add("hidden"); grdMsg.innerHTML = "";
+});
+document.getElementById("grd-calc").addEventListener("click", function () {
+  var rows = grdRows.querySelectorAll(".grd-row");
+  var totalWeight = 0, scoredWeight = 0, earned = 0, ok = true;
+  rows.forEach(function (r) {
+    var w = parseFloat(r.querySelector(".grd-weight").value);
+    var sRaw = r.querySelector(".grd-score").value.trim();
+    if (isNaN(w) || w < 0 || w > 100) { ok = false; return; }
+    totalWeight += w;
+    if (sRaw !== "") {
+      var s = parseFloat(sRaw);
+      if (isNaN(s) || s < 0 || s > 100) { ok = false; return; }
+      scoredWeight += w; earned += (w * s) / 100;
+    }
+  });
+  var target = parseFloat(document.getElementById("grd-target").value);
+  if (!ok || rows.length === 0 || totalWeight <= 0 || totalWeight > 100 || isNaN(target) || target < 0 || target > 100) {
+    grdMsg.innerHTML = '<div class="alert alert-warn">Please check your inputs: weights must be between 0 and 100 and add up to no more than 100, scores between 0 and 100, and the target grade between 0 and 100.</div>';
+    document.getElementById("grd-result-wrap").classList.add("hidden");
+    return;
+  }
+  var remainingWeight = totalWeight - scoredWeight;
+  var current = scoredWeight > 0 ? earned / (scoredWeight / 100) : 0;
+  grdMsg.innerHTML = "";
+  document.getElementById("grd-current").textContent = scoredWeight > 0 ? current.toFixed(1) + "%" : "—";
+  document.getElementById("grd-remaining").textContent = remainingWeight.toFixed(0) + "%";
+  var text = "Current weighted grade (graded work so far): " + (scoredWeight > 0 ? current.toFixed(1) + "%" : "no graded work yet") +
+    "\nGraded weight: " + scoredWeight.toFixed(0) + "% of " + totalWeight.toFixed(0) + "% total weight" +
+    "\nRemaining weight: " + remainingWeight.toFixed(0) + "%\nTarget grade: " + target.toFixed(1) + "%\n";
+  var needed;
+  if (remainingWeight <= 0) {
+    needed = null;
+    document.getElementById("grd-needed").textContent = "—";
+    text += "All work is graded. Your final grade is " + earned.toFixed(1) + "%" +
+      (earned >= target ? " — you reached your target." : " — below your target of " + target.toFixed(1) + "%.");
+  } else {
+    needed = (target - earned) / (remainingWeight / 100);
+    document.getElementById("grd-needed").textContent = needed.toFixed(1) + "%";
+    if (needed > 100) {
+      text += "You need " + needed.toFixed(1) + "% on your remaining work to reach " + target.toFixed(1) + "% — that is not possible, because the highest score is 100%. Lower your target or check your graded scores.";
+      grdMsg.innerHTML = '<div class="alert alert-warn">You would need ' + needed.toFixed(1) + '% on your remaining work, which is above 100% — the target cannot be reached now.</div>';
+    } else if (needed <= 0) {
+      text += "You have already secured your target grade of " + target.toFixed(1) + "%. Even a score of 0% on the remaining work keeps you at or above target.";
+      grdMsg.innerHTML = '<div class="alert alert-ok">Good news — you have already secured your target grade.</div>';
+    } else {
+      text += "You need an average of " + needed.toFixed(1) + "% on your remaining " + remainingWeight.toFixed(0) + "% of work to finish with " + target.toFixed(1) + "%.";
+    }
+  }
+  document.getElementById("grd-result").textContent = text;
+  document.getElementById("grd-result-wrap").classList.remove("hidden");
+});
+
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

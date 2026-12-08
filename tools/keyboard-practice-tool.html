@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyboard Practice Tool – Learn Typing Online Free</title>
+<meta name="description" content="Practice typing for free with guided keyboard exercises. Work through home-row drills and build speed and accuracy step by step.">
+<meta name="keywords" content="keyboard practice, typing practice tool, learn typing online">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/keyboard-practice-tool.html">
+<meta property="og:title" content="Keyboard Practice Tool – Learn Typing Online Free">
+<meta property="og:description" content="Practice typing for free with guided keyboard exercises. Work through home-row drills and build speed and accuracy step by step.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/keyboard-practice-tool.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Keyboard Practice Tool – Learn Typing Online Free">
+<meta name="twitter:description" content="Practice typing for free with guided keyboard exercises. Work through home-row drills and build speed and accuracy step by step.">
+<meta name="ath-tool" content="Keyboard Practice Tool" data-href="/all-tools/tools/keyboard-practice-tool.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Keyboard Practice Tool",
+  "url": "https://huain12.github.io/all-tools/tools/keyboard-practice-tool.html",
+  "applicationCategory": "Utilities",
+  "operatingSystem": "Any",
+  "description": "Practice typing for free with guided keyboard exercises. Work through home-row drills and build speed and accuracy step by step.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Typing Tools", "item": "https://huain12.github.io/all-tools/categories/typing-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Keyboard Practice Tool", "item": "https://huain12.github.io/all-tools/tools/keyboard-practice-tool.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/typing-tools.html">Typing Tools</a> &raquo; Keyboard Practice Tool</nav>
+<h1>Keyboard Practice Tool</h1>
+<p class="page-intro">Practice typing with guided key exercises. Pick a lesson, drill its keys, and build speed and accuracy step by step.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="field">
+<label for="kbp-lesson">Choose a lesson</label>
+<select id="kbp-lesson">
+<option value="home">Home Row — a s d f j k l ;</option>
+<option value="top">Top Row — q w e r t y u i o p</option>
+<option value="bottom">Bottom Row — z x c v b n m , .</option>
+<option value="all">All Letters — a to z</option>
+</select>
+<p class="hint" id="kbp-drill">Drill keys: a s d f j k l ; — fingers stay on the home row.</p>
+</div>
+<div class="row" style="align-items:center">
+<div class="field" style="margin-bottom:0"><label>Live accuracy</label><div class="output" id="kbp-live-acc" style="min-height:0;font-weight:700;font-size:1.2rem">100%</div></div>
+<div class="field" style="margin-bottom:0"><label>Progress</label><div class="output" id="kbp-progress" style="min-height:0;font-weight:700;font-size:1.2rem">0 / 0</div></div>
+</div>
+<div class="typing-box" id="kbp-box" tabindex="0" role="textbox" aria-label="Lesson passage. Click here and start typing."></div>
+<input type="text" id="kbp-hidden" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+<p class="note">Click the passage and type. There is no timer — focus on accuracy. Finish a lesson at 90% accuracy or more to complete it.</p>
+<div class="row">
+<button class="btn btn-primary" id="kbp-start" type="button">Start lesson</button>
+<button class="btn btn-secondary" id="kbp-restart" type="button">Restart lesson</button>
+</div>
+<div id="kbp-results" class="hidden">
+<h3>Lesson results</h3>
+<div class="stat-grid">
+<div class="stat"><span class="num" id="kbp-acc">0%</span><span class="lbl">Accuracy</span></div>
+<div class="stat"><span class="num" id="kbp-wpm">0</span><span class="lbl">WPM</span></div>
+<div class="stat"><span class="num" id="kbp-correct">0</span><span class="lbl">Correct characters</span></div>
+<div class="stat"><span class="num" id="kbp-wrong">0</span><span class="lbl">Mistakes</span></div>
+</div>
+<div id="kbp-complete" class="alert alert-ok hidden">Lesson complete — 90% accuracy or more. Well done. Try the next lesson.</div>
+<div id="kbp-retry" class="alert alert-warn hidden">Not quite 90% yet — restart the lesson and try again. Slow down and watch the keys.</div>
+</div>
+<h3>Your lesson scores</h3>
+<div class="output" id="kbp-scores">No lessons finished yet. Your best accuracy per lesson will appear here.</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Choose a lesson: Home Row first, then Top Row, Bottom Row, and finally All Letters.</li>
+<li>Read the drill keys for the lesson, place your fingers on the home row, and click the passage.</li>
+<li>Type the practice passage exactly as shown. Correct letters turn green, mistakes turn red.</li>
+<li>Press Backspace to fix a mistake; the cursor moves back and the letter is un-marked.</li>
+<li>Finish the passage to see your accuracy. At 90% or more, the lesson is complete — your score is saved per lesson.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Which lesson should I start with?</h3><p>Home Row. Those eight keys are where your fingers rest, and every other row is reached from there. Move on only when you finish Home Row at 90% accuracy or more.</p></div>
+<div class="faq-item"><h3>Why is there no timer?</h3><p>Guided practice is about accuracy first. Speed follows once your fingers know the keys without looking. Your WPM is still shown in the results.</p></div>
+<div class="faq-item"><h3>Are my lesson scores saved?</h3><p>Yes — your best accuracy for each lesson is saved in your browser on this device, so you can see which lessons you have completed.</p></div>
+<div class="faq-item"><h3>Should I look at the keyboard?</h3><p>Try not to. Look at the passage on screen and let your fingers learn the positions. It feels slow at first, then it becomes automatic.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="typing-speed-test.html">⌨️ Typing Speed Test</a>
+<a href="custom-typing-practice.html">✏️ Custom Typing Practice</a>
+<a href="number-typing-test.html">🔢 Number Typing Test</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var LESSONS = {
+    home: { drill: "Drill keys: a s d f j k l ; — fingers stay on the home row.", passage: "a sad dad asks a lass to add a dash of salt. dad had a salad and a glass of soda. a lad asks dad for a flask. ask a lass, dad said, and add a dash." },
+    top: { drill: "Drill keys: q w e r t y u i o p — reach up from the home row, then return.", passage: "we were quite sure the white tower was yet to open. try to write your quiet words twice. the poet wrote quite a pretty tune. we went out to try the new toy." },
+    bottom: { drill: "Drill keys: z x c v b n m , . — reach down from the home row, then return.", passage: "max can buzz, can you? ben can mix a box. vic can zoom in, and maz can bend a zinc bar. a cab can move, a van can zoom. ben, max, and vic can come." },
+    all: { drill: "Drill keys: a to z — all letters together, using every row.", passage: "the quick brown fox jumps over the lazy dog. jack quickly amazed the five boxing wizards. a brave girl packed my box with five dozen liquor jugs." }
+  };
+  var NAMES = { home: "Home Row", top: "Top Row", bottom: "Bottom Row", all: "All Letters" };
+  var SCORE_KEY = "ath-kbp-lessons";
+  var box = document.getElementById("kbp-box");
+  var hidden = document.getElementById("kbp-hidden");
+  var select = document.getElementById("kbp-lesson");
+  var lesson = "home", passage = LESSONS.home.passage;
+  var pos = 0, correct = 0, wrong = 0, started = false, finished = false, startTime = 0, marks = [];
+  function loadScores() { try { return JSON.parse(localStorage.getItem(SCORE_KEY) || "{}"); } catch (e) { return {}; } }
+  function saveScores(s) { try { localStorage.setItem(SCORE_KEY, JSON.stringify(s)); } catch (e) {} }
+  function renderScores() {
+    var s = loadScores();
+    var keys = Object.keys(NAMES);
+    var done = keys.filter(function (k) { return s[k] !== undefined; });
+    if (!done.length) { document.getElementById("kbp-scores").textContent = "No lessons finished yet. Your best accuracy per lesson will appear here."; return; }
+    document.getElementById("kbp-scores").textContent = done.map(function (k) { return NAMES[k] + ": " + s[k] + "%" + (s[k] >= 90 ? " — complete" : ""); }).join("\n");
+  }
+  function render() {
+    box.innerHTML = "";
+    for (var i = 0; i < passage.length; i++) {
+      var sp = document.createElement("span");
+      sp.textContent = passage[i];
+      if (marks[i] === true) sp.className = "ok";
+      else if (marks[i] === false) sp.className = "bad";
+      else if (i === pos && !finished) sp.className = "current";
+      box.appendChild(sp);
+    }
+  }
+  function updateLive() {
+    var typed = correct + wrong;
+    document.getElementById("kbp-live-acc").textContent = (typed ? Math.round(correct / typed * 100) : 100) + "%";
+    document.getElementById("kbp-progress").textContent = pos + " / " + passage.length;
+  }
+  function reset() {
+    lesson = select.value;
+    passage = LESSONS[lesson].passage;
+    document.getElementById("kbp-drill").textContent = LESSONS[lesson].drill;
+    pos = 0; correct = 0; wrong = 0; started = false; finished = false; marks = [];
+    document.getElementById("kbp-results").classList.add("hidden");
+    document.getElementById("kbp-complete").classList.add("hidden");
+    document.getElementById("kbp-retry").classList.add("hidden");
+    render(); updateLive(); renderScores();
+  }
+  function finish() {
+    finished = true;
+    var typed = correct + wrong;
+    var acc = typed ? Math.round(correct / typed * 100) : 100;
+    var mins = started ? Math.max((Date.now() - startTime) / 60000, 1 / 60) : 0;
+    document.getElementById("kbp-acc").textContent = acc + "%";
+    document.getElementById("kbp-wpm").textContent = Math.round((correct / 5) / mins);
+    document.getElementById("kbp-correct").textContent = correct;
+    document.getElementById("kbp-wrong").textContent = wrong;
+    document.getElementById("kbp-results").classList.remove("hidden");
+    if (acc >= 90) document.getElementById("kbp-complete").classList.remove("hidden");
+    else document.getElementById("kbp-retry").classList.remove("hidden");
+    var s = loadScores();
+    if (s[lesson] === undefined || acc > s[lesson]) { s[lesson] = acc; saveScores(s); }
+    renderScores(); render();
+  }
+  hidden.addEventListener("keydown", function (e) {
+    if (finished) return;
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      if (pos > 0) { pos--; if (marks[pos] === true) correct--; else if (marks[pos] === false) wrong--; marks[pos] = undefined; render(); updateLive(); }
+      return;
+    }
+    if (e.key.length !== 1) return;
+    if (!started) { started = true; startTime = Date.now(); }
+    if (pos >= passage.length) return;
+    var ok = e.key === passage[pos];
+    marks[pos] = ok; if (ok) correct++; else wrong++;
+    pos++; render(); updateLive();
+    if (pos >= passage.length) finish();
+  });
+  box.addEventListener("click", function () { hidden.focus(); });
+  select.addEventListener("change", function () { reset(); hidden.focus(); });
+  document.getElementById("kbp-start").addEventListener("click", function () { hidden.focus(); });
+  document.getElementById("kbp-restart").addEventListener("click", function () { reset(); hidden.focus(); });
+  reset();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

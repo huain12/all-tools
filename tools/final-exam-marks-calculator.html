@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- REPLACE: keep title 20-70 chars, description 100-170 chars -->
+<title>Final Exam Marks Calculator – Score You Need</title>
+<meta name="description" content="Find out exactly what marks you need on your final exam to reach your target grade. Free, fast and easy to use.">
+<meta name="keywords" content="final exam calculator, marks needed calculator, exam score calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/final-exam-marks-calculator.html">
+<meta property="og:title" content="Final Exam Marks Calculator – Score You Need">
+<meta property="og:description" content="Find out exactly what marks you need on your final exam to reach your target grade. Free, fast and easy to use.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/final-exam-marks-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Final Exam Marks Calculator – Score You Need">
+<meta name="twitter:description" content="Find out exactly what marks you need on your final exam to reach your target grade. Free, fast and easy to use.">
+<!-- ath-tool meta: used by js/main.js for Recently Used Tools (content = tool name, data-href = site-root-relative URL) -->
+<meta name="ath-tool" content="Final Exam Marks Calculator" data-href="/all-tools/tools/final-exam-marks-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Final Exam Marks Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/final-exam-marks-calculator.html",
+  "applicationCategory": "Education",
+  "operatingSystem": "Any",
+  "description": "Find out exactly what marks you need on your final exam to reach your target grade. Free, fast and easy to use.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Education Tools", "item": "https://huain12.github.io/all-tools/categories/education-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Final Exam Marks Calculator", "item": "https://huain12.github.io/all-tools/tools/final-exam-marks-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/education-tools.html">Education Tools</a> &raquo; Final Exam Marks Calculator</nav>
+<h1>Final Exam Marks Calculator</h1>
+<p class="page-intro">See what score you need on your final exam to reach your target grade. Enter your current grade, the exam weight and your target — the exact marks needed appear instantly.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+
+<div class="grid-2">
+<div class="field"><label for="fin-current">Current grade (%)</label>
+<input type="number" id="fin-current" min="0" max="100" step="0.5" placeholder="e.g. 78">
+<span class="hint">Your grade in the course before the final exam.</span></div>
+<div class="field"><label for="fin-weight">Final exam weight (%)</label>
+<input type="number" id="fin-weight" min="1" max="100" step="0.5" placeholder="e.g. 40">
+<span class="hint">How much of your final grade the exam is worth.</span></div>
+<div class="field"><label for="fin-target">Target grade (%)</label>
+<input type="number" id="fin-target" min="0" max="100" step="0.5" placeholder="e.g. 85">
+<span class="hint">The final grade you want to finish with.</span></div>
+</div>
+<button class="btn btn-primary" id="fin-calc" type="button">Calculate Score Needed</button>
+<div id="fin-msg"></div>
+<div id="fin-result-wrap" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="fin-needed">&ndash;</span><span class="lbl">Score Needed on Final</span></div>
+<div class="stat"><span class="num" id="fin-current-w">&ndash;</span><span class="lbl">Current Grade Counts For</span></div>
+<div class="stat"><span class="num" id="fin-exam-w">&ndash;</span><span class="lbl">Final Exam Counts For</span></div>
+</div>
+<pre class="output" id="fin-result"></pre>
+<button class="btn btn-secondary btn-small" type="button" data-copy="#fin-result">Copy Result</button>
+</div>
+<p class="note">Formula: needed score = (target grade &minus; current grade &times; (1 &minus; exam weight)) &divide; exam weight. All values are percentages.</p>
+
+</div>
+<h2>How it works</h2>
+<ol class="steps"><li>Enter your current grade in the course, before the final exam.</li><li>Enter how much the final exam is worth, as a percentage of your final grade.</li><li>Enter the target grade you want to finish with.</li><li>Click Calculate Score Needed to see the exact exam score required, and whether the target is still possible.</li></ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How do you work out the marks needed on a final exam?</h3><p>Needed score = (target grade − current grade × (1 − exam weight)) ÷ exam weight. For example, with a current grade of 78%, a 40% final and a target of 85%, you need (85 − 78 × 0.6) ÷ 0.4 = 95.5%.</p></div><div class="faq-item"><h3>What if the calculator says I need more than 100%?</h3><p>Then your target grade is no longer possible, even with a perfect exam score. The calculator also shows your best possible final grade, so you can pick a realistic target.</p></div><div class="faq-item"><h3>What if I need less than 0%?</h3><p>That means you have already secured your target grade — even a 0% on the final exam keeps you at or above it.</p></div><div class="faq-item"><h3>Does this work for any grading scale?</h3><p>Yes, as long as your current grade, exam weight and target are all percentages on the same 0–100 scale.</p></div>
+<h2>Related tools</h2>
+<div class="related"><a href="grade-calculator.html">📝 Grade Calculator</a><a href="gpa-calculator.html">🎓 GPA Calculator</a><a href="study-timetable-planner.html">📅 Study Timetable Planner</a></div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+
+document.getElementById("fin-calc").addEventListener("click", function () {
+  var current = parseFloat(document.getElementById("fin-current").value);
+  var weight = parseFloat(document.getElementById("fin-weight").value);
+  var target = parseFloat(document.getElementById("fin-target").value);
+  var msg = document.getElementById("fin-msg");
+  var wrap = document.getElementById("fin-result-wrap");
+  if (isNaN(current) || current < 0 || current > 100 ||
+      isNaN(weight) || weight <= 0 || weight > 100 ||
+      isNaN(target) || target < 0 || target > 100) {
+    msg.innerHTML = '<div class="alert alert-warn">Please enter all three values: current grade and target grade between 0 and 100, and final exam weight between 1 and 100.</div>';
+    wrap.classList.add("hidden");
+    return;
+  }
+  var w = weight / 100;
+  var needed = (target - current * (1 - w)) / w;
+  msg.innerHTML = "";
+  document.getElementById("fin-needed").textContent = needed.toFixed(1) + "%";
+  document.getElementById("fin-current-w").textContent = (100 - weight).toFixed(0) + "%";
+  document.getElementById("fin-exam-w").textContent = weight.toFixed(0) + "%";
+  var text = "Current grade: " + current.toFixed(1) + "% (worth " + (100 - weight).toFixed(0) + "% of your final grade)\n" +
+    "Final exam weight: " + weight.toFixed(0) + "%\nTarget grade: " + target.toFixed(1) + "%\n" +
+    "Formula: needed = (" + target.toFixed(1) + " - " + current.toFixed(1) + " x " + (1 - w).toFixed(2) + ") / " + w.toFixed(2) + " = " + needed.toFixed(1) + "%\n";
+  if (needed > 100) {
+    text += "You need " + needed.toFixed(1) + "% on the final exam to reach " + target.toFixed(1) + "% — that is not possible, because the highest exam score is 100%. Your best possible final grade is " + (current * (1 - w) + 100 * w).toFixed(1) + "%.";
+    msg.innerHTML = '<div class="alert alert-warn">That target is out of reach — you would need ' + needed.toFixed(1) + '% on the final exam. Your best possible final grade is ' + (current * (1 - w) + 100 * w).toFixed(1) + '%.</div>';
+  } else if (needed <= 0) {
+    text += "You need " + needed.toFixed(1) + "% on the final exam — in other words, you have already secured your target grade of " + target.toFixed(1) + "%. Even a score of 0% on the final keeps you at " + (current * (1 - w)).toFixed(1) + "%.";
+    msg.innerHTML = '<div class="alert alert-ok">You have already secured your target grade — even a 0% on the final exam keeps you at ' + (current * (1 - w)).toFixed(1) + '%.</div>';
+  } else {
+    text += "You need " + needed.toFixed(1) + "% on your final exam to finish with " + target.toFixed(1) + "%.";
+  }
+  document.getElementById("fin-result").textContent = text;
+  wrap.classList.remove("hidden");
+});
+
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

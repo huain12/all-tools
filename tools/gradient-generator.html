@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gradient Generator – Create CSS Gradients Free</title>
+<meta name="description" content="Create beautiful CSS gradients for free. Pick colors, set the angle, preview live, and copy the ready-to-use CSS code in one click.">
+<meta name="keywords" content="gradient generator, css gradient generator, linear gradient maker">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/gradient-generator.html">
+<meta property="og:title" content="Gradient Generator – Create CSS Gradients Free">
+<meta property="og:description" content="Create beautiful CSS gradients for free. Pick colors, set the angle, preview live, and copy the ready-to-use CSS code in one click.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/gradient-generator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gradient Generator – Create CSS Gradients Free">
+<meta name="twitter:description" content="Create beautiful CSS gradients for free. Pick colors, set the angle, preview live, and copy the ready-to-use CSS code in one click.">
+<meta name="ath-tool" content="Gradient Generator" data-href="/all-tools/tools/gradient-generator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gradient Generator",
+  "url": "https://huain12.github.io/all-tools/tools/gradient-generator.html",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "description": "Create beautiful CSS gradients for free. Pick colors, set the angle, preview live, and copy the ready-to-use CSS code in one click.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Color & Design Tools", "item": "https://huain12.github.io/all-tools/categories/color-design-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Gradient Generator", "item": "https://huain12.github.io/all-tools/tools/gradient-generator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/color-design-tools.html">Color &amp; Design Tools</a> &raquo; Gradient Generator</nav>
+<h1>🌅 Gradient Generator</h1>
+<p class="page-intro">Create beautiful CSS gradients in seconds. Pick two or three colors, set the angle and type, preview the result live, and copy the ready-to-use CSS.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="grd-c1">First color</label>
+<input type="color" id="grd-c1" value="#3B82F6">
+<input type="text" id="grd-c1t" value="#3B82F6" maxlength="7" spellcheck="false" aria-label="First color HEX"></div>
+<div class="field"><label for="grd-c2">Second color</label>
+<input type="color" id="grd-c2" value="#9333EA">
+<input type="text" id="grd-c2t" value="#9333EA" maxlength="7" spellcheck="false" aria-label="Second color HEX"></div>
+</div>
+<div class="row">
+<div class="field"><label><input type="checkbox" id="grd-use3"> Add a third color</label></div>
+<div class="field" id="grd-c3-wrap" hidden><label for="grd-c3">Third color</label>
+<input type="color" id="grd-c3" value="#F59E0B">
+<input type="text" id="grd-c3t" value="#F59E0B" maxlength="7" spellcheck="false" aria-label="Third color HEX"></div>
+</div>
+<div class="grid-2">
+<div class="field"><label for="grd-type">Gradient type</label>
+<select id="grd-type">
+<option value="linear">Linear</option>
+<option value="radial">Radial</option>
+</select></div>
+<div class="field"><label for="grd-angle">Angle — <span id="grd-angle-v">135°</span></label>
+<input type="range" id="grd-angle" min="0" max="360" value="135"></div>
+</div>
+<div class="gradient-preview" id="grd-preview"></div>
+<div class="field"><label for="grd-css">CSS code</label>
+<code class="output" id="grd-css" style="display:block">background: linear-gradient(135deg, #3B82F6, #9333EA);</code></div>
+<div class="row">
+<button class="btn" type="button" data-copy="#grd-css">Copy CSS</button>
+<button class="btn btn-secondary" type="button" id="grd-random">Random gradient</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Pick your first and second colors with the color pickers, or type HEX codes directly.</li>
+<li>Tick <strong>Add a third color</strong> if you want a three-stop gradient.</li>
+<li>Choose <strong>Linear</strong> or <strong>Radial</strong>, and drag the angle slider to set the direction (linear only).</li>
+<li>Watch the live preview, then click <strong>Copy CSS</strong> and paste the code into your stylesheet.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What is a CSS gradient?</h3><p>A gradient is a smooth blend between two or more colors. In CSS you create one with the linear-gradient() or radial-gradient() function and use it as a background.</p></div>
+<div class="faq-item"><h3>What is the difference between linear and radial?</h3><p>A linear gradient blends colors along a straight line at the angle you set. A radial gradient blends outwards from the center in a circle, so the angle setting does not apply.</p></div>
+<div class="faq-item"><h3>How do I use the copied CSS?</h3><p>Paste the copied line into any CSS rule, for example: .hero { background: linear-gradient(135deg, #3B82F6, #9333EA); }. It works in all modern browsers.</p></div>
+<div class="faq-item"><h3>Can I use more than three colors?</h3><p>This tool supports up to three color stops, which covers most designs. You can always edit the copied CSS and add extra stops yourself.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="color-palette-generator.html">🎨 Color Palette Generator</a>
+<a href="css-color-picker.html">🖌️ CSS Color Picker</a>
+<a href="color-contrast-checker.html">👁️ Color Contrast Checker</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function validHex(v) { return /^#[0-9a-fA-F]{6}$/.test((v || "").trim()); }
+  function randomHex() {
+    var h = Math.floor(Math.random() * 0xFFFFFF).toString(16).toUpperCase();
+    return "#" + ("000000" + h).slice(-6);
+  }
+  function syncPair(pickerId, textId) {
+    var p = document.getElementById(pickerId), t = document.getElementById(textId);
+    p.addEventListener("input", function () { t.value = p.value.toUpperCase(); grdUpdate(); });
+    t.addEventListener("input", function () {
+      if (validHex(t.value)) { p.value = t.value.toUpperCase(); grdUpdate(); }
+    });
+  }
+  function grdUpdate() {
+    var c1 = document.getElementById("grd-c1").value.toUpperCase();
+    var c2 = document.getElementById("grd-c2").value.toUpperCase();
+    var use3 = document.getElementById("grd-use3").checked;
+    var c3 = document.getElementById("grd-c3").value.toUpperCase();
+    var type = document.getElementById("grd-type").value;
+    var angle = document.getElementById("grd-angle").value;
+    document.getElementById("grd-angle-v").textContent = angle + "°";
+    document.getElementById("grd-c3-wrap").hidden = !use3;
+    document.getElementById("grd-angle").disabled = (type === "radial");
+    var stops = use3 ? c1 + ", " + c2 + ", " + c3 : c1 + ", " + c2;
+    var css = type === "linear"
+      ? "linear-gradient(" + angle + "deg, " + stops + ")"
+      : "radial-gradient(circle, " + stops + ")";
+    document.getElementById("grd-preview").style.background = css;
+    document.getElementById("grd-css").textContent = "background: " + css + ";";
+  }
+  ["c1", "c2", "c3"].forEach(function (n) { syncPair("grd-" + n, "grd-" + n + "t"); });
+  document.getElementById("grd-use3").addEventListener("change", grdUpdate);
+  document.getElementById("grd-type").addEventListener("change", grdUpdate);
+  document.getElementById("grd-angle").addEventListener("input", grdUpdate);
+  document.getElementById("grd-random").addEventListener("click", function () {
+    ["c1", "c2", "c3"].forEach(function (n) {
+      var hex = randomHex();
+      document.getElementById("grd-" + n).value = hex;
+      document.getElementById("grd-" + n + "t").value = hex;
+    });
+    grdUpdate();
+  });
+  grdUpdate();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Speed Test – Check Your WPM Online Free</title>
+<meta name="description" content="Test your typing speed for free. Type the passage shown and get your words per minute, accuracy and errors when you finish.">
+<meta name="keywords" content="typing speed test, wpm test, typing test online">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/typing-speed-test.html">
+<meta property="og:title" content="Typing Speed Test – Check Your WPM Online Free">
+<meta property="og:description" content="Test your typing speed for free. Type the passage shown and get your words per minute, accuracy and errors when you finish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/typing-speed-test.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Typing Speed Test – Check Your WPM Online Free">
+<meta name="twitter:description" content="Test your typing speed for free. Type the passage shown and get your words per minute, accuracy and errors when you finish.">
+<meta name="ath-tool" content="Typing Speed Test" data-href="/all-tools/tools/typing-speed-test.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Typing Speed Test",
+  "url": "https://huain12.github.io/all-tools/tools/typing-speed-test.html",
+  "applicationCategory": "Utilities",
+  "operatingSystem": "Any",
+  "description": "Test your typing speed for free. Type the passage shown and get your words per minute, accuracy and errors when you finish.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Typing Tools", "item": "https://huain12.github.io/all-tools/categories/typing-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Typing Speed Test", "item": "https://huain12.github.io/all-tools/tools/typing-speed-test.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/typing-tools.html">Typing Tools</a> &raquo; Typing Speed Test</nav>
+<h1>Typing Speed Test</h1>
+<p class="page-intro">Test your typing speed in words per minute. Type the passage below in 60 seconds and see your WPM, accuracy and errors.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="row" style="align-items:center">
+<div class="field" style="margin-bottom:0"><label>Time left</label><div class="output" id="tst-time" style="min-height:0;font-weight:700;font-size:1.2rem">60s</div></div>
+<div class="field" style="margin-bottom:0"><label>Live WPM</label><div class="output" id="tst-live-wpm" style="min-height:0;font-weight:700;font-size:1.2rem">0</div></div>
+<div class="field" style="margin-bottom:0"><label>Live accuracy</label><div class="output" id="tst-live-acc" style="min-height:0;font-weight:700;font-size:1.2rem">100%</div></div>
+</div>
+<div class="typing-box" id="tst-box" tabindex="0" role="textbox" aria-label="Typing passage. Click here and start typing."></div>
+<input type="text" id="tst-hidden" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+<p class="note">Click the passage above, then start typing. The 60-second timer starts on your first keystroke.</p>
+<div class="row">
+<button class="btn btn-primary" id="tst-start" type="button">Start</button>
+<button class="btn btn-secondary" id="tst-restart" type="button">Restart</button>
+<button class="btn btn-secondary" id="tst-new" type="button">New passage</button>
+</div>
+<div id="tst-results" class="hidden">
+<h3>Your results</h3>
+<div class="stat-grid">
+<div class="stat"><span class="num" id="tst-wpm">0</span><span class="lbl">Words per minute (WPM)</span></div>
+<div class="stat"><span class="num" id="tst-acc">0%</span><span class="lbl">Accuracy</span></div>
+<div class="stat"><span class="num" id="tst-correct">0</span><span class="lbl">Correct characters</span></div>
+<div class="stat"><span class="num" id="tst-wrong">0</span><span class="lbl">Incorrect characters</span></div>
+</div>
+<p class="note" id="tst-note"></p>
+</div>
+<div id="tst-msg" class="alert alert-ok hidden"></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Click the passage box, then click Start (or just start typing — the timer begins on your first keystroke).</li>
+<li>Type the passage exactly as shown. Correct letters turn green, mistakes turn red and are underlined.</li>
+<li>Press Backspace to fix a mistake — the cursor moves back and the letter is un-marked.</li>
+<li>When the 60 seconds end, or you finish the passage, your WPM, accuracy and character counts appear below.</li>
+<li>Click New passage for a fresh text, or Restart to try the same passage again.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is WPM calculated?</h3><p>WPM is (correct characters ÷ 5) ÷ minutes typed. Five characters count as one word, which is the standard way typing speed is measured.</p></div>
+<div class="faq-item"><h3>How long is the test?</h3><p>60 seconds. The timer starts on your first keystroke, so you can read the passage first without losing time.</p></div>
+<div class="faq-item"><h3>Does Backspace count against me?</h3><p>No. Backspace moves the cursor back and clears the mark on that character, so you can correct it and it is scored on the new keystroke.</p></div>
+<div class="faq-item"><h3>What is a good WPM score?</h3><p>Most people type 35–45 WPM. Above 60 WPM is fast, and above 80 WPM is very fast. Regular short practice sessions are the best way to improve.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="typing-accuracy-test.html">🎯 Typing Accuracy Test</a>
+<a href="60-second-typing-challenge.html">⏱️ 60-Second Typing Challenge</a>
+<a href="keyboard-practice-tool.html">🎹 Keyboard Practice Tool</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PASSAGES = [
+    "The morning sun rose over the quiet town, and people began their day with fresh hope. Children walked to school with bright smiles, while shopkeepers opened their doors and greeted every passerby. A gentle breeze carried the smell of fresh bread from the bakery down the street.",
+    "Learning to type well takes patience and daily practice. Keep your fingers on the home row, look at the screen instead of the keyboard, and type slowly until the movements feel natural. Speed will follow accuracy, so focus on getting every letter right first.",
+    "A good garden needs sunlight, water, and care every single day. The gardener planted seeds in neat rows, watered them in the evening, and watched small green shoots appear after a week. By summer, the garden was full of bright flowers and fresh vegetables for the whole family."
+  ];
+  var box = document.getElementById("tst-box");
+  var hidden = document.getElementById("tst-hidden");
+  var timeEl = document.getElementById("tst-time");
+  var liveWpm = document.getElementById("tst-live-wpm");
+  var liveAcc = document.getElementById("tst-live-acc");
+  var results = document.getElementById("tst-results");
+  var msg = document.getElementById("tst-msg");
+  var passage = PASSAGES[0];
+  var pos = 0, correct = 0, wrong = 0, started = false, finished = false;
+  var startTime = 0, remaining = 60, timer = null, marks = [];
+  function render() {
+    box.innerHTML = "";
+    for (var i = 0; i < passage.length; i++) {
+      var s = document.createElement("span");
+      s.textContent = passage[i];
+      if (marks[i] === true) s.className = "ok";
+      else if (marks[i] === false) s.className = "bad";
+      else if (i === pos && !finished) s.className = "current";
+      box.appendChild(s);
+    }
+  }
+  function stats() {
+    var typed = correct + wrong;
+    var acc = typed ? Math.round(correct / typed * 100) : 100;
+    var mins = started ? Math.max((Date.now() - startTime) / 60000, 1 / 60) : 0;
+    var wpm = started ? Math.round((correct / 5) / mins) : 0;
+    return { acc: acc, wpm: wpm, typed: typed };
+  }
+  function updateLive() {
+    var st = stats();
+    liveWpm.textContent = st.wpm;
+    liveAcc.textContent = st.acc + "%";
+    timeEl.textContent = remaining + "s";
+  }
+  function finish(reason) {
+    if (finished) return;
+    finished = true;
+    if (timer) { clearInterval(timer); timer = null; }
+    var st = stats();
+    var elapsedMin = started ? (Date.now() - startTime) / 60000 : 0;
+    var finalWpm = elapsedMin > 0 ? Math.round((correct / 5) / elapsedMin) : 0;
+    document.getElementById("tst-wpm").textContent = finalWpm;
+    document.getElementById("tst-acc").textContent = st.acc + "%";
+    document.getElementById("tst-correct").textContent = correct;
+    document.getElementById("tst-wrong").textContent = wrong;
+    document.getElementById("tst-note").textContent = reason === "done" ? "You finished the whole passage before the time ran out." : "Time is up. You typed " + (correct + wrong) + " of " + passage.length + " characters.";
+    results.classList.remove("hidden");
+    msg.textContent = "Test finished: " + finalWpm + " WPM at " + st.acc + "% accuracy.";
+    msg.classList.remove("hidden");
+    render();
+  }
+  function startTimer() {
+    started = true; startTime = Date.now(); remaining = 60;
+    timer = setInterval(function () {
+      remaining = 60 - Math.floor((Date.now() - startTime) / 1000);
+      if (remaining <= 0) { remaining = 0; updateLive(); finish("time"); return; }
+      updateLive();
+    }, 250);
+  }
+  function reset(newPassage) {
+    if (newPassage) passage = newPassage;
+    pos = 0; correct = 0; wrong = 0; started = false; finished = false; remaining = 60;
+    marks = []; if (timer) { clearInterval(timer); timer = null; }
+    results.classList.add("hidden"); msg.classList.add("hidden");
+    render(); updateLive();
+  }
+  function onKey(e) {
+    if (finished) return;
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      if (pos > 0) {
+        pos--;
+        if (marks[pos] === true) correct--; else if (marks[pos] === false) wrong--;
+        marks[pos] = undefined; render(); updateLive();
+      }
+      return;
+    }
+    if (e.key.length !== 1) return;
+    if (!started) startTimer();
+    if (pos >= passage.length) return;
+    var ok = e.key === passage[pos];
+    marks[pos] = ok; if (ok) correct++; else wrong++;
+    pos++; render(); updateLive();
+    if (pos >= passage.length) finish("done");
+  }
+  hidden.addEventListener("keydown", onKey);
+  box.addEventListener("click", function () { hidden.focus(); });
+  document.getElementById("tst-start").addEventListener("click", function () { if (!started && !finished) { hidden.focus(); msg.textContent = "Ready — start typing. The timer begins on your first keystroke."; msg.classList.remove("hidden"); } });
+  document.getElementById("tst-restart").addEventListener("click", function () { reset(); hidden.focus(); });
+  document.getElementById("tst-new").addEventListener("click", function () {
+    var next = PASSAGES[Math.floor(Math.random() * PASSAGES.length)];
+    if (next === passage) next = PASSAGES[(PASSAGES.indexOf(passage) + 1) % PASSAGES.length];
+    reset(next); hidden.focus();
+  });
+  reset();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

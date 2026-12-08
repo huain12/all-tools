@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Expense Tracker – Track Spending Free</title>
+<meta name="description" content="Track your expenses for free in your browser. Add daily spending, group it by category, and see totals and charts of where money goes.">
+<meta name="keywords" content="personal expense tracker, expense tracker online, spending tracker">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/personal-expense-tracker.html">
+<meta property="og:title" content="Personal Expense Tracker – Track Spending Free">
+<meta property="og:description" content="Track your expenses for free in your browser. Add daily spending, group it by category, and see totals and charts of where money goes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/personal-expense-tracker.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Personal Expense Tracker – Track Spending Free">
+<meta name="twitter:description" content="Track your expenses for free in your browser. Add daily spending, group it by category, and see totals and charts of where money goes.">
+<meta name="ath-tool" content="Personal Expense Tracker" data-href="/all-tools/tools/personal-expense-tracker.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Personal Expense Tracker",
+  "url": "https://huain12.github.io/all-tools/tools/personal-expense-tracker.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "description": "Track your expenses for free in your browser. Add daily spending, group it by category, and see totals and charts of where money goes.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Finance Tools", "item": "https://huain12.github.io/all-tools/categories/finance-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Personal Expense Tracker", "item": "https://huain12.github.io/all-tools/tools/personal-expense-tracker.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/finance-tools.html">Finance Tools</a> &raquo; Personal Expense Tracker</nav>
+<h1>Personal Expense Tracker</h1>
+<p class="page-intro">Track your daily spending in your browser. Add each expense with a category and date, delete mistakes, and see your totals per category, your grand total and this month's total at a glance.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field">
+<label for="pet-desc">Description</label>
+<input type="text" id="pet-desc" placeholder="e.g. Weekly groceries">
+</div>
+<div class="field">
+<label for="pet-amount">Amount</label>
+<input type="number" id="pet-amount" min="0" step="0.01" placeholder="e.g. 45.50">
+</div>
+<div class="field">
+<label for="pet-category">Category</label>
+<select id="pet-category">
+<option value="Housing">Housing</option>
+<option value="Food">Food</option>
+<option value="Transport">Transport</option>
+<option value="Bills">Bills</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Other" selected>Other</option>
+</select>
+</div>
+<div class="field">
+<label for="pet-date">Date</label>
+<input type="date" id="pet-date">
+</div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="pet-add" type="button">Add expense</button>
+<button class="btn btn-secondary" id="pet-clear" type="button">Clear all expenses</button>
+</div>
+<div id="pet-error" class="alert alert-warn hidden" role="alert"></div>
+<div class="stat-grid">
+<div class="stat"><span class="num" id="pet-stat-total">$0.00</span><span class="lbl">Grand total</span></div>
+<div class="stat"><span class="num" id="pet-stat-month">$0.00</span><span class="lbl">This month's total</span></div>
+<div class="stat"><span class="num" id="pet-stat-count">0</span><span class="lbl">Expenses recorded</span></div>
+</div>
+<h3>Totals by category</h3>
+<div id="pet-cat-totals"><p class="note">No expenses yet — add one above to see your spending by category.</p></div>
+<h3>Your expenses</h3>
+<ul class="result-list" id="pet-list"></ul>
+<p class="note" id="pet-empty">No expenses recorded yet.</p>
+<div class="output hidden" id="pet-summary"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn btn-secondary btn-small" type="button" data-copy="#pet-summary">Copy summary</button>
+<button class="btn btn-secondary btn-small" type="button" data-download="#pet-summary" data-filename="expense-tracker-summary.txt">Download summary</button>
+</div>
+<h3>Formula and assumptions</h3>
+<p class="note">Grand total = sum of all recorded expense amounts.<br>
+Total for a category = sum of the amounts of all expenses in that category.<br>
+This month's total = sum of the amounts of expenses whose date falls in the current calendar month.<br>
+Share of a category = (category total &divide; grand total) &times; 100.<br>
+Assumptions: amounts are in one currency, dates are as you enter them, and deleted or cleared expenses are removed from every total.</p>
+<p class="note">Your expenses are saved in this browser only (localStorage, key "ath-expenses") and are never sent to a server. Clearing your browser data will remove them.</p>
+<p class="note">Results are estimates for planning only, not financial advice.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Type a short description and the amount of your expense.</li>
+<li>Pick the category and the date, then click "Add expense".</li>
+<li>Your expense appears in the list and the category totals, grand total and this month's total update right away.</li>
+<li>Use the Delete button next to any entry to remove a mistake.</li>
+<li>Use "Clear all expenses" to start over, or Copy / Download to keep a summary of your spending.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Where is my data stored?</h3><p>In your own browser, using localStorage under the key "ath-expenses". Nothing is uploaded to a server, and it stays saved when you close the tab.</p></div>
+<div class="faq-item"><h3>Can I edit an expense?</h3><p>There is no edit button — delete the wrong entry and add it again with the correct details. It takes only a few seconds.</p></div>
+<div class="faq-item"><h3>How is "This month's total" calculated?</h3><p>It adds up only the expenses whose date falls in the current calendar month, based on the date you entered for each expense.</p></div>
+<div class="faq-item"><h3>Will my expenses survive clearing my browser history?</h3><p>Clearing history alone usually keeps them, but clearing cookies and site data will remove them. Download a summary first if you want a backup.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="monthly-budget-planner.html">Monthly Budget Planner</a>
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="debt-payoff-calculator.html">Debt Payoff Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "ath-expenses";
+  var CATS = ["Housing", "Food", "Transport", "Bills", "Entertainment", "Other"];
+  function money(n) { return "$" + n.toFixed(2); }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* private mode */ }
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function render() {
+    var list = load();
+    var grand = 0;
+    var now = new Date();
+    var monthTotal = 0;
+    var byCat = {};
+    CATS.forEach(function (c) { byCat[c] = 0; });
+    list.forEach(function (e) {
+      grand += e.amount;
+      byCat[e.category] = (byCat[e.category] || 0) + e.amount;
+      var d = new Date(e.date + "T00:00:00");
+      if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) monthTotal += e.amount;
+    });
+    document.getElementById("pet-stat-total").textContent = money(grand);
+    document.getElementById("pet-stat-month").textContent = money(monthTotal);
+    document.getElementById("pet-stat-count").textContent = String(list.length);
+    // Category totals + simple bar chart.
+    var html = "";
+    if (list.length === 0) {
+      html = '<p class="note">No expenses yet — add one above to see your spending by category.</p>';
+    } else {
+      html = '<table class="data-table"><thead><tr><th>Category</th><th>Total</th><th>Share</th><th></th></tr></thead><tbody>';
+      CATS.forEach(function (c) {
+        var v = byCat[c] || 0;
+        var share = grand > 0 ? (v / grand) * 100 : 0;
+        var bar = '<div style="background:var(--primary);height:12px;border-radius:6px;width:' + Math.max(share, v > 0 ? 2 : 0).toFixed(1) + '%"></div>';
+        html += "<tr><td>" + c + "</td><td>" + money(v) + "</td><td>" + share.toFixed(1) + "%</td><td style=\"min-width:120px\">" + bar + "</td></tr>";
+      });
+      html += "</tbody></table>";
+    }
+    document.getElementById("pet-cat-totals").innerHTML = html;
+    // Expense list (newest first).
+    var ul = document.getElementById("pet-list");
+    ul.innerHTML = "";
+    var sorted = list.slice().sort(function (a, b) {
+      if (a.date < b.date) return 1;
+      if (a.date > b.date) return -1;
+      return b.id - a.id;
+    });
+    sorted.forEach(function (e) {
+      var li = document.createElement("li");
+      var span = document.createElement("span");
+      span.innerHTML = "<strong>" + esc(e.desc) + "</strong> — " + esc(e.category) + " — " + esc(e.date) + " — <strong>" + money(e.amount) + "</strong>";
+      var btn = document.createElement("button");
+      btn.className = "btn btn-secondary btn-small";
+      btn.type = "button";
+      btn.textContent = "Delete";
+      btn.setAttribute("data-pet-delete", String(e.id));
+      li.appendChild(span);
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    document.getElementById("pet-empty").style.display = list.length === 0 ? "" : "none";
+    // Summary text for copy/download.
+    var summary = document.getElementById("pet-summary");
+    if (list.length === 0) {
+      summary.classList.add("hidden");
+      summary.textContent = "";
+    } else {
+      var lines = "Personal Expense Tracker Summary\n";
+      lines += "Grand total: " + money(grand) + "\n";
+      lines += "This month's total: " + money(monthTotal) + "\n";
+      lines += "Expenses recorded: " + list.length + "\n";
+      lines += "Totals by category:\n";
+      CATS.forEach(function (c) { lines += c + ": " + money(byCat[c] || 0) + "\n"; });
+      lines += "Expenses:\n";
+      sorted.forEach(function (e) { lines += e.date + " | " + e.category + " | " + e.desc + " | " + money(e.amount) + "\n"; });
+      summary.textContent = lines;
+      summary.classList.remove("hidden");
+    }
+  }
+  function showError(msg) {
+    var e = document.getElementById("pet-error");
+    e.textContent = msg;
+    e.classList.remove("hidden");
+  }
+  function hideError() {
+    document.getElementById("pet-error").classList.add("hidden");
+  }
+  document.getElementById("pet-add").addEventListener("click", function () {
+    var desc = document.getElementById("pet-desc").value.trim();
+    var amount = parseFloat(document.getElementById("pet-amount").value);
+    var category = document.getElementById("pet-category").value;
+    var date = document.getElementById("pet-date").value;
+    if (!desc) { showError("Please enter a short description for the expense."); return; }
+    if (isNaN(amount) || amount <= 0) { showError("Please enter a valid amount greater than 0."); return; }
+    if (!date) { showError("Please pick a date for the expense."); return; }
+    var list = load();
+    list.push({ id: Date.now() + Math.floor(Math.random() * 1000), desc: desc, amount: amount, category: category, date: date });
+    save(list);
+    hideError();
+    document.getElementById("pet-desc").value = "";
+    document.getElementById("pet-amount").value = "";
+    render();
+  });
+  document.getElementById("pet-list").addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("[data-pet-delete]") : null;
+    if (!btn) return;
+    var id = parseInt(btn.getAttribute("data-pet-delete"), 10);
+    var list = load().filter(function (e) { return e.id !== id; });
+    save(list);
+    render();
+  });
+  document.getElementById("pet-clear").addEventListener("click", function () {
+    var list = load();
+    if (list.length === 0) return;
+    if (!window.confirm("Delete all " + list.length + " recorded expenses? This cannot be undone.")) return;
+    save([]);
+    render();
+  });
+  // Default date = today.
+  var today = new Date();
+  var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  document.getElementById("pet-date").value = iso;
+  render();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

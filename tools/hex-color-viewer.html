@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEX Color Viewer – See Any HEX Color Online</title>
+<meta name="description" content="View any HEX color online for free. See the color, its RGB values, lighter and darker shades, and copy the code in one click.">
+<meta name="keywords" content="hex color viewer, hex color picker, hex to rgb">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/hex-color-viewer.html">
+<meta property="og:title" content="HEX Color Viewer – See Any HEX Color Online">
+<meta property="og:description" content="View any HEX color online for free. See the color, its RGB values, lighter and darker shades, and copy the code in one click.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/hex-color-viewer.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HEX Color Viewer – See Any HEX Color Online">
+<meta name="twitter:description" content="View any HEX color online for free. See the color, its RGB values, lighter and darker shades, and copy the code in one click.">
+<meta name="ath-tool" content="HEX Color Viewer" data-href="/all-tools/tools/hex-color-viewer.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HEX Color Viewer",
+  "url": "https://huain12.github.io/all-tools/tools/hex-color-viewer.html",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "description": "View any HEX color online for free. See the color, its RGB values, lighter and darker shades, and copy the code in one click.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Color & Design Tools", "item": "https://huain12.github.io/all-tools/categories/color-design-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "HEX Color Viewer", "item": "https://huain12.github.io/all-tools/tools/hex-color-viewer.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/color-design-tools.html">Color &amp; Design Tools</a> &raquo; HEX Color Viewer</nav>
+<h1>🔍 HEX Color Viewer</h1>
+<p class="page-intro">Type any HEX color code and see the color instantly, with its RGB values and lighter and darker shades you can copy in one click.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="row">
+<div class="field"><label for="hex-input">HEX code</label>
+<input type="text" id="hex-input" value="#3B82F6" placeholder="#3B82F6" maxlength="7" spellcheck="false"></div>
+<div class="field"><label>&nbsp;</label><button class="btn" id="hex-view" type="button">View color</button></div>
+</div>
+<div class="alert alert-warn" id="hex-error" hidden>Please enter a valid HEX code, for example #3B82F6 or #F60.</div>
+<div class="gradient-preview" id="hex-preview" style="background:#3B82F6"></div>
+<div class="stat-grid">
+<div class="stat"><span>HEX</span><strong id="hex-hex">#3B82F6</strong></div>
+<div class="stat"><span>RGB</span><strong id="hex-rgb">rgb(59, 130, 246)</strong></div>
+<div class="stat"><span>Red</span><strong id="hex-r">59</strong></div>
+<div class="stat"><span>Green</span><strong id="hex-g">130</strong></div>
+<div class="stat"><span>Blue</span><strong id="hex-b">246</strong></div>
+</div>
+<div class="row">
+<button class="btn btn-secondary" type="button" data-copy="#hex-hex">Copy HEX</button>
+<button class="btn btn-secondary" type="button" data-copy="#hex-rgb">Copy RGB</button>
+</div>
+<h3 style="margin-top:16px">Lighter shades</h3>
+<div class="swatch-row" id="hex-lighter"></div>
+<h3>Darker shades</h3>
+<div class="swatch-row" id="hex-darker"></div>
+<p class="muted">Click any shade to copy its HEX code.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Type a HEX code such as <strong>#3B82F6</strong> or the short form <strong>#F60</strong> and click <strong>View color</strong>.</li>
+<li>The big preview shows the exact color, and the stats show its HEX and RGB values.</li>
+<li>Browse the lighter and darker shades below — each one is made by mixing the color with white or black.</li>
+<li>Click any shade, or use the Copy buttons, to copy the code you need.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What is a HEX color code?</h3><p>A HEX code is a six-digit code starting with # that describes a color by its red, green and blue parts. For example, #FF0000 is pure red and #000000 is black.</p></div>
+<div class="faq-item"><h3>Can I use the short 3-digit form?</h3><p>Yes. #F60 is the short form of #FF6600 — each digit is simply doubled. This tool accepts both forms.</p></div>
+<div class="faq-item"><h3>How are the shades made?</h3><p>Lighter shades mix the color with white in five steps, and darker shades mix it with black in five steps, so you can pick a matching tint or shade for your design.</p></div>
+<div class="faq-item"><h3>Is my color uploaded anywhere?</h3><p>No. Everything runs in your browser — nothing is sent to a server.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="rgb-color-viewer.html">🌈 RGB Color Viewer</a>
+<a href="css-color-picker.html">🖌️ CSS Color Picker</a>
+<a href="color-palette-generator.html">🎨 Color Palette Generator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("hex-input");
+  var err = document.getElementById("hex-error");
+  var preview = document.getElementById("hex-preview");
+  function normalizeHex(v) {
+    v = (v || "").trim();
+    if (!/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v)) return null;
+    if (v.length === 4) {
+      v = "#" + v[1] + v[1] + v[2] + v[2] + v[3] + v[3];
+    }
+    return v.toUpperCase();
+  }
+  function toRgb(hex) {
+    return { r: parseInt(hex.substr(1, 2), 16), g: parseInt(hex.substr(3, 2), 16), b: parseInt(hex.substr(5, 2), 16) };
+  }
+  function toHex(r, g, b) {
+    function h(n) { n = Math.max(0, Math.min(255, Math.round(n))); return (n < 16 ? "0" : "") + n.toString(16).toUpperCase(); }
+    return "#" + h(r) + h(g) + h(b);
+  }
+  function shade(hex, target, amount) {
+    var c = toRgb(hex);
+    return toHex(c.r + (target - c.r) * amount, c.g + (target - c.g) * amount, c.b + (target - c.b) * amount);
+  }
+  function fillRow(el, colors) {
+    el.innerHTML = "";
+    colors.forEach(function (hex) {
+      var sw = document.createElement("div");
+      sw.className = "swatch";
+      sw.style.background = hex;
+      sw.textContent = hex;
+      sw.title = "Click to copy " + hex;
+      sw.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(hex);
+      });
+      el.appendChild(sw);
+    });
+  }
+  function hexView() {
+    var hex = normalizeHex(input.value);
+    if (!hex) { err.hidden = false; return; }
+    err.hidden = true;
+    var c = toRgb(hex);
+    preview.style.background = hex;
+    document.getElementById("hex-hex").textContent = hex;
+    document.getElementById("hex-rgb").textContent = "rgb(" + c.r + ", " + c.g + ", " + c.b + ")";
+    document.getElementById("hex-r").textContent = c.r;
+    document.getElementById("hex-g").textContent = c.g;
+    document.getElementById("hex-b").textContent = c.b;
+    var lighter = [], darker = [];
+    [0.2, 0.4, 0.6, 0.8, 0.95].forEach(function (a) { lighter.push(shade(hex, 255, a)); });
+    [0.2, 0.4, 0.6, 0.8, 0.95].forEach(function (a) { darker.push(shade(hex, 0, a)); });
+    fillRow(document.getElementById("hex-lighter"), lighter);
+    fillRow(document.getElementById("hex-darker"), darker);
+  }
+  document.getElementById("hex-view").addEventListener("click", hexView);
+  input.addEventListener("input", hexView);
+  hexView();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

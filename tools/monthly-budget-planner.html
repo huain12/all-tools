@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Budget Planner – Plan Your Money Free</title>
+<meta name="description" content="Plan your monthly budget for free. Add income and expenses to see where your money goes and how much you can save each month.">
+<meta name="keywords" content="monthly budget planner, budget planner online, personal budget calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/monthly-budget-planner.html">
+<meta property="og:title" content="Monthly Budget Planner – Plan Your Money Free">
+<meta property="og:description" content="Plan your monthly budget for free. Add income and expenses to see where your money goes and how much you can save each month.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/monthly-budget-planner.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Monthly Budget Planner – Plan Your Money Free">
+<meta name="twitter:description" content="Plan your monthly budget for free. Add income and expenses to see where your money goes and how much you can save each month.">
+<meta name="ath-tool" content="Monthly Budget Planner" data-href="/all-tools/tools/monthly-budget-planner.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Monthly Budget Planner",
+  "url": "https://huain12.github.io/all-tools/tools/monthly-budget-planner.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "description": "Plan your monthly budget for free. Add income and expenses to see where your money goes and how much you can save each month.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Finance Tools", "item": "https://huain12.github.io/all-tools/categories/finance-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Monthly Budget Planner", "item": "https://huain12.github.io/all-tools/tools/monthly-budget-planner.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/finance-tools.html">Finance Tools</a> &raquo; Monthly Budget Planner</nav>
+<h1>Monthly Budget Planner</h1>
+<p class="page-intro">Plan your monthly budget in seconds. Enter your income and your spending in each category to see your total expenses, your leftover money, and your savings rate.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="field">
+<label for="mbp-income">Monthly income (after tax)</label>
+<input type="number" id="mbp-income" min="0" step="0.01" placeholder="e.g. 3000">
+</div>
+<h3>Monthly expenses</h3>
+<div class="grid-2">
+<div class="field"><label for="mbp-housing">Housing (rent / mortgage)</label><input type="number" id="mbp-housing" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="mbp-food">Food &amp; groceries</label><input type="number" id="mbp-food" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="mbp-transport">Transport</label><input type="number" id="mbp-transport" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="mbp-bills">Bills &amp; utilities</label><input type="number" id="mbp-bills" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="mbp-entertainment">Entertainment</label><input type="number" id="mbp-entertainment" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="mbp-other">Other expenses</label><input type="number" id="mbp-other" min="0" step="0.01" placeholder="0"></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="mbp-calc" type="button">Calculate budget</button>
+<button class="btn btn-secondary" id="mbp-reset" type="button">Reset</button>
+</div>
+<div id="mbp-error" class="alert alert-warn hidden" role="alert"></div>
+<div id="mbp-results" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="mbp-stat-income">$0.00</span><span class="lbl">Monthly income</span></div>
+<div class="stat"><span class="num" id="mbp-stat-expenses">$0.00</span><span class="lbl">Total expenses</span></div>
+<div class="stat"><span class="num" id="mbp-stat-surplus">$0.00</span><span class="lbl">Remaining (surplus)</span></div>
+<div class="stat"><span class="num" id="mbp-stat-rate">0%</span><span class="lbl">Savings rate</span></div>
+</div>
+<div id="mbp-note"></div>
+<h3>Spending breakdown</h3>
+<table class="data-table" id="mbp-table">
+<thead><tr><th>Category</th><th>Amount</th><th>Share of income</th></tr></thead>
+<tbody id="mbp-tbody"></tbody>
+</table>
+<div class="output" id="mbp-summary"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn btn-secondary btn-small" type="button" data-copy="#mbp-summary">Copy summary</button>
+<button class="btn btn-secondary btn-small" type="button" data-download="#mbp-summary" data-filename="monthly-budget-summary.txt">Download summary</button>
+</div>
+</div>
+<h3>Formula and assumptions</h3>
+<p class="note">Total expenses = Housing + Food + Transport + Bills + Entertainment + Other.<br>
+Remaining (surplus) = Monthly income &minus; Total expenses.<br>
+Savings rate = (Remaining &divide; Monthly income) &times; 100.<br>
+Assumptions: all amounts are for one month in the same currency; income is after tax; no taxes, debts or irregular yearly costs are included. A common guideline is to aim for a savings rate of at least 20%, but the right target depends on your own situation.</p>
+<p class="note">Results are estimates for planning only, not financial advice.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter your monthly income after tax.</li>
+<li>Fill in what you spend each month in the six expense categories. Leave any category at 0 if it does not apply.</li>
+<li>Click "Calculate budget" to see your total expenses, remaining money and savings rate.</li>
+<li>Check the breakdown table to see which category takes the biggest share of your income.</li>
+<li>Use Copy or Download to keep a copy of your budget summary.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What is a good savings rate?</h3><p>Many budget guides suggest saving at least 20% of your income. That is a useful target, but any positive savings rate is a good start — even 5% or 10% builds a habit.</p></div>
+<div class="faq-item"><h3>What if my expenses are more than my income?</h3><p>Your surplus will be negative, which means you are spending more than you earn. Look at the breakdown table, find the biggest categories, and see where you can cut back first.</p></div>
+<div class="faq-item"><h3>Should I include debt payments in my budget?</h3><p>Yes — put regular debt payments under "Other expenses" so they count in your total. For a full payoff plan, try our Debt Payoff Calculator.</p></div>
+<div class="faq-item"><h3>Is my data saved or uploaded anywhere?</h3><p>No. Everything you type is processed in your browser only and is never sent to a server.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="personal-expense-tracker.html">Personal Expense Tracker</a>
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) ? 0 : v;
+  }
+  function money(n) {
+    return "$" + n.toFixed(2);
+  }
+  function showError(msg) {
+    var e = document.getElementById("mbp-error");
+    e.textContent = msg;
+    e.classList.remove("hidden");
+    document.getElementById("mbp-results").classList.add("hidden");
+  }
+  document.getElementById("mbp-calc").addEventListener("click", function () {
+    var incomeRaw = document.getElementById("mbp-income").value.trim();
+    var income = parseFloat(incomeRaw);
+    if (incomeRaw === "" || isNaN(income) || income <= 0) {
+      showError("Please enter a valid monthly income greater than 0.");
+      return;
+    }
+    var cats = [
+      ["Housing", num("mbp-housing")],
+      ["Food & groceries", num("mbp-food")],
+      ["Transport", num("mbp-transport")],
+      ["Bills & utilities", num("mbp-bills")],
+      ["Entertainment", num("mbp-entertainment")],
+      ["Other", num("mbp-other")]
+    ];
+    var bad = false;
+    cats.forEach(function (c) { if (c[1] < 0) bad = true; });
+    if (bad) { showError("Expense amounts cannot be negative."); return; }
+    var total = 0;
+    cats.forEach(function (c) { total += c[1]; });
+    var surplus = income - total;
+    var rate = (surplus / income) * 100;
+    document.getElementById("mbp-error").classList.add("hidden");
+    document.getElementById("mbp-stat-income").textContent = money(income);
+    document.getElementById("mbp-stat-expenses").textContent = money(total);
+    document.getElementById("mbp-stat-surplus").textContent = money(surplus);
+    document.getElementById("mbp-stat-rate").textContent = rate.toFixed(2) + "%";
+    var note = document.getElementById("mbp-note");
+    if (surplus < 0) {
+      note.innerHTML = '<div class="alert alert-bad">You are spending ' + money(-surplus) + ' more than you earn each month. Consider cutting back on your largest categories.</div>';
+    } else if (rate >= 20) {
+      note.innerHTML = '<div class="alert alert-ok">Great — your savings rate is ' + rate.toFixed(2) + '%, which meets the common 20% guideline.</div>';
+    } else {
+      note.innerHTML = '<div class="alert alert-warn">Your savings rate is ' + rate.toFixed(2) + '%. The common guideline is 20% — see if any category can be trimmed.</div>';
+    }
+    var rows = "";
+    cats.forEach(function (c) {
+      var share = income > 0 ? (c[1] / income) * 100 : 0;
+      rows += "<tr><td>" + c[0] + "</td><td>" + money(c[1]) + "</td><td>" + share.toFixed(1) + "%</td></tr>";
+    });
+    rows += "<tr><td><strong>Total</strong></td><td><strong>" + money(total) + "</strong></td><td><strong>" + ((total / income) * 100).toFixed(1) + "%</strong></td></tr>";
+    document.getElementById("mbp-tbody").innerHTML = rows;
+    var lines = "Monthly Budget Summary\n";
+    lines += "Monthly income: " + money(income) + "\n";
+    cats.forEach(function (c) { lines += c[0] + ": " + money(c[1]) + "\n"; });
+    lines += "Total expenses: " + money(total) + "\n";
+    lines += "Remaining (surplus): " + money(surplus) + "\n";
+    lines += "Savings rate: " + rate.toFixed(2) + "%\n";
+    lines += "Estimates for planning only, not financial advice.";
+    document.getElementById("mbp-summary").textContent = lines;
+    document.getElementById("mbp-results").classList.remove("hidden");
+  });
+  document.getElementById("mbp-reset").addEventListener("click", function () {
+    ["mbp-income", "mbp-housing", "mbp-food", "mbp-transport", "mbp-bills", "mbp-entertainment", "mbp-other"].forEach(function (id) {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("mbp-error").classList.add("hidden");
+    document.getElementById("mbp-results").classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flooring Cost Calculator – Estimate Flooring Price</title>
+<meta name="description" content="Estimate your flooring cost for free. Enter room dimensions and price per square foot to get the total material cost in seconds.">
+<meta name="keywords" content="flooring cost calculator, floor cost estimator, laminate flooring calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/flooring-cost-calculator.html">
+<meta property="og:title" content="Flooring Cost Calculator – Estimate Flooring Price">
+<meta property="og:description" content="Estimate your flooring cost for free. Enter room dimensions and price per square foot to get the total material cost in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/flooring-cost-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flooring Cost Calculator – Estimate Flooring Price">
+<meta name="twitter:description" content="Estimate your flooring cost for free. Enter room dimensions and price per square foot to get the total material cost in seconds.">
+<meta name="ath-tool" content="Flooring Cost Calculator" data-href="/all-tools/tools/flooring-cost-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Flooring Cost Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/flooring-cost-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Estimate your flooring cost for free. Enter room dimensions and price per square foot to get the total material cost in seconds.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Construction Calculators", "item": "https://huain12.github.io/all-tools/categories/construction-calculators.html" },
+    { "@type": "ListItem", "position": 3, "name": "Flooring Cost Calculator", "item": "https://huain12.github.io/all-tools/tools/flooring-cost-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/construction-calculators.html">Construction Calculators</a> &raquo; Flooring Cost Calculator</nav>
+<h1>Flooring Cost Calculator</h1>
+<p class="page-intro">Estimate flooring cost for any room from its area and the price per square metre. Add a wastage allowance and see the material cost and total in seconds.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label class="lbl" for="flr-length">Room length (m)</label><input class="num" type="number" id="flr-length" min="0" step="0.01" placeholder="e.g. 5" value="5"></div>
+<div class="field"><label class="lbl" for="flr-width">Room width (m)</label><input class="num" type="number" id="flr-width" min="0" step="0.01" placeholder="e.g. 4" value="4"></div>
+<div class="field"><label class="lbl" for="flr-price">Price per m&sup2; ($)</label><input class="num" type="number" id="flr-price" min="0" step="0.01" placeholder="e.g. 25" value="25"></div>
+<div class="field"><label class="lbl" for="flr-wastage">Wastage (%)</label><input class="num" type="number" id="flr-wastage" min="0" max="30" step="1" value="10"><p class="hint">10% is standard for straight plank or tile layouts; allow 15% for diagonal patterns.</p></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="flr-calc" type="button">Calculate</button>
+<button class="btn btn-secondary" id="flr-reset" type="button">Reset</button>
+</div>
+<div class="alert alert-warn hidden" id="flr-error" role="alert"></div>
+<div class="output hidden" id="flr-output"></div>
+<div class="row hidden" id="flr-copy-row"><button class="btn btn-small" type="button" data-copy="#flr-output">Copy results</button></div>
+<p class="note"><strong>Formula:</strong> Room area = length &times; width. Area to buy = room area &times; (1 + wastage &divide; 100). Material cost = room area &times; price per m&sup2;. Total cost = area to buy &times; price per m&sup2;. Costs are material only — fitting, underlay and skirting are extra.</p>
+<p class="note"><strong>Example:</strong> a 5 m &times; 4 m room is 20 m&sup2;. At $25 per m&sup2; the material costs $500, and with 10% wastage (22 m&sup2; to buy) the total is $550.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Measure the room's length and width in metres.</li>
+<li>Enter the flooring price per square metre (from the supplier's quote).</li>
+<li>Set a wastage allowance — 10% for straight layouts, 15% for diagonal ones.</li>
+<li>Click Calculate to see the area, material cost and total cost with wastage.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How much does flooring cost per square metre?</h3><p>Laminate usually costs $15–$35 per m&sup2; for materials, vinyl $20–$45, engineered wood $40–$90 and solid hardwood $60–$150. Prices vary by brand and quality, so use your supplier's quote.</p></div>
+<div class="faq-item"><h3>How much extra flooring should I buy for wastage?</h3><p>Allow 10% extra for straight plank or tile layouts and 15% for diagonal or herringbone patterns, plus a spare box for future repairs.</p></div>
+<div class="faq-item"><h3>Does this include fitting and underlay?</h3><p>No — this calculator covers material cost only. Fitting typically adds $10–$25 per m&sup2;, and underlay, skirting and trims are extra.</p></div>
+<div class="faq-item"><h3>Can I use this for tiles or carpet?</h3><p>Yes. The maths is the same for any flooring sold by area — just enter the price per square metre for tiles, carpet, vinyl or wood.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="tile-calculator.html">🔲 Tile Calculator</a>
+<a href="concrete-calculator.html">🏢 Concrete Calculator</a>
+<a href="paint-quantity-calculator.html">🎨 Paint Quantity Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var lenEl = document.getElementById("flr-length");
+  var widEl = document.getElementById("flr-width");
+  var priceEl = document.getElementById("flr-price");
+  var wstEl = document.getElementById("flr-wastage");
+  var errEl = document.getElementById("flr-error");
+  var outEl = document.getElementById("flr-output");
+  var copyRow = document.getElementById("flr-copy-row");
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  }
+  function money(n) { return "$" + n.toFixed(2); }
+  document.getElementById("flr-calc").addEventListener("click", function () {
+    var L = parseFloat(lenEl.value), W = parseFloat(widEl.value);
+    var price = parseFloat(priceEl.value);
+    var wst = parseFloat(wstEl.value);
+    if (isNaN(L) || isNaN(W) || L <= 0 || W <= 0) {
+      showError("Please enter a room length and width greater than zero (in metres).");
+      return;
+    }
+    if (isNaN(price) || price <= 0) {
+      showError("Please enter a price per square metre greater than zero.");
+      return;
+    }
+    if (isNaN(wst) || wst < 0 || wst > 30) {
+      showError("Please enter a wastage allowance between 0% and 30%.");
+      return;
+    }
+    var area = L * W;
+    var areaBuy = area * (1 + wst / 100);
+    var materialCost = area * price;
+    var wastageCost = areaBuy * price - materialCost;
+    var total = areaBuy * price;
+    errEl.classList.add("hidden");
+    outEl.innerHTML =
+      '<div class="stat-grid">' +
+      '<div><strong>' + area.toFixed(2) + ' m&sup2;</strong><span>Room area</span></div>' +
+      '<div><strong>' + areaBuy.toFixed(2) + ' m&sup2;</strong><span>Area to buy (with wastage)</span></div>' +
+      '<div><strong>' + money(materialCost) + '</strong><span>Material cost</span></div>' +
+      '<div><strong>' + money(wastageCost) + '</strong><span>Extra for wastage</span></div>' +
+      '<div><strong>' + money(total) + '</strong><span>Total cost</span></div>' +
+      '<div><strong>' + money(price) + ' / m&sup2;</strong><span>Price used</span></div>' +
+      '</div>' +
+      '<table class="data-table"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>' +
+      '<tr><td>Room area</td><td>' + area.toFixed(2) + ' m&sup2;</td></tr>' +
+      '<tr><td>Area to buy (' + wst + '% wastage)</td><td>' + areaBuy.toFixed(2) + ' m&sup2;</td></tr>' +
+      '<tr><td>Material cost</td><td>' + money(materialCost) + '</td></tr>' +
+      '<tr><td>Wastage cost</td><td>' + money(wastageCost) + '</td></tr>' +
+      '<tr><td>Total cost</td><td>' + money(total) + '</td></tr>' +
+      '</tbody></table>' +
+      '<p class="note">Formula: area = ' + L + ' &times; ' + W + ' = ' + area.toFixed(2) + ' m&sup2;; area to buy = ' + area.toFixed(2) + ' &times; ' + (1 + wst / 100).toFixed(2) + ' = ' + areaBuy.toFixed(2) + ' m&sup2;; total = ' + areaBuy.toFixed(2) + ' &times; ' + money(price) + ' = ' + money(total) + '. Material cost only — fitting, underlay and skirting are extra.</p>';
+    outEl.classList.remove("hidden");
+    copyRow.classList.remove("hidden");
+  });
+  document.getElementById("flr-reset").addEventListener("click", function () {
+    lenEl.value = ""; widEl.value = ""; priceEl.value = ""; wstEl.value = "10";
+    errEl.classList.add("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concrete Calculator – Volume for Slabs &amp; Footings</title>
+<meta name="description" content="Calculate concrete volume for free. Enter dimensions for slabs, footings or columns and get the exact cubic metres and bags needed.">
+<meta name="keywords" content="concrete calculator, concrete volume calculator, concrete yard calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/concrete-calculator.html">
+<meta property="og:title" content="Concrete Calculator – Volume for Slabs &amp; Footings">
+<meta property="og:description" content="Calculate concrete volume for free. Enter dimensions for slabs, footings or columns and get the exact cubic metres and bags needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/concrete-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Concrete Calculator – Volume for Slabs &amp; Footings">
+<meta name="twitter:description" content="Calculate concrete volume for free. Enter dimensions for slabs, footings or columns and get the exact cubic metres and bags needed.">
+<meta name="ath-tool" content="Concrete Calculator" data-href="/all-tools/tools/concrete-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Concrete Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/concrete-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate concrete volume for free. Enter dimensions for slabs, footings or columns and get the exact cubic metres and bags needed.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Construction Calculators", "item": "https://huain12.github.io/all-tools/categories/construction-calculators.html" },
+    { "@type": "ListItem", "position": 3, "name": "Concrete Calculator", "item": "https://huain12.github.io/all-tools/tools/concrete-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/construction-calculators.html">Construction Calculators</a> &raquo; Concrete Calculator</nav>
+<h1>Concrete Calculator</h1>
+<p class="page-intro">Calculate concrete volume for slabs, footings and columns — in cubic metres and cubic feet — plus the cement bags, sand and aggregate a 1:2:4 mix needs.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="field"><label class="lbl" for="con-shape">Shape</label>
+<select id="con-shape">
+<option value="slab" selected>Slab — length &times; width &times; thickness</option>
+<option value="footing">Footing — length &times; width &times; depth</option>
+<option value="column">Column — width &times; depth &times; height</option>
+</select></div>
+<div class="grid-2" id="con-fields-slab">
+<div class="field"><label class="lbl" for="con-slab-length">Length (m)</label><input class="num" type="number" id="con-slab-length" min="0" step="0.01" placeholder="e.g. 3" value="3"></div>
+<div class="field"><label class="lbl" for="con-slab-width">Width (m)</label><input class="num" type="number" id="con-slab-width" min="0" step="0.01" placeholder="e.g. 2" value="2"></div>
+<div class="field"><label class="lbl" for="con-slab-thickness">Thickness (m)</label><input class="num" type="number" id="con-slab-thickness" min="0" step="0.01" placeholder="e.g. 0.15" value="0.15"></div>
+</div>
+<div class="grid-2 hidden" id="con-fields-footing">
+<div class="field"><label class="lbl" for="con-foot-length">Length (m)</label><input class="num" type="number" id="con-foot-length" min="0" step="0.01" placeholder="e.g. 1.5"></div>
+<div class="field"><label class="lbl" for="con-foot-width">Width (m)</label><input class="num" type="number" id="con-foot-width" min="0" step="0.01" placeholder="e.g. 1.5"></div>
+<div class="field"><label class="lbl" for="con-foot-depth">Depth (m)</label><input class="num" type="number" id="con-foot-depth" min="0" step="0.01" placeholder="e.g. 0.6"></div>
+</div>
+<div class="grid-2 hidden" id="con-fields-column">
+<div class="field"><label class="lbl" for="con-col-width">Width (m)</label><input class="num" type="number" id="con-col-width" min="0" step="0.01" placeholder="e.g. 0.3"></div>
+<div class="field"><label class="lbl" for="con-col-depth">Depth (m)</label><input class="num" type="number" id="con-col-depth" min="0" step="0.01" placeholder="e.g. 0.3"></div>
+<div class="field"><label class="lbl" for="con-col-height">Height (m)</label><input class="num" type="number" id="con-col-height" min="0" step="0.01" placeholder="e.g. 3"></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="con-calc" type="button">Calculate</button>
+<button class="btn btn-secondary" id="con-reset" type="button">Reset</button>
+</div>
+<div class="alert alert-warn hidden" id="con-error" role="alert"></div>
+<div class="output hidden" id="con-output"></div>
+<div class="row hidden" id="con-copy-row"><button class="btn btn-small" type="button" data-copy="#con-output">Copy results</button></div>
+<p class="note"><strong>Formula:</strong> Volume = length &times; width &times; thickness (or depth / height). 1 m&sup3; = 35.31 ft&sup3;. Materials use a 1:2:4 mix: dry volume = wet volume &times; 1.54, cement = dry &times; 1/7, sand = dry &times; 2/7, aggregate = dry &times; 4/7, and cement bags = cement volume &times; 1,440 kg/m&sup3; &divide; 50 kg per bag.</p>
+<p class="note"><strong>Example:</strong> a 3 m &times; 2 m &times; 0.15 m slab is 0.90 m&sup3; (31.78 ft&sup3;) and needs about 5.70 bags of cement, 0.40 m&sup3; of sand and 0.79 m&sup3; of aggregate.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Choose the shape — slab, footing or column.</li>
+<li>Enter the dimensions in metres (the fields change to match the shape).</li>
+<li>Click Calculate to see the volume in cubic metres and cubic feet, plus the materials for a 1:2:4 mix.</li>
+<li>Order about 5–10% extra concrete to cover spillage and uneven formwork.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How many cubic metres of concrete do I need for a slab?</h3><p>Multiply length &times; width &times; thickness in metres. A 3 m &times; 2 m slab at 0.15 m thick needs 0.90 m&sup3; of concrete.</p></div>
+<div class="faq-item"><h3>How do I convert cubic metres to cubic feet?</h3><p>Multiply cubic metres by 35.31. So 0.90 m&sup3; is about 31.8 ft&sup3;.</p></div>
+<div class="faq-item"><h3>What mix ratio does this calculator use?</h3><p>A 1:2:4 mix (M15) — one part cement, two parts sand, four parts aggregate. It suits general slabs, footings and columns. For a stronger mix, use the Cement Calculator and pick 1:1.5:3.</p></div>
+<div class="faq-item"><h3>Should I order extra concrete?</h3><p>Yes — order 5–10% more than the calculated volume. Formwork is rarely exact, and a short load costs more than a little extra concrete.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="cement-calculator.html">🏗️ Cement Calculator</a>
+<a href="brick-calculator.html">🧱 Brick Calculator</a>
+<a href="flooring-cost-calculator.html">🪵 Flooring Cost Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var shapeEl = document.getElementById("con-shape");
+  var errEl = document.getElementById("con-error");
+  var outEl = document.getElementById("con-output");
+  var copyRow = document.getElementById("con-copy-row");
+  var groups = {
+    slab: document.getElementById("con-fields-slab"),
+    footing: document.getElementById("con-fields-footing"),
+    column: document.getElementById("con-fields-column")
+  };
+  var fields = {
+    slab: ["con-slab-length", "con-slab-width", "con-slab-thickness"],
+    footing: ["con-foot-length", "con-foot-width", "con-foot-depth"],
+    column: ["con-col-width", "con-col-depth", "con-col-height"]
+  };
+  var labels = {
+    slab: ["Length", "Width", "Thickness"],
+    footing: ["Length", "Width", "Depth"],
+    column: ["Width", "Depth", "Height"]
+  };
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  }
+  function fmt(n, d) { return n.toFixed(d === undefined ? 3 : d); }
+  shapeEl.addEventListener("change", function () {
+    var s = shapeEl.value;
+    Object.keys(groups).forEach(function (k) {
+      groups[k].classList.toggle("hidden", k !== s);
+    });
+    errEl.classList.add("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  });
+  document.getElementById("con-calc").addEventListener("click", function () {
+    var s = shapeEl.value;
+    var vals = fields[s].map(function (id) { return parseFloat(document.getElementById(id).value); });
+    var bad = vals.some(function (v, i) { return isNaN(v) || v <= 0; });
+    if (bad) {
+      showError("Please enter all three dimensions greater than zero (in metres) for the " + s + ".");
+      return;
+    }
+    var vol = vals[0] * vals[1] * vals[2];
+    var volFt = vol * 35.3147;
+    var dry = vol * 1.54;
+    var cemVol = dry / 7;
+    var sandVol = dry * 2 / 7;
+    var aggVol = dry * 4 / 7;
+    var cemKg = cemVol * 1440;
+    var bags = cemKg / 50;
+    errEl.classList.add("hidden");
+    outEl.innerHTML =
+      '<div class="stat-grid">' +
+      '<div><strong>' + fmt(vol) + ' m&sup3;</strong><span>Concrete volume</span></div>' +
+      '<div><strong>' + volFt.toFixed(2) + ' ft&sup3;</strong><span>Volume in cubic feet</span></div>' +
+      '<div><strong>' + bags.toFixed(2) + ' bags</strong><span>Cement (50 kg, 1:2:4)</span></div>' +
+      '<div><strong>' + fmt(sandVol) + ' m&sup3;</strong><span>Sand</span></div>' +
+      '<div><strong>' + fmt(aggVol) + ' m&sup3;</strong><span>Aggregate</span></div>' +
+      '<div><strong>' + fmt(dry) + ' m&sup3;</strong><span>Dry volume (&times;1.54)</span></div>' +
+      '</div>' +
+      '<table class="data-table"><thead><tr><th>Item</th><th>Quantity</th></tr></thead><tbody>' +
+      '<tr><td>Concrete volume</td><td>' + fmt(vol) + ' m&sup3; (' + volFt.toFixed(2) + ' ft&sup3;)</td></tr>' +
+      '<tr><td>Cement</td><td>' + bags.toFixed(2) + ' bags (' + cemKg.toFixed(1) + ' kg)</td></tr>' +
+      '<tr><td>Sand</td><td>' + fmt(sandVol) + ' m&sup3;</td></tr>' +
+      '<tr><td>Aggregate</td><td>' + fmt(aggVol) + ' m&sup3;</td></tr>' +
+      '</tbody></table>' +
+      '<p class="note">Formula: volume = ' + vals[0] + ' &times; ' + vals[1] + ' &times; ' + vals[2] + ' = ' + fmt(vol) + ' m&sup3;; dry volume = ' + fmt(vol) + ' &times; 1.54 = ' + fmt(dry) + ' m&sup3;; cement = ' + fmt(dry) + ' &divide; 7 = ' + fmt(cemVol) + ' m&sup3; = ' + bags.toFixed(2) + ' bags. Add 5–10% extra for wastage.</p>';
+    outEl.classList.remove("hidden");
+    copyRow.classList.remove("hidden");
+  });
+  document.getElementById("con-reset").addEventListener("click", function () {
+    Object.keys(fields).forEach(function (k) {
+      fields[k].forEach(function (id) { document.getElementById(id).value = ""; });
+    });
+    errEl.classList.add("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Break-Even Calculator – Find Your Break-Even Point</title>
+<meta name="description" content="Calculate your break-even point for free. Enter fixed costs, price and variable cost to see how many units you must sell to break even.">
+<meta name="keywords" content="break-even calculator, break even point calculator, break even analysis">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/break-even-calculator.html">
+<meta property="og:title" content="Break-Even Calculator – Find Your Break-Even Point">
+<meta property="og:description" content="Calculate your break-even point for free. Enter fixed costs, price and variable cost to see how many units you must sell to break even.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/break-even-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Break-Even Calculator – Find Your Break-Even Point">
+<meta name="twitter:description" content="Calculate your break-even point for free. Enter fixed costs, price and variable cost to see how many units you must sell to break even.">
+<meta name="ath-tool" content="Break-Even Calculator" data-href="/all-tools/tools/break-even-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Break-Even Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/break-even-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate your break-even point for free. Enter fixed costs, price and variable cost to see how many units you must sell to break even.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Business Tools", "item": "https://huain12.github.io/all-tools/categories/business-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Break-Even Calculator", "item": "https://huain12.github.io/all-tools/tools/break-even-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/business-tools.html">Business Tools</a> &raquo; Break-Even Calculator</nav>
+<h1>⚖️ Break-Even Calculator</h1>
+<p class="page-intro">Find how many units you must sell to cover your costs. Enter your fixed costs, selling price per unit and variable cost per unit to see your break-even point in units and in revenue.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="bev-fixed">Fixed costs (rent, salaries, etc.)</label><input id="bev-fixed" type="number" min="0" step="0.01" placeholder="e.g. 1000" value="1000"></div>
+<div class="field"><label for="bev-price">Selling price per unit</label><input id="bev-price" type="number" min="0" step="0.01" placeholder="e.g. 50" value="50"></div>
+<div class="field"><label for="bev-variable">Variable cost per unit</label><input id="bev-variable" type="number" min="0" step="0.01" placeholder="e.g. 30" value="30"></div>
+<div class="field"><label for="bev-currency">Currency symbol</label><input id="bev-currency" type="text" value="$" maxlength="3"></div>
+</div>
+<div class="row"><button class="btn" id="bev-calc" type="button">Calculate break-even</button></div>
+<div id="bev-alert"></div>
+<div id="bev-results" hidden>
+<div class="stat-grid">
+<div class="stat"><span>Break-even units</span><strong id="bev-units">0</strong></div>
+<div class="stat"><span>Break-even revenue</span><strong id="bev-revenue">$0.00</strong></div>
+<div class="stat"><span>Contribution per unit</span><strong id="bev-contribution">$0.00</strong></div>
+</div>
+<div class="output" id="bev-formulas"></div>
+<div class="row"><button class="btn btn-secondary" type="button" data-copy="#bev-formulas">Copy results</button></div>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter your fixed costs — costs that stay the same every month, like rent and salaries.</li>
+<li>Enter the selling price per unit and the variable cost per unit (materials, packaging, commission).</li>
+<li>Click Calculate to see how many units you must sell to break even, and the revenue that represents.</li>
+<li>Every unit sold past the break-even point is profit, so use the result to set sales targets and prices.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What is the break-even point?</h3><p>It is the number of units you must sell so that total revenue exactly covers total costs. Below it you make a loss; above it you make a profit.</p></div>
+<div class="faq-item"><h3>What is the contribution per unit?</h3><p>It is the selling price minus the variable cost per unit. Each sale contributes this amount toward covering your fixed costs.</p></div>
+<div class="faq-item"><h3>Why does the calculator warn me when my price is too low?</h3><p>If the selling price is equal to or lower than the variable cost, every sale loses money (or makes nothing), so you can never break even — you need to raise the price or cut the variable cost.</p></div>
+<div class="faq-item"><h3>Is my data uploaded anywhere?</h3><p>No. All calculations happen in your browser and nothing is sent to a server.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="profit-margin-calculator.html">📈 Profit Margin Calculator</a>
+<a href="monthly-budget-planner.html">📊 Monthly Budget Planner</a>
+<a href="inventory-value-calculator.html">📦 Inventory Value Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function calc() {
+    var fixed = parseFloat(document.getElementById("bev-fixed").value);
+    var price = parseFloat(document.getElementById("bev-price").value);
+    var variable = parseFloat(document.getElementById("bev-variable").value);
+    var alertBox = document.getElementById("bev-alert");
+    var results = document.getElementById("bev-results");
+    if (isNaN(fixed) || isNaN(price) || isNaN(variable) || fixed < 0 || price < 0 || variable < 0) {
+      alertBox.innerHTML = '<div class="alert alert-warn">Please enter valid numbers (0 or more) for fixed costs, price and variable cost.</div>';
+      results.hidden = true;
+      return;
+    }
+    var sym = (document.getElementById("bev-currency").value || "$").trim();
+    var contribution = price - variable;
+    if (contribution <= 0) {
+      alertBox.innerHTML = '<div class="alert alert-bad">Warning: your selling price (' + sym + price.toFixed(2) + ') is not higher than your variable cost per unit (' + sym + variable.toFixed(2) + '). Each sale loses money or breaks even, so you can never cover your fixed costs. Raise your price or lower your variable cost.</div>';
+      results.hidden = true;
+      return;
+    }
+    var units = fixed / contribution;
+    var unitsRounded = Math.ceil(units);
+    var revenue = unitsRounded * price;
+    alertBox.innerHTML = "";
+    document.getElementById("bev-units").textContent = unitsRounded + " units";
+    document.getElementById("bev-revenue").textContent = sym + revenue.toFixed(2);
+    document.getElementById("bev-contribution").textContent = sym + contribution.toFixed(2);
+    document.getElementById("bev-formulas").textContent =
+      "Contribution per unit = Selling price − Variable cost = " + sym + price.toFixed(2) + " − " + sym + variable.toFixed(2) + " = " + sym + contribution.toFixed(2) + "\n" +
+      "Break-even units = Fixed costs ÷ Contribution per unit = " + sym + fixed.toFixed(2) + " ÷ " + sym + contribution.toFixed(2) + " = " + units.toFixed(2) + " → rounded up to " + unitsRounded + " units\n" +
+      "Break-even revenue = Break-even units × Selling price = " + unitsRounded + " × " + sym + price.toFixed(2) + " = " + sym + revenue.toFixed(2);
+    results.hidden = false;
+  }
+  document.getElementById("bev-calc").addEventListener("click", calc);
+  ["bev-fixed", "bev-price", "bev-variable"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", calc);
+  });
+  calc();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

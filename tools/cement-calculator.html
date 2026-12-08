@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cement Calculator – Cement Bags Needed Online</title>
+<meta name="description" content="Calculate how many cement bags you need for free. Enter length, width and thickness to get cement, sand and aggregate quantities.">
+<meta name="keywords" content="cement calculator, cement bags calculator, concrete cement calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/cement-calculator.html">
+<meta property="og:title" content="Cement Calculator – Cement Bags Needed Online">
+<meta property="og:description" content="Calculate how many cement bags you need for free. Enter length, width and thickness to get cement, sand and aggregate quantities.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/cement-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cement Calculator – Cement Bags Needed Online">
+<meta name="twitter:description" content="Calculate how many cement bags you need for free. Enter length, width and thickness to get cement, sand and aggregate quantities.">
+<meta name="ath-tool" content="Cement Calculator" data-href="/all-tools/tools/cement-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cement Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/cement-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate how many cement bags you need for free. Enter length, width and thickness to get cement, sand and aggregate quantities.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Construction Calculators", "item": "https://huain12.github.io/all-tools/categories/construction-calculators.html" },
+    { "@type": "ListItem", "position": 3, "name": "Cement Calculator", "item": "https://huain12.github.io/all-tools/tools/cement-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/construction-calculators.html">Construction Calculators</a> &raquo; Cement Calculator</nav>
+<h1>Cement Calculator</h1>
+<p class="page-intro">Find out exactly how many cement bags, sand and aggregate your concrete work needs. Enter the size of the slab or structure, pick a mix ratio, and get the quantities in seconds.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label class="lbl" for="cem-length">Length (m)</label><input class="num" type="number" id="cem-length" min="0" step="0.01" placeholder="e.g. 5" value="5"></div>
+<div class="field"><label class="lbl" for="cem-width">Width (m)</label><input class="num" type="number" id="cem-width" min="0" step="0.01" placeholder="e.g. 4" value="4"></div>
+<div class="field"><label class="lbl" for="cem-thickness">Thickness (m)</label><input class="num" type="number" id="cem-thickness" min="0" step="0.01" placeholder="e.g. 0.15" value="0.15"></div>
+<div class="field"><label class="lbl" for="cem-mix">Concrete mix ratio (cement : sand : aggregate)</label>
+<select id="cem-mix">
+<option value="1,2,4" selected>1 : 2 : 4 (M15 — general use)</option>
+<option value="1,1.5,3">1 : 1.5 : 3 (M20 — slabs, beams)</option>
+<option value="1,3,6">1 : 3 : 6 (M10 — foundations, levelling)</option>
+</select></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="cem-calc" type="button">Calculate</button>
+<button class="btn btn-secondary" id="cem-reset" type="button">Reset</button>
+</div>
+<div class="alert alert-warn hidden" id="cem-error" role="alert"></div>
+<div class="output hidden" id="cem-output"></div>
+<div class="row hidden" id="cem-copy-row"><button class="btn btn-small" type="button" data-copy="#cem-output">Copy results</button></div>
+<p class="note"><strong>Formula:</strong> Wet volume = length &times; width &times; thickness. Dry volume = wet volume &times; 1.54 (to allow for voids in sand and aggregate). Cement volume = dry volume &times; cement parts &divide; total parts. Cement bags = cement volume &times; 1,440 kg/m&sup3; &divide; 50 kg per bag. Sand and aggregate volumes use the same split by parts.</p>
+<p class="note"><strong>Example:</strong> 1 m &times; 1 m &times; 0.1 m with a 1:2:4 mix gives a wet volume of 0.10 m&sup3; and a dry volume of 0.154 m&sup3;. Cement = 0.154 &times; 1/7 = 0.022 m&sup3; = 31.7 kg, about 0.63 bags of 50 kg.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Measure the length, width and thickness of the concrete you need to pour, in metres.</li>
+<li>Pick a mix ratio — 1:2:4 for general work, 1:1.5:3 for stronger slabs and beams, or 1:3:6 for foundations and levelling.</li>
+<li>Click Calculate to see the wet and dry volumes, cement bags, sand and aggregate required.</li>
+<li>Buy a few extra bags (around 5%) to cover spillage and uneven ground.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How many cement bags are in 1 cubic metre of concrete?</h3><p>For a 1:2:4 mix, 1 m&sup3; of wet concrete needs about 6.3 bags of 50 kg cement, 0.44 m&sup3; of sand and 0.88 m&sup3; of aggregate. A stronger 1:1.5:3 mix needs about 8 bags per cubic metre.</p></div>
+<div class="faq-item"><h3>Why is the dry volume bigger than the wet volume?</h3><p>Dry ingredients contain air voids. When water is added and the mix is compacted, the volume shrinks. Multiplying the wet volume by 1.54 is the standard allowance for this.</p></div>
+<div class="faq-item"><h3>Which mix ratio should I choose?</h3><p>Use 1:2:4 (M15) for general work such as floors and paths, 1:1.5:3 (M20) for slabs, beams and columns that carry loads, and 1:3:6 (M10) for foundations, blinding and levelling layers.</p></div>
+<div class="faq-item"><h3>How heavy is one bag of cement?</h3><p>A standard bag weighs 50 kg. Cement has a density of about 1,440 kg/m&sup3;, so one bag is about 0.035 m&sup3; of cement.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="concrete-calculator.html">🏢 Concrete Calculator</a>
+<a href="brick-calculator.html">🧱 Brick Calculator</a>
+<a href="tile-calculator.html">🔲 Tile Calculator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var lenEl = document.getElementById("cem-length");
+  var widEl = document.getElementById("cem-width");
+  var thkEl = document.getElementById("cem-thickness");
+  var mixEl = document.getElementById("cem-mix");
+  var errEl = document.getElementById("cem-error");
+  var outEl = document.getElementById("cem-output");
+  var copyRow = document.getElementById("cem-copy-row");
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  }
+  function fmt(n, d) { return n.toFixed(d === undefined ? 3 : d); }
+  document.getElementById("cem-calc").addEventListener("click", function () {
+    var L = parseFloat(lenEl.value), W = parseFloat(widEl.value), T = parseFloat(thkEl.value);
+    if (isNaN(L) || isNaN(W) || isNaN(T) || L <= 0 || W <= 0 || T <= 0) {
+      showError("Please enter a length, width and thickness greater than zero (in metres).");
+      return;
+    }
+    var parts = mixEl.value.split(",").map(function (x) { return parseFloat(x); });
+    var total = parts[0] + parts[1] + parts[2];
+    var wet = L * W * T;
+    var dry = wet * 1.54;
+    var cemVol = dry * parts[0] / total;
+    var sandVol = dry * parts[1] / total;
+    var aggVol = dry * parts[2] / total;
+    var cemKg = cemVol * 1440;
+    var bags = cemKg / 50;
+    errEl.classList.add("hidden");
+    outEl.innerHTML =
+      '<div class="stat-grid">' +
+      '<div><strong>' + fmt(wet) + ' m&sup3;</strong><span>Wet volume</span></div>' +
+      '<div><strong>' + fmt(dry) + ' m&sup3;</strong><span>Dry volume (&times;1.54)</span></div>' +
+      '<div><strong>' + bags.toFixed(2) + ' bags</strong><span>Cement (50 kg bags)</span></div>' +
+      '<div><strong>' + fmt(sandVol) + ' m&sup3;</strong><span>Sand</span></div>' +
+      '<div><strong>' + fmt(aggVol) + ' m&sup3;</strong><span>Aggregate</span></div>' +
+      '<div><strong>' + cemKg.toFixed(1) + ' kg</strong><span>Cement weight</span></div>' +
+      '</div>' +
+      '<table class="data-table"><thead><tr><th>Material</th><th>Quantity</th></tr></thead><tbody>' +
+      '<tr><td>Cement</td><td>' + bags.toFixed(2) + ' bags (' + fmt(cemVol) + ' m&sup3;, ' + cemKg.toFixed(1) + ' kg)</td></tr>' +
+      '<tr><td>Sand</td><td>' + fmt(sandVol) + ' m&sup3;</td></tr>' +
+      '<tr><td>Aggregate</td><td>' + fmt(aggVol) + ' m&sup3;</td></tr>' +
+      '<tr><td>Wet volume</td><td>' + fmt(wet) + ' m&sup3;</td></tr>' +
+      '<tr><td>Dry volume</td><td>' + fmt(dry) + ' m&sup3;</td></tr>' +
+      '</tbody></table>' +
+      '<p class="note">Formula: dry volume = ' + fmt(wet) + ' &times; 1.54 = ' + fmt(dry) + ' m&sup3;; cement = ' + fmt(dry) + ' &times; ' + parts[0] + '/' + total + ' = ' + fmt(cemVol) + ' m&sup3; &times; 1,440 kg/m&sup3; &divide; 50 kg = ' + bags.toFixed(2) + ' bags. Add about 5% extra for wastage.</p>';
+    outEl.classList.remove("hidden");
+    copyRow.classList.remove("hidden");
+  });
+  document.getElementById("cem-reset").addEventListener("click", function () {
+    lenEl.value = ""; widEl.value = ""; thkEl.value = "";
+    errEl.classList.add("hidden");
+    outEl.classList.add("hidden");
+    copyRow.classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

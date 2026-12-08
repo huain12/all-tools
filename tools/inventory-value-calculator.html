@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Value Calculator – Total Stock Value</title>
+<meta name="description" content="Calculate the total value of your inventory for free. Add items with quantity and unit cost to get your full stock value instantly.">
+<meta name="keywords" content="inventory value calculator, stock value calculator, inventory calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/inventory-value-calculator.html">
+<meta property="og:title" content="Inventory Value Calculator – Total Stock Value">
+<meta property="og:description" content="Calculate the total value of your inventory for free. Add items with quantity and unit cost to get your full stock value instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/inventory-value-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Inventory Value Calculator – Total Stock Value">
+<meta name="twitter:description" content="Calculate the total value of your inventory for free. Add items with quantity and unit cost to get your full stock value instantly.">
+<meta name="ath-tool" content="Inventory Value Calculator" data-href="/all-tools/tools/inventory-value-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Inventory Value Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/inventory-value-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate the total value of your inventory for free. Add items with quantity and unit cost to get your full stock value instantly.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Business Tools", "item": "https://huain12.github.io/all-tools/categories/business-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Inventory Value Calculator", "item": "https://huain12.github.io/all-tools/tools/inventory-value-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/business-tools.html">Business Tools</a> &raquo; Inventory Value Calculator</nav>
+<h1>📦 Inventory Value Calculator</h1>
+<p class="page-intro">Add up the total value of your stock in one click. List each item with its quantity and unit cost to see every item's value, your grand total stock value and your total item count.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="field"><label for="ivv-currency">Currency symbol</label><input id="ivv-currency" type="text" value="$" maxlength="3" style="max-width:120px"></div>
+<table class="data-table"><thead><tr><th>Item name</th><th>Quantity</th><th>Unit cost</th><th>Item value</th><th></th></tr></thead>
+<tbody id="ivv-items"></tbody></table>
+<div class="row"><button class="btn" id="ivv-add-item" type="button">+ Add item</button><button class="btn btn-secondary" id="ivv-update" type="button">Update totals</button></div>
+<div id="ivv-alert"></div>
+<div class="stat-grid">
+<div class="stat"><span>Total stock value</span><strong id="ivv-grand-total">$0.00</strong></div>
+<div class="stat"><span>Number of items</span><strong id="ivv-item-count">0</strong></div>
+<div class="stat"><span>Total units</span><strong id="ivv-unit-count">0</strong></div>
+<div class="stat"><span>Average unit cost</span><strong id="ivv-avg-cost">$0.00</strong></div>
+</div>
+<div class="output" id="ivv-summary" hidden></div>
+<div class="row"><button class="btn btn-secondary" type="button" data-copy="#ivv-summary">Copy summary</button></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Add one row per stock item, with its name, quantity on hand and unit cost.</li>
+<li>Add as many rows as you need with the "+ Add item" button, and remove rows with the ✕ button.</li>
+<li>Totals update live: each row shows its own value (quantity × unit cost), and the summary shows total stock value, item count and total units.</li>
+<li>Use the Copy summary button to copy the full breakdown for your records or accounts.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How is inventory value calculated?</h3><p>Each item's value is its quantity multiplied by its unit cost. The total stock value is the sum of all item values.</p></div>
+<div class="faq-item"><h3>Should I use cost price or selling price for unit cost?</h3><p>Use the cost price — what you paid for the stock. That is the standard way to value inventory for accounting.</p></div>
+<div class="faq-item"><h3>Is there a limit on the number of items?</h3><p>No. Add as many rows as you need; the totals update for every row.</p></div>
+<div class="faq-item"><h3>Is my data uploaded anywhere?</h3><p>No. All calculations happen in your browser and nothing is sent to a server.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="profit-margin-calculator.html">📈 Profit Margin Calculator</a>
+<a href="break-even-calculator.html">⚖️ Break-Even Calculator</a>
+<a href="invoice-generator.html">🧾 Invoice Generator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var itemsBody = document.getElementById("ivv-items");
+  var alertBox = document.getElementById("ivv-alert");
+  function money(n) {
+    var sym = (document.getElementById("ivv-currency").value || "$").trim();
+    return sym + n.toFixed(2);
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function addRow(name, qty, cost) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><input type="text" class="ivv-name" value="' + esc(name || "") + '" placeholder="Item name"></td>' +
+      '<td><input type="number" class="ivv-qty" min="0" step="1" value="' + (qty == null ? 1 : qty) + '"></td>' +
+      '<td><input type="number" class="ivv-cost" min="0" step="0.01" value="' + (cost == null ? "" : cost) + '"></td>' +
+      '<td class="ivv-value">$0.00</td>' +
+      '<td><button type="button" class="btn btn-secondary ivv-remove">✕</button></td>';
+    itemsBody.appendChild(tr);
+    tr.querySelectorAll("input").forEach(function (el) { el.addEventListener("input", update); });
+    tr.querySelector(".ivv-remove").addEventListener("click", function () { tr.remove(); update(); });
+  }
+  function update() {
+    var total = 0, units = 0, count = 0, bad = false;
+    var lines = [];
+    itemsBody.querySelectorAll("tr").forEach(function (tr) {
+      var name = tr.querySelector(".ivv-name").value.trim() || "Item";
+      var qty = parseFloat(tr.querySelector(".ivv-qty").value);
+      var cost = parseFloat(tr.querySelector(".ivv-cost").value);
+      if (isNaN(qty) || isNaN(cost) || qty < 0 || cost < 0) { bad = true; qty = isNaN(qty) ? 0 : qty; cost = isNaN(cost) ? 0 : cost; }
+      var value = qty * cost;
+      tr.querySelector(".ivv-value").textContent = money(value);
+      total += value; units += qty; count++;
+      lines.push(name + ": " + qty + " × " + money(cost) + " = " + money(value));
+    });
+    document.getElementById("ivv-grand-total").textContent = money(total);
+    document.getElementById("ivv-item-count").textContent = String(count);
+    document.getElementById("ivv-unit-count").textContent = String(units);
+    document.getElementById("ivv-avg-cost").textContent = units > 0 ? money(total / units) : money(0);
+    alertBox.innerHTML = bad ? '<div class="alert alert-warn">Some quantities or unit costs were not valid numbers — they were treated as 0. Please check your rows.</div>' : "";
+    var summary = document.getElementById("ivv-summary");
+    summary.textContent = "Inventory summary (" + count + " items, " + units + " units)\n" + lines.join("\n") + "\nTotal stock value: " + money(total);
+    summary.hidden = count === 0;
+  }
+  document.getElementById("ivv-add-item").addEventListener("click", function () { addRow("", 1, ""); update(); });
+  document.getElementById("ivv-update").addEventListener("click", update);
+  document.getElementById("ivv-currency").addEventListener("input", update);
+  addRow("T-shirts", 50, 8);
+  addRow("Mugs", 30, 4.5);
+  addRow("Notebooks", 100, 2);
+  update();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

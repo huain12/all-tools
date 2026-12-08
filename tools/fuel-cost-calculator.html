@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuel Cost Calculator – Journey Fuel Cost Online</title>
+<meta name="description" content="Calculate fuel cost for any journey for free. Enter distance, fuel efficiency and price to see exactly what the trip will cost.">
+<meta name="keywords" content="fuel cost calculator, gas cost calculator, petrol cost calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/fuel-cost-calculator.html">
+<meta property="og:title" content="Fuel Cost Calculator – Journey Fuel Cost Online">
+<meta property="og:description" content="Calculate fuel cost for any journey for free. Enter distance, fuel efficiency and price to see exactly what the trip will cost.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/fuel-cost-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fuel Cost Calculator – Journey Fuel Cost Online">
+<meta name="twitter:description" content="Calculate fuel cost for any journey for free. Enter distance, fuel efficiency and price to see exactly what the trip will cost.">
+<meta name="ath-tool" content="Fuel Cost Calculator" data-href="/all-tools/tools/fuel-cost-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fuel Cost Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/fuel-cost-calculator.html",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate fuel cost for any journey for free. Enter distance, fuel efficiency and price to see exactly what the trip will cost.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Travel Tools", "item": "https://huain12.github.io/all-tools/categories/travel-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Fuel Cost Calculator", "item": "https://huain12.github.io/all-tools/tools/fuel-cost-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/travel-tools.html">Travel Tools</a> &raquo; Fuel Cost Calculator</nav>
+<h1>Fuel Cost Calculator</h1>
+<p class="page-intro">Work out fuel cost for any journey. Enter your distance, fuel efficiency and fuel price to see exactly how much fuel you need and what the trip will cost.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="fuc-distance">Distance</label><input id="fuc-distance" type="number" min="0" step="0.01" value="300" placeholder="e.g. 300"></div>
+<div class="field"><label for="fuc-dist-unit">Distance unit</label><select id="fuc-dist-unit"><option value="km">Kilometres (km)</option><option value="miles">Miles</option></select></div>
+<div class="field"><label for="fuc-eff">Fuel efficiency</label><input id="fuc-eff" type="number" min="0" step="0.01" value="8" placeholder="e.g. 8"></div>
+<div class="field"><label for="fuc-eff-unit">Efficiency unit</label><select id="fuc-eff-unit"><option value="l100km">L / 100 km</option><option value="mpg">Miles per gallon (MPG)</option></select></div>
+<div class="field"><label for="fuc-price" id="fuc-price-label">Fuel price per litre ($)</label><input id="fuc-price" type="number" min="0" step="0.01" value="1.50" placeholder="e.g. 1.50"></div>
+<div class="field"><label for="fuc-return">Return trip?</label><select id="fuc-return"><option value="one">One way</option><option value="return">Return (double distance)</option></select></div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="fuc-calc" type="button">Calculate Fuel Cost</button>
+<button class="btn btn-secondary" id="fuc-reset" type="button">Reset</button>
+</div>
+<div id="fuc-alert"></div>
+<div id="fuc-result" class="output" hidden>
+<div class="stat-grid">
+<div class="stat"><span class="stat-label">Fuel needed</span><span class="stat-value" id="fuc-fuel">0</span></div>
+<div class="stat"><span class="stat-label">Total fuel cost</span><span class="stat-value" id="fuc-cost">$0.00</span></div>
+<div class="stat"><span class="stat-label">Cost per km / mile</span><span class="stat-value" id="fuc-perunit">$0.00</span></div>
+</div>
+<p class="file-info" id="fuc-formula"></p>
+</div>
+<div class="row" id="fuc-actions" hidden>
+<button class="btn" type="button" data-copy="#fuc-result">Copy Result</button>
+<button class="btn" type="button" data-download="#fuc-result" data-filename="fuel-cost.txt">Download Result</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter the distance of your journey and choose kilometres or miles.</li>
+<li>Enter your vehicle's fuel efficiency in L/100km or MPG.</li>
+<li>Enter the fuel price per litre (or per gallon for MPG) and choose one way or return.</li>
+<li>Click <strong>Calculate Fuel Cost</strong> to see the fuel needed and the total cost, with the formula shown.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What is L/100km?</h3><p>It is the number of litres of fuel your vehicle uses to travel 100 kilometres. Lower means more efficient. You can find it in your vehicle manual or on the fuel economy label.</p></div>
+<div class="faq-item"><h3>How do I convert MPG to L/100km?</h3><p>Divide 235.21 by the MPG figure. For example, 30 MPG is about 7.84 L/100km. This calculator does the conversion for you when you pick MPG.</p></div>
+<div class="faq-item"><h3>Does it include tolls or other costs?</h3><p>No — this tool covers fuel only. For the full cost including tolls, food and stays, use the Road Trip Cost Calculator.</p></div>
+<div class="faq-item"><h3>Is the result exact?</h3><p>It is an estimate based on the efficiency you enter. Real fuel use varies with traffic, speed, load and driving style.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="road-trip-cost-calculator.html">🚗 Road Trip Cost Calculator</a>
+<a href="trip-budget-calculator.html">💰 Trip Budget Calculator</a>
+<a href="travel-expense-splitter.html">🤝 Travel Expense Splitter</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? NaN : v; }
+  function showAlert(msg) { $("fuc-alert").innerHTML = '<div class="alert alert-warn">' + msg + "</div>"; }
+  function updatePriceLabel() {
+    $("fuc-price-label").textContent = $("fuc-eff-unit").value === "mpg" ? "Fuel price per gallon ($)" : "Fuel price per litre ($)";
+  }
+  $("fuc-eff-unit").addEventListener("change", updatePriceLabel);
+  $("fuc-calc").addEventListener("click", function () {
+    var dist = num("fuc-distance"), eff = num("fuc-eff"), price = num("fuc-price");
+    if (isNaN(dist) || dist <= 0) { showAlert("Please enter a valid distance greater than 0."); return; }
+    if (isNaN(eff) || eff <= 0) { showAlert("Please enter a valid fuel efficiency greater than 0."); return; }
+    if (isNaN(price) || price < 0) { showAlert("Please enter a valid fuel price (0 or more)."); return; }
+    $("fuc-alert").innerHTML = "";
+    var distKm = $("fuc-dist-unit").value === "miles" ? dist * 1.60934 : dist;
+    var totalDist = $("fuc-return").value === "return" ? distKm * 2 : distKm;
+    var fuelLitres, formula, unitLabel;
+    if ($("fuc-eff-unit").value === "l100km") {
+      fuelLitres = totalDist * eff / 100;
+      formula = "Fuel needed = distance (" + totalDist.toFixed(1) + " km) x " + eff + " L/100km / 100 = " + fuelLitres.toFixed(2) + " litres. Total cost = " + fuelLitres.toFixed(2) + " L x $" + price.toFixed(2) + " per litre.";
+      unitLabel = " litres";
+    } else {
+      var distMiles = totalDist / 1.60934;
+      var gallons = distMiles / eff;
+      fuelLitres = gallons * 3.78541;
+      formula = "Fuel needed = distance (" + distMiles.toFixed(1) + " miles) / " + eff + " MPG = " + gallons.toFixed(2) + " gallons (" + fuelLitres.toFixed(2) + " litres). Total cost = " + gallons.toFixed(2) + " gal x $" + price.toFixed(2) + " per gallon.";
+      unitLabel = " gallons";
+    }
+    var fuelQty = $("fuc-eff-unit").value === "mpg" ? fuelLitres / 3.78541 : fuelLitres;
+    var cost = fuelQty * price;
+    var perUnit = cost / totalDist;
+    $("fuc-fuel").textContent = fuelQty.toFixed(2) + unitLabel;
+    $("fuc-cost").textContent = "$" + cost.toFixed(2);
+    $("fuc-perunit").textContent = "$" + perUnit.toFixed(2) + " per " + ($("fuc-dist-unit").value === "miles" ? "mile" : "km");
+    $("fuc-formula").textContent = formula;
+    $("fuc-result").hidden = false;
+    $("fuc-actions").hidden = false;
+  });
+  $("fuc-reset").addEventListener("click", function () {
+    ["fuc-distance","fuc-eff","fuc-price"].forEach(function (id) { $(id).value = ""; });
+    $("fuc-alert").innerHTML = "";
+    $("fuc-result").hidden = true;
+    $("fuc-actions").hidden = true;
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

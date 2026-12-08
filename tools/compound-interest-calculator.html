@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compound Interest Calculator – Grow Your Savings</title>
+<meta name="description" content="Calculate compound interest for free. Enter principal, rate and time to see how your money grows year by year, with the formula shown.">
+<meta name="keywords" content="compound interest calculator, compound interest formula, investment growth calculator">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/compound-interest-calculator.html">
+<meta property="og:title" content="Compound Interest Calculator – Grow Your Savings">
+<meta property="og:description" content="Calculate compound interest for free. Enter principal, rate and time to see how your money grows year by year, with the formula shown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/compound-interest-calculator.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compound Interest Calculator – Grow Your Savings">
+<meta name="twitter:description" content="Calculate compound interest for free. Enter principal, rate and time to see how your money grows year by year, with the formula shown.">
+<meta name="ath-tool" content="Compound Interest Calculator" data-href="/all-tools/tools/compound-interest-calculator.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compound Interest Calculator",
+  "url": "https://huain12.github.io/all-tools/tools/compound-interest-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "description": "Calculate compound interest for free. Enter principal, rate and time to see how your money grows year by year, with the formula shown.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Finance Tools", "item": "https://huain12.github.io/all-tools/categories/finance-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Compound Interest Calculator", "item": "https://huain12.github.io/all-tools/tools/compound-interest-calculator.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/finance-tools.html">Finance Tools</a> &raquo; Compound Interest Calculator</nav>
+<h1>Compound Interest Calculator</h1>
+<p class="page-intro">See how your savings grow with compound interest. Enter your starting amount, the annual interest rate and the number of years to see your final balance and a year-by-year growth table.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field">
+<label for="cpi-principal">Principal (starting amount)</label>
+<input type="number" id="cpi-principal" min="0" step="0.01" placeholder="e.g. 1000">
+</div>
+<div class="field">
+<label for="cpi-rate">Annual interest rate (%)</label>
+<input type="number" id="cpi-rate" min="0" step="0.01" placeholder="e.g. 5">
+</div>
+<div class="field">
+<label for="cpi-years">Number of years</label>
+<input type="number" id="cpi-years" min="0" step="1" placeholder="e.g. 10">
+</div>
+<div class="field">
+<label for="cpi-freq">Compounding frequency</label>
+<select id="cpi-freq">
+<option value="1">Yearly</option>
+<option value="12" selected>Monthly</option>
+</select>
+</div>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="cpi-calc" type="button">Calculate growth</button>
+<button class="btn btn-secondary" id="cpi-reset" type="button">Reset</button>
+</div>
+<div id="cpi-error" class="alert alert-warn hidden" role="alert"></div>
+<div id="cpi-results" class="hidden">
+<div class="stat-grid">
+<div class="stat"><span class="num" id="cpi-stat-final">$0.00</span><span class="lbl">Final amount</span></div>
+<div class="stat"><span class="num" id="cpi-stat-interest">$0.00</span><span class="lbl">Total interest earned</span></div>
+<div class="stat"><span class="num" id="cpi-stat-multiple">0x</span><span class="lbl">Growth multiple</span></div>
+</div>
+<h3>Year-by-year growth</h3>
+<table class="data-table">
+<thead><tr><th>Year</th><th>Balance at year end</th><th>Interest earned that year</th><th>Total interest so far</th></tr></thead>
+<tbody id="cpi-tbody"></tbody>
+</table>
+<div class="output" id="cpi-summary"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn btn-secondary btn-small" type="button" data-copy="#cpi-summary">Copy summary</button>
+<button class="btn btn-secondary btn-small" type="button" data-download="#cpi-summary" data-filename="compound-interest-summary.txt">Download summary</button>
+</div>
+</div>
+<h3>Formula and assumptions</h3>
+<p class="note">A = P(1 + r/n)^(nt)<br>
+Where: A = final amount, P = principal (starting amount), r = annual interest rate as a decimal, n = times interest is compounded per year (1 for yearly, 12 for monthly), t = number of years.<br>
+Total interest = A &minus; P.<br>
+Assumptions: the interest rate stays fixed for the whole period, no deposits or withdrawals are made, and interest is added at the compounding frequency you select.</p>
+<p class="note">Results are estimates for planning only, not financial advice.</p>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Enter your starting amount (principal).</li>
+<li>Enter the annual interest rate and the number of years.</li>
+<li>Choose yearly or monthly compounding — monthly compounding earns slightly more because interest is added more often.</li>
+<li>Click "Calculate growth" to see your final amount, total interest and the year-by-year table.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What is compound interest?</h3><p>Compound interest is interest earned on both your original amount and the interest already added. That is why your money grows faster over time than with simple interest.</p></div>
+<div class="faq-item"><h3>Is monthly compounding better than yearly?</h3><p>Yes, slightly. With monthly compounding, interest is added 12 times a year, so each month you also earn interest on last month's interest.</p></div>
+<div class="faq-item"><h3>What happens if the rate is 0%?</h3><p>Your final amount equals your principal — no interest is earned, so the balance stays the same.</p></div>
+<div class="faq-item"><h3>Does this include tax or fees?</h3><p>No. Tax, account fees and inflation are not included, so treat the result as a before-tax estimate.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="debt-payoff-calculator.html">Debt Payoff Calculator</a>
+<a href="monthly-budget-planner.html">Monthly Budget Planner</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function money(n) { return "$" + n.toFixed(2); }
+  function showError(msg) {
+    var e = document.getElementById("cpi-error");
+    e.textContent = msg;
+    e.classList.remove("hidden");
+    document.getElementById("cpi-results").classList.add("hidden");
+  }
+  document.getElementById("cpi-calc").addEventListener("click", function () {
+    var p = parseFloat(document.getElementById("cpi-principal").value);
+    var rate = parseFloat(document.getElementById("cpi-rate").value);
+    var years = parseFloat(document.getElementById("cpi-years").value);
+    var n = parseInt(document.getElementById("cpi-freq").value, 10);
+    if (isNaN(p) || p <= 0) { showError("Please enter a valid principal greater than 0."); return; }
+    if (isNaN(rate) || rate < 0) { showError("Please enter a valid annual interest rate (0 or more)."); return; }
+    if (isNaN(years) || years <= 0 || years % 1 !== 0) { showError("Please enter a whole number of years greater than 0."); return; }
+    if (years > 100) { showError("Please enter 100 years or fewer."); return; }
+    var r = rate / 100;
+    var finalAmt = p * Math.pow(1 + r / n, n * years);
+    var totalInterest = finalAmt - p;
+    document.getElementById("cpi-error").classList.add("hidden");
+    document.getElementById("cpi-stat-final").textContent = money(finalAmt);
+    document.getElementById("cpi-stat-interest").textContent = money(totalInterest);
+    document.getElementById("cpi-stat-multiple").textContent = (finalAmt / p).toFixed(2) + "x";
+    var rows = "";
+    var prev = p;
+    var y;
+    for (y = 1; y <= years; y++) {
+      var bal = p * Math.pow(1 + r / n, n * y);
+      var yearInterest = bal - prev;
+      rows += "<tr><td>" + y + "</td><td>" + money(bal) + "</td><td>" + money(yearInterest) + "</td><td>" + money(bal - p) + "</td></tr>";
+      prev = bal;
+    }
+    document.getElementById("cpi-tbody").innerHTML = rows;
+    var freqWord = n === 12 ? "monthly" : "yearly";
+    var lines = "Compound Interest Summary\n";
+    lines += "Principal: " + money(p) + "\n";
+    lines += "Annual interest rate: " + rate.toFixed(2) + "%\n";
+    lines += "Time: " + years + " years, compounded " + freqWord + "\n";
+    lines += "Formula: A = P(1 + r/n)^(nt)\n";
+    lines += "Final amount: " + money(finalAmt) + "\n";
+    lines += "Total interest earned: " + money(totalInterest) + "\n";
+    lines += "Estimates for planning only, not financial advice.";
+    document.getElementById("cpi-summary").textContent = lines;
+    document.getElementById("cpi-results").classList.remove("hidden");
+  });
+  document.getElementById("cpi-reset").addEventListener("click", function () {
+    ["cpi-principal", "cpi-rate", "cpi-years"].forEach(function (id) {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("cpi-freq").value = "12";
+    document.getElementById("cpi-error").classList.add("hidden");
+    document.getElementById("cpi-results").classList.add("hidden");
+  });
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

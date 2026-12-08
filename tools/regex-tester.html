@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regex Tester – Test Regular Expressions Online</title>
+<meta name="description" content="Test regular expressions online for free. Type your pattern, paste sample text, and see matches highlighted live as you type.">
+<meta name="keywords" content="regex tester, regular expression tester, regex checker">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/regex-tester.html">
+<meta property="og:title" content="Regex Tester – Test Regular Expressions Online">
+<meta property="og:description" content="Test regular expressions online for free. Type your pattern, paste sample text, and see matches highlighted live as you type.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/regex-tester.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Regex Tester – Test Regular Expressions Online">
+<meta name="twitter:description" content="Test regular expressions online for free. Type your pattern, paste sample text, and see matches highlighted live as you type.">
+<meta name="ath-tool" content="Regex Tester" data-href="/all-tools/tools/regex-tester.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Regex Tester",
+  "url": "https://huain12.github.io/all-tools/tools/regex-tester.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "description": "Test regular expressions online for free. Type your pattern, paste sample text, and see matches highlighted live as you type.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Web Developer Tools", "item": "https://huain12.github.io/all-tools/categories/web-developer-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Regex Tester", "item": "https://huain12.github.io/all-tools/tools/regex-tester.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/web-developer-tools.html">Web Developer Tools</a> &raquo; Regex Tester</nav>
+<h1>Regex Tester</h1>
+<p class="page-intro">Test regular expressions against sample text and see the matches highlighted live as you type. Everything runs in your browser.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="field"><label for="rgx-pattern">Regular expression pattern</label>
+<input type="text" id="rgx-pattern" placeholder="\d+" value="\d+"></div>
+<div class="row">
+<label><input type="checkbox" id="rgx-g" checked> Global (g)</label>
+<label><input type="checkbox" id="rgx-i"> Case-insensitive (i)</label>
+<label><input type="checkbox" id="rgx-m"> Multiline (m)</label>
+</div>
+<div class="field"><label for="rgx-text">Test text</label>
+<textarea id="rgx-text" rows="6" placeholder="Type or paste your sample text here...">Order 123, invoice 45, total 6789.</textarea></div>
+<div class="row">
+<button class="btn btn-primary" id="rgx-test" type="button">Test now</button>
+<button class="btn btn-secondary" id="rgx-sample" type="button">Load sample</button>
+<button class="btn btn-secondary" id="rgx-clear" type="button">Clear</button>
+</div>
+<div id="rgx-error"></div>
+<div class="stat-grid" id="rgx-stats"></div>
+<div class="field"><label>Highlighted matches</label>
+<div class="output" id="rgx-preview" style="white-space: pre-wrap; min-height: 60px;">Matches will be highlighted here.</div></div>
+<div class="field"><label>All matches</label>
+<div class="output" id="rgx-matches">No matches yet.</div></div>
+<div class="field"><label>Capture groups of the first match</label>
+<div class="output" id="rgx-groups">No capture groups yet.</div></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Type your regular expression pattern in the pattern box — no slashes needed, just the pattern itself.</li>
+<li>Tick the flags you need: g for all matches, i to ignore case, m so ^ and $ match each line.</li>
+<li>Paste your sample text. Matches are highlighted live as you type, or click "Test now".</li>
+<li>Read the match list with the index of each match, and the capture groups of the first match.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Do I include the slashes around the pattern?</h3><p>No. Type only the pattern, for example \d+ or [a-z]+. The slashes and flags are handled by the flag checkboxes.</p></div>
+<div class="faq-item"><h3>What does the g flag do?</h3><p>Without g, only the first match is found. With g ticked, every match in the text is found and highlighted.</p></div>
+<div class="faq-item"><h3>How do capture groups work?</h3><p>Wrap part of your pattern in parentheses, for example (\d+)-(\d+). The "Capture groups" box shows what each group matched in the first match.</p></div>
+<div class="faq-item"><h3>Why does my pattern show an error?</h3><p>The tool shows the exact error from the JavaScript regex engine, for example "Unterminated group" or "Invalid escape". Fix the highlighted problem and test again.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="json-validator.html">✅ JSON Validator</a>
+<a href="html-encoder-decoder.html">🔣 HTML Encoder and Decoder</a>
+<a href="javascript-minifier.html">⚡ JavaScript Minifier</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var patternEl = document.getElementById("rgx-pattern");
+  var textEl = document.getElementById("rgx-text");
+  var gEl = document.getElementById("rgx-g");
+  var iEl = document.getElementById("rgx-i");
+  var mEl = document.getElementById("rgx-m");
+  var errorBox = document.getElementById("rgx-error");
+  var statsBox = document.getElementById("rgx-stats");
+  var preview = document.getElementById("rgx-preview");
+  var matchesBox = document.getElementById("rgx-matches");
+  var groupsBox = document.getElementById("rgx-groups");
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function runTest() {
+    var pattern = patternEl.value;
+    var text = textEl.value;
+    if (!pattern) {
+      errorBox.innerHTML = '<div class="alert alert-warn">Please enter a pattern first.</div>';
+      return;
+    }
+    var flags = (gEl.checked ? "g" : "") + (iEl.checked ? "i" : "") + (mEl.checked ? "m" : "");
+    var re;
+    try {
+      re = new RegExp(pattern, flags);
+    } catch (e) {
+      errorBox.innerHTML = '<div class="alert alert-bad"><strong>Invalid regular expression:</strong> ' + esc(e.message) + "</div>";
+      statsBox.innerHTML = "";
+      preview.textContent = text || "Matches will be highlighted here.";
+      matchesBox.textContent = "No matches yet.";
+      groupsBox.textContent = "No capture groups yet.";
+      return;
+    }
+    errorBox.innerHTML = "";
+    var all;
+    try {
+      all = Array.from(text.matchAll(new RegExp(pattern, flags.indexOf("g") === -1 ? flags + "g" : flags)));
+    } catch (e) {
+      all = [];
+    }
+    statsBox.innerHTML = '<div class="stat"><span class="num">' + all.length + '</span><span class="lbl">Matches found</span></div>' +
+      '<div class="stat"><span class="num">' + (all.length ? all[0][0].length : 0) + '</span><span class="lbl">First match length</span></div>' +
+      '<div class="stat"><span class="num">' + text.length + '</span><span class="lbl">Text characters</span></div>';
+    if (all.length === 0) {
+      preview.textContent = text || "Matches will be highlighted here.";
+      matchesBox.textContent = "No matches found.";
+      groupsBox.textContent = "No capture groups — no match was found.";
+      return;
+    }
+    var html = "", last = 0;
+    all.forEach(function (m) {
+      var start = m.index, end = start + m[0].length;
+      html += esc(text.slice(last, start)) + "<mark>" + esc(m[0]) + "</mark>";
+      last = end;
+    });
+    html += esc(text.slice(last));
+    preview.innerHTML = html;
+    var list = "<ol>";
+    all.forEach(function (m, idx) {
+      list += "<li><code>" + esc(m[0]) + "</code> at index " + m.index + "</li>";
+      if (idx >= 99) { list += "<li>… and " + (all.length - 100) + " more</li>"; return; }
+    });
+    list += "</ol>";
+    matchesBox.innerHTML = list;
+    var first = all[0];
+    if (first.length > 1) {
+      var gHtml = "<ol>";
+      for (var gi = 1; gi < first.length; gi++) {
+        gHtml += "<li>Group " + gi + ": <code>" + esc(first[gi] === undefined ? "(no match)" : first[gi]) + "</code></li>";
+      }
+      gHtml += "</ol>";
+      groupsBox.innerHTML = gHtml;
+    } else {
+      groupsBox.textContent = "The first match has no capture groups. Wrap part of the pattern in ( ) to capture it.";
+    }
+  }
+  ["input", "change"].forEach(function (evt) {
+    patternEl.addEventListener(evt, runTest);
+    textEl.addEventListener(evt, runTest);
+    gEl.addEventListener(evt, runTest);
+    iEl.addEventListener(evt, runTest);
+    mEl.addEventListener(evt, runTest);
+  });
+  document.getElementById("rgx-test").addEventListener("click", runTest);
+  document.getElementById("rgx-sample").addEventListener("click", function () {
+    patternEl.value = "\\d+";
+    gEl.checked = true; iEl.checked = false; mEl.checked = false;
+    textEl.value = "Order 123, invoice 45, total 6789.";
+    runTest();
+  });
+  document.getElementById("rgx-clear").addEventListener("click", function () {
+    patternEl.value = ""; textEl.value = "";
+    errorBox.innerHTML = ""; statsBox.innerHTML = "";
+    preview.textContent = "Matches will be highlighted here.";
+    matchesBox.textContent = "No matches yet.";
+    groupsBox.textContent = "No capture groups yet.";
+  });
+  runTest();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

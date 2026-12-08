@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Color Picker – Pick Colors &amp; Copy Code</title>
+<meta name="description" content="Pick any color online for free. Get its HEX and RGB values plus ready CSS code, and save your favourite colours as you go.">
+<meta name="keywords" content="css color picker, color picker online, html color picker">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/css-color-picker.html">
+<meta property="og:title" content="CSS Color Picker – Pick Colors &amp; Copy Code">
+<meta property="og:description" content="Pick any color online for free. Get its HEX and RGB values plus ready CSS code, and save your favourite colours as you go.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/css-color-picker.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CSS Color Picker – Pick Colors &amp; Copy Code">
+<meta name="twitter:description" content="Pick any color online for free. Get its HEX and RGB values plus ready CSS code, and save your favourite colours as you go.">
+<meta name="ath-tool" content="CSS Color Picker" data-href="/all-tools/tools/css-color-picker.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CSS Color Picker",
+  "url": "https://huain12.github.io/all-tools/tools/css-color-picker.html",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "description": "Pick any color online for free. Get its HEX and RGB values plus ready CSS code, and save your favourite colours as you go.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Color & Design Tools", "item": "https://huain12.github.io/all-tools/categories/color-design-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "CSS Color Picker", "item": "https://huain12.github.io/all-tools/tools/css-color-picker.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/color-design-tools.html">Color &amp; Design Tools</a> &raquo; CSS Color Picker</nav>
+<h1>🖌️ CSS Color Picker</h1>
+<p class="page-intro">Pick any color and get its HEX, RGB and HSL values plus ready CSS code instantly — and save your favourite colors for later.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="grid-2">
+<div class="field"><label for="csp-color">Pick a color</label>
+<input type="color" id="csp-color" value="#3B82F6" style="width:100%;height:48px"></div>
+<div class="field"><label for="csp-hex">HEX code</label>
+<input type="text" id="csp-hex" value="#3B82F6" maxlength="7" spellcheck="false"></div>
+</div>
+<div class="gradient-preview" id="csp-preview" style="background:#3B82F6"></div>
+<div class="stat-grid">
+<div class="stat"><span>HEX</span><strong id="csp-hex-out">#3B82F6</strong></div>
+<div class="stat"><span>RGB</span><strong id="csp-rgb">rgb(59, 130, 246)</strong></div>
+<div class="stat"><span>HSL</span><strong id="csp-hsl">hsl(217, 91%, 60%)</strong></div>
+</div>
+<div class="field"><label for="csp-css">CSS code</label>
+<code class="output" id="csp-css" style="display:block">color: #3B82F6;
+background-color: #3B82F6;
+border-color: #3B82F6;</code></div>
+<div class="row">
+<button class="btn btn-secondary" type="button" data-copy="#csp-hex-out">Copy HEX</button>
+<button class="btn btn-secondary" type="button" data-copy="#csp-rgb">Copy RGB</button>
+<button class="btn btn-secondary" type="button" data-copy="#csp-hsl">Copy HSL</button>
+<button class="btn btn-secondary" type="button" data-copy="#csp-css">Copy CSS</button>
+<button class="btn" type="button" id="csp-save">Save color</button>
+</div>
+<h3 style="margin-top:16px">Saved colors</h3>
+<p class="muted" id="csp-empty">No colors saved yet. Pick a color and click "Save color". Saved colors are stored in your browser.</p>
+<div class="swatch-row" id="csp-saved"></div>
+<div class="row"><button class="btn btn-secondary" type="button" id="csp-clear">Clear saved colors</button></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Pick a color with the color picker, or type a HEX code in the box.</li>
+<li>The preview, HEX, RGB and HSL values update instantly, along with the ready CSS code.</li>
+<li>Use the Copy buttons to grab the HEX, RGB, HSL or full CSS snippet.</li>
+<li>Click <strong>Save color</strong> to keep it in your saved colors. Click a saved swatch to load it again, or the × on it to delete it.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What values do I get for a color?</h3><p>Every color gives you its HEX code, its RGB values, its HSL values, and a ready CSS snippet with color, background-color and border-color.</p></div>
+<div class="faq-item"><h3>Where are saved colors stored?</h3><p>In your browser's local storage, under the key ath-saved-colors. They stay on your device and are never uploaded anywhere.</p></div>
+<div class="faq-item"><h3>Can I type a HEX code instead of picking?</h3><p>Yes. Type any valid 6-digit HEX code such as #FF5733 in the HEX box and the picker, preview and values update to match.</p></div>
+<div class="faq-item"><h3>How many colors can I save?</h3><p>Up to 24 colors. Saving a color you already saved does nothing — each color is stored once.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="color-palette-generator.html">🎨 Color Palette Generator</a>
+<a href="gradient-generator.html">🌅 Gradient Generator</a>
+<a href="hex-color-viewer.html">🔍 HEX Color Viewer</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "ath-saved-colors";
+  var picker = document.getElementById("csp-color");
+  var hexInput = document.getElementById("csp-hex");
+  function validHex(v) { return /^#[0-9a-fA-F]{6}$/.test((v || "").trim()); }
+  function toHex(n) { return (n < 16 ? "0" : "") + n.toString(16).toUpperCase(); }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+  }
+  function cspUpdate() {
+    var hex = picker.value.toUpperCase();
+    var r = parseInt(hex.substr(1, 2), 16), g = parseInt(hex.substr(3, 2), 16), b = parseInt(hex.substr(5, 2), 16);
+    var hsl = rgbToHsl(r, g, b);
+    document.getElementById("csp-preview").style.background = hex;
+    document.getElementById("csp-hex-out").textContent = hex;
+    document.getElementById("csp-rgb").textContent = "rgb(" + r + ", " + g + ", " + b + ")";
+    document.getElementById("csp-hsl").textContent = "hsl(" + hsl.h + ", " + hsl.s + "%, " + hsl.l + "%)";
+    document.getElementById("csp-css").textContent = "color: " + hex + ";\nbackground-color: " + hex + ";\nborder-color: " + hex + ";";
+  }
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+  }
+  function storeSaved(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function cspRenderSaved() {
+    var list = loadSaved();
+    var row = document.getElementById("csp-saved");
+    document.getElementById("csp-empty").hidden = list.length > 0;
+    row.innerHTML = "";
+    list.forEach(function (hex) {
+      var wrap = document.createElement("div");
+      wrap.style.position = "relative";
+      var sw = document.createElement("div");
+      sw.className = "swatch";
+      sw.style.background = hex;
+      sw.textContent = hex;
+      sw.title = "Click to load " + hex;
+      sw.addEventListener("click", function () {
+        picker.value = hex; hexInput.value = hex; cspUpdate();
+      });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "Delete " + hex);
+      del.style.cssText = "position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:14px;line-height:1";
+      del.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        storeSaved(loadSaved().filter(function (c) { return c !== hex; }));
+        cspRenderSaved();
+      });
+      wrap.appendChild(sw); wrap.appendChild(del);
+      row.appendChild(wrap);
+    });
+  }
+  picker.addEventListener("input", function () { hexInput.value = picker.value.toUpperCase(); cspUpdate(); });
+  hexInput.addEventListener("input", function () {
+    if (validHex(hexInput.value)) { picker.value = hexInput.value.toUpperCase(); cspUpdate(); }
+  });
+  document.getElementById("csp-save").addEventListener("click", function () {
+    var hex = picker.value.toUpperCase();
+    var list = loadSaved();
+    if (list.indexOf(hex) === -1) {
+      list.unshift(hex);
+      if (list.length > 24) list.length = 24;
+      storeSaved(list);
+    }
+    cspRenderSaved();
+  });
+  document.getElementById("csp-clear").addEventListener("click", function () {
+    storeSaved([]);
+    cspRenderSaved();
+  });
+  cspUpdate();
+  cspRenderSaved();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

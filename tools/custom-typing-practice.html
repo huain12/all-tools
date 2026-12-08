@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Typing Practice – Type Your Own Text</title>
+<meta name="description" content="Practice typing with your own text for free. Paste any passage, type it out, and get your speed and accuracy when you finish.">
+<meta name="keywords" content="custom typing practice, typing practice with own text, practice typing online">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/custom-typing-practice.html">
+<meta property="og:title" content="Custom Typing Practice – Type Your Own Text">
+<meta property="og:description" content="Practice typing with your own text for free. Paste any passage, type it out, and get your speed and accuracy when you finish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/custom-typing-practice.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Custom Typing Practice – Type Your Own Text">
+<meta name="twitter:description" content="Practice typing with your own text for free. Paste any passage, type it out, and get your speed and accuracy when you finish.">
+<meta name="ath-tool" content="Custom Typing Practice" data-href="/all-tools/tools/custom-typing-practice.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Custom Typing Practice",
+  "url": "https://huain12.github.io/all-tools/tools/custom-typing-practice.html",
+  "applicationCategory": "Utilities",
+  "operatingSystem": "Any",
+  "description": "Practice typing with your own text for free. Paste any passage, type it out, and get your speed and accuracy when you finish.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Typing Tools", "item": "https://huain12.github.io/all-tools/categories/typing-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "Custom Typing Practice", "item": "https://huain12.github.io/all-tools/tools/custom-typing-practice.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/typing-tools.html">Typing Tools</a> &raquo; Custom Typing Practice</nav>
+<h1>Custom Typing Practice</h1>
+<p class="page-intro">Practice typing with your own text. Paste any passage — a paragraph, a quote, your own writing — and type it out to check your speed and accuracy.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="field">
+<label for="cus-text">Your text (at least 20 characters)</label>
+<textarea id="cus-text" placeholder="Paste your own text here — for example, a paragraph from a book, an email draft, or a passage you want to practise.">The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump.</textarea>
+<p class="hint"><span id="cus-count">0</span> characters — minimum 20.</p>
+</div>
+<div class="row">
+<button class="btn btn-primary" id="cus-use" type="button">Use this text</button>
+<button class="btn btn-secondary" id="cus-sample" type="button">Use sample text</button>
+<button class="btn btn-secondary" id="cus-clear" type="button">Clear</button>
+</div>
+<div id="cus-error" class="alert alert-warn hidden">Please paste at least 20 characters before starting.</div>
+<div class="row" style="align-items:center;margin-top:12px">
+<div class="field" style="margin-bottom:0"><label>Live WPM</label><div class="output" id="cus-live-wpm" style="min-height:0;font-weight:700;font-size:1.2rem">0</div></div>
+<div class="field" style="margin-bottom:0"><label>Live accuracy</label><div class="output" id="cus-live-acc" style="min-height:0;font-weight:700;font-size:1.2rem">100%</div></div>
+<div class="field" style="margin-bottom:0"><label>Elapsed</label><div class="output" id="cus-elapsed" style="min-height:0;font-weight:700;font-size:1.2rem">0s</div></div>
+</div>
+<div class="typing-box" id="cus-box" tabindex="0" role="textbox" aria-label="Your typing passage. Click here and start typing."></div>
+<input type="text" id="cus-hidden" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
+<p class="note">Click "Use this text" first, then click the passage and start typing. The clock starts on your first keystroke and stops when you finish.</p>
+<div class="row">
+<button class="btn btn-primary" id="cus-start" type="button">Start</button>
+<button class="btn btn-secondary" id="cus-restart" type="button">Restart</button>
+</div>
+<div id="cus-results" class="hidden">
+<h3>Your results</h3>
+<div class="stat-grid">
+<div class="stat"><span class="num" id="cus-wpm">0</span><span class="lbl">Words per minute (WPM)</span></div>
+<div class="stat"><span class="num" id="cus-acc">0%</span><span class="lbl">Accuracy</span></div>
+<div class="stat"><span class="num" id="cus-correct">0</span><span class="lbl">Correct characters</span></div>
+<div class="stat"><span class="num" id="cus-wrong">0</span><span class="lbl">Incorrect characters</span></div>
+</div>
+<p class="note" id="cus-note"></p>
+</div>
+<div id="cus-msg" class="alert alert-ok hidden"></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Paste your own text into the box above — at least 20 characters. Or click Use sample text for a ready-made passage.</li>
+<li>Click Use this text. Your passage appears in the typing box below.</li>
+<li>Click the passage and start typing. The clock starts on your first keystroke.</li>
+<li>Correct letters turn green, mistakes turn red. Press Backspace to fix a mistake.</li>
+<li>Finish the passage to see your WPM, accuracy and character counts.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What text can I use?</h3><p>Any text of 20 characters or more — a paragraph, a quote, song lyrics, an email draft, or code-free prose. Line breaks are collapsed to single spaces so the passage reads cleanly.</p></div>
+<div class="faq-item"><h3>Is my text uploaded anywhere?</h3><p>No. Everything runs in your browser and your text never leaves your device.</p></div>
+<div class="faq-item"><h3>How is WPM calculated?</h3><p>WPM is (correct characters ÷ 5) ÷ minutes typed, from your first keystroke until you finish the passage.</p></div>
+<div class="faq-item"><h3>Can I change the text mid-test?</h3><p>Yes — paste new text and click Use this text again. It starts a fresh test on the new passage.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="typing-speed-test.html">⌨️ Typing Speed Test</a>
+<a href="keyboard-practice-tool.html">🎹 Keyboard Practice Tool</a>
+<a href="typing-accuracy-test.html">🎯 Typing Accuracy Test</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SAMPLE = "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump.";
+  var box = document.getElementById("cus-box");
+  var hidden = document.getElementById("cus-hidden");
+  var ta = document.getElementById("cus-text");
+  var passage = "";
+  var pos = 0, correct = 0, wrong = 0, started = false, finished = false, ready = false;
+  var startTime = 0, marks = [], elapsedTimer = null;
+  function render() {
+    box.innerHTML = "";
+    if (!passage) { box.textContent = "Paste your text above and click \u201CUse this text\u201D to begin."; return; }
+    for (var i = 0; i < passage.length; i++) {
+      var s = document.createElement("span");
+      s.textContent = passage[i];
+      if (marks[i] === true) s.className = "ok";
+      else if (marks[i] === false) s.className = "bad";
+      else if (i === pos && !finished) s.className = "current";
+      box.appendChild(s);
+    }
+  }
+  function updateLive() {
+    var typed = correct + wrong;
+    var mins = started ? Math.max((Date.now() - startTime) / 60000, 1 / 60) : 0;
+    document.getElementById("cus-live-wpm").textContent = started ? Math.round((correct / 5) / mins) : 0;
+    document.getElementById("cus-live-acc").textContent = (typed ? Math.round(correct / typed * 100) : 100) + "%";
+    document.getElementById("cus-elapsed").textContent = started ? Math.floor((Date.now() - startTime) / 1000) + "s" : "0s";
+  }
+  function reset() {
+    pos = 0; correct = 0; wrong = 0; started = false; finished = false; marks = [];
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = null; }
+    document.getElementById("cus-results").classList.add("hidden");
+    document.getElementById("cus-msg").classList.add("hidden");
+    render(); updateLive();
+  }
+  function useText() {
+    var raw = ta.value.replace(/\s+/g, " ").trim();
+    document.getElementById("cus-count").textContent = raw.length;
+    if (raw.length < 20) {
+      document.getElementById("cus-error").classList.remove("hidden");
+      return false;
+    }
+    document.getElementById("cus-error").classList.add("hidden");
+    passage = raw; ready = true; reset();
+    var m = document.getElementById("cus-msg");
+    m.textContent = "Your text is ready (" + passage.length + " characters). Click the passage and start typing.";
+    m.classList.remove("hidden");
+    return true;
+  }
+  function finish() {
+    finished = true;
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = null; }
+    var typed = correct + wrong;
+    var acc = typed ? Math.round(correct / typed * 100) : 100;
+    var mins = Math.max((Date.now() - startTime) / 60000, 1 / 60);
+    var wpm = Math.round((correct / 5) / mins);
+    document.getElementById("cus-wpm").textContent = wpm;
+    document.getElementById("cus-acc").textContent = acc + "%";
+    document.getElementById("cus-correct").textContent = correct;
+    document.getElementById("cus-wrong").textContent = wrong;
+    document.getElementById("cus-note").textContent = "You typed " + passage.length + " characters in " + Math.round((Date.now() - startTime) / 1000) + " seconds.";
+    document.getElementById("cus-results").classList.remove("hidden");
+    var m = document.getElementById("cus-msg");
+    m.textContent = "Finished: " + wpm + " WPM at " + acc + "% accuracy.";
+    m.classList.remove("hidden");
+    render();
+  }
+  ta.addEventListener("input", function () { document.getElementById("cus-count").textContent = ta.value.replace(/\s+/g, " ").trim().length; });
+  document.getElementById("cus-use").addEventListener("click", function () { if (useText()) hidden.focus(); });
+  document.getElementById("cus-sample").addEventListener("click", function () { ta.value = SAMPLE; document.getElementById("cus-count").textContent = SAMPLE.length; useText(); hidden.focus(); });
+  document.getElementById("cus-clear").addEventListener("click", function () { ta.value = ""; document.getElementById("cus-count").textContent = "0"; passage = ""; ready = false; reset(); });
+  hidden.addEventListener("keydown", function (e) {
+    if (!ready || finished) return;
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      if (pos > 0) { pos--; if (marks[pos] === true) correct--; else if (marks[pos] === false) wrong--; marks[pos] = undefined; render(); updateLive(); }
+      return;
+    }
+    if (e.key.length !== 1) return;
+    if (!started) {
+      started = true; startTime = Date.now();
+      elapsedTimer = setInterval(updateLive, 500);
+    }
+    if (pos >= passage.length) return;
+    var ok = e.key === passage[pos];
+    marks[pos] = ok; if (ok) correct++; else wrong++;
+    pos++; render(); updateLive();
+    if (pos >= passage.length) finish();
+  });
+  box.addEventListener("click", function () { hidden.focus(); });
+  document.getElementById("cus-start").addEventListener("click", function () { if (!ready) useText(); hidden.focus(); });
+  document.getElementById("cus-restart").addEventListener("click", function () { if (ready) { reset(); hidden.focus(); } });
+  document.getElementById("cus-count").textContent = ta.value.replace(/\s+/g, " ").trim().length;
+  render();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>

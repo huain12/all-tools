@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGB Color Viewer – Mix &amp; Preview RGB Colors</title>
+<meta name="description" content="Preview RGB colors online for free. Adjust red, green and blue sliders to see the color, its HEX code and matching shades instantly.">
+<meta name="keywords" content="rgb color viewer, rgb color picker, rgb to hex">
+<link rel="canonical" href="https://huain12.github.io/all-tools/tools/rgb-color-viewer.html">
+<meta property="og:title" content="RGB Color Viewer – Mix &amp; Preview RGB Colors">
+<meta property="og:description" content="Preview RGB colors online for free. Adjust red, green and blue sliders to see the color, its HEX code and matching shades instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/all-tools/tools/rgb-color-viewer.html">
+<meta property="og:site_name" content="All Tools Hub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RGB Color Viewer – Mix &amp; Preview RGB Colors">
+<meta name="twitter:description" content="Preview RGB colors online for free. Adjust red, green and blue sliders to see the color, its HEX code and matching shades instantly.">
+<meta name="ath-tool" content="RGB Color Viewer" data-href="/all-tools/tools/rgb-color-viewer.html">
+<script>try{var t=localStorage.getItem('ath-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RGB Color Viewer",
+  "url": "https://huain12.github.io/all-tools/tools/rgb-color-viewer.html",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "description": "Preview RGB colors online for free. Adjust red, green and blue sliders to see the color, its HEX code and matching shades instantly.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/all-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Color & Design Tools", "item": "https://huain12.github.io/all-tools/categories/color-design-tools.html" },
+    { "@type": "ListItem", "position": 3, "name": "RGB Color Viewer", "item": "https://huain12.github.io/all-tools/tools/rgb-color-viewer.html" }
+  ]
+}
+</script>
+<!-- Monetag ad placement (tool page) — NO ad script installed yet. The official Monetag tag goes here only after account verification and approval. -->
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../index.html">⚙️ All Tools <span>Hub</span><small>Work Smart • Save Time</small></a>
+<button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu">&#9776; Menu</button>
+<nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#categories">Categories</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a>
+<button class="icon-btn" id="theme-toggle" type="button">&#127769; Dark</button>
+</nav></div></header>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; <a href="../categories/color-design-tools.html">Color &amp; Design Tools</a> &raquo; RGB Color Viewer</nav>
+<h1>🌈 RGB Color Viewer</h1>
+<p class="page-intro">Move the red, green and blue sliders to mix any color and see it live, with its HEX code and HSL values ready to copy.</p>
+<!-- Monetag ad placement: tool page, above the tool -->
+<div class="ad-slot" aria-hidden="true">Ad space — Monetag tag will be placed here after verification.</div>
+<div class="tool-box">
+<div class="field"><label for="rgb-r">Red — <span id="rgb-rv">59</span></label>
+<input type="range" id="rgb-r" min="0" max="255" value="59">
+<input type="number" id="rgb-rn" min="0" max="255" value="59" aria-label="Red value"></div>
+<div class="field"><label for="rgb-g">Green — <span id="rgb-gv">130</span></label>
+<input type="range" id="rgb-g" min="0" max="255" value="130">
+<input type="number" id="rgb-gn" min="0" max="255" value="130" aria-label="Green value"></div>
+<div class="field"><label for="rgb-b">Blue — <span id="rgb-bv">246</span></label>
+<input type="range" id="rgb-b" min="0" max="255" value="246">
+<input type="number" id="rgb-bn" min="0" max="255" value="246" aria-label="Blue value"></div>
+<div class="gradient-preview" id="rgb-preview" style="background:rgb(59, 130, 246)"></div>
+<div class="stat-grid">
+<div class="stat"><span>HEX</span><strong id="rgb-hex">#3B82F6</strong></div>
+<div class="stat"><span>RGB</span><strong id="rgb-rgb">rgb(59, 130, 246)</strong></div>
+<div class="stat"><span>HSL</span><strong id="rgb-hsl">hsl(217, 91%, 60%)</strong></div>
+</div>
+<div class="row">
+<button class="btn btn-secondary" type="button" data-copy="#rgb-hex">Copy HEX</button>
+<button class="btn btn-secondary" type="button" data-copy="#rgb-rgb">Copy RGB</button>
+<button class="btn btn-secondary" type="button" data-copy="#rgb-hsl">Copy HSL</button>
+<button class="btn btn-secondary" type="button" id="rgb-random">Random color</button>
+</div>
+</div>
+<h2>How it works</h2>
+<ol class="steps">
+<li>Drag the <strong>Red</strong>, <strong>Green</strong> and <strong>Blue</strong> sliders, or type exact values from 0 to 255 in the number boxes.</li>
+<li>The preview updates live as you mix, together with the HEX, RGB and HSL values.</li>
+<li>Click <strong>Random color</strong> to jump to a surprise color, then fine-tune it with the sliders.</li>
+<li>Use the Copy buttons to grab the HEX, RGB or HSL code for your design or stylesheet.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What is RGB?</h3><p>RGB describes a color by how much red, green and blue light it contains. Each channel runs from 0 (none) to 255 (full). Mixing all three at full gives white; all at zero gives black.</p></div>
+<div class="faq-item"><h3>How do I get an exact color?</h3><p>Type the exact numbers into the number boxes next to each slider — for example 255, 0, 0 for pure red.</p></div>
+<div class="faq-item"><h3>What is HSL?</h3><p>HSL describes the same color as hue (0–360° around the color wheel), saturation and lightness. It is often easier to adjust when you want a lighter or darker version of a color.</p></div>
+<div class="faq-item"><h3>Can I use these values in CSS?</h3><p>Yes. The HEX, RGB and HSL values shown are all valid CSS color values — paste them straight into your stylesheet.</p></div>
+<h2>Related tools</h2>
+<div class="related">
+<a href="hex-color-viewer.html">🔍 HEX Color Viewer</a>
+<a href="css-color-picker.html">🖌️ CSS Color Picker</a>
+<a href="gradient-generator.html">🌅 Gradient Generator</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-grid">
+<div><h4>All Tools Hub</h4>
+<p>60+ free online tools for education, business, construction, design, developers, social media, files, travel, finance and typing. Every tool runs in your browser — no sign-up, no uploads, no watermarks.</p></div>
+<div><h4>Categories</h4><ul>
+<li><a href="../categories/education-tools.html">Education Tools</a></li>
+<li><a href="../categories/business-tools.html">Business Tools</a></li>
+<li><a href="../categories/construction-calculators.html">Construction Calculators</a></li>
+<li><a href="../categories/color-design-tools.html">Color &amp; Design Tools</a></li>
+<li><a href="../categories/web-developer-tools.html">Web Developer Tools</a></li>
+</ul></div>
+<div><h4>More Categories</h4><ul>
+<li><a href="../categories/social-media-tools.html">Social Media Tools</a></li>
+<li><a href="../categories/file-conversion-tools.html">File Conversion Tools</a></li>
+<li><a href="../categories/travel-tools.html">Travel Tools</a></li>
+<li><a href="../categories/finance-tools.html">Finance Tools</a></li>
+<li><a href="../categories/typing-tools.html">Typing Tools</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="../about.html">About Us</a></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul><h4>Legal</h4><ul>
+<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+<li><a href="../disclaimer.html">Disclaimer</a></li>
+<li><a href="../terms.html">Terms and Conditions</a></li>
+</ul></div>
+</div><div class="follow-us"><span>Follow Us:</span>
+<a class="follow-yt" href="#" aria-label="YouTube">&#9654;</a>
+<a class="follow-fb" href="#" aria-label="Facebook">f</a>
+<a class="follow-x" href="#" aria-label="X">𝕏</a>
+<a class="follow-ig" href="#" aria-label="Instagram">&#128247;</a></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> All Tools Hub. All rights reserved.</span><span>Made with &#10084; for Smart Users</span></div></footer>
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  function clamp(v) { v = parseInt(v, 10); if (isNaN(v)) return 0; return Math.max(0, Math.min(255, v)); }
+  function toHex(n) { return (n < 16 ? "0" : "") + n.toString(16).toUpperCase(); }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+  }
+  function rgbUpdate() {
+    var r = clamp(document.getElementById("rgb-r").value);
+    var g = clamp(document.getElementById("rgb-g").value);
+    var b = clamp(document.getElementById("rgb-b").value);
+    ["r", "g", "b"].forEach(function (ch) {
+      var v = { r: r, g: g, b: b }[ch];
+      document.getElementById("rgb-" + ch).value = v;
+      document.getElementById("rgb-" + ch + "n").value = v;
+      document.getElementById("rgb-" + ch + "v").textContent = v;
+    });
+    var hex = "#" + toHex(r) + toHex(g) + toHex(b);
+    var hsl = rgbToHsl(r, g, b);
+    document.getElementById("rgb-preview").style.background = "rgb(" + r + ", " + g + ", " + b + ")";
+    document.getElementById("rgb-hex").textContent = hex;
+    document.getElementById("rgb-rgb").textContent = "rgb(" + r + ", " + g + ", " + b + ")";
+    document.getElementById("rgb-hsl").textContent = "hsl(" + hsl.h + ", " + hsl.s + "%, " + hsl.l + "%)";
+  }
+  ["r", "g", "b"].forEach(function (ch) {
+    document.getElementById("rgb-" + ch).addEventListener("input", rgbUpdate);
+    document.getElementById("rgb-" + ch + "n").addEventListener("input", function () {
+      document.getElementById("rgb-" + ch).value = clamp(this.value);
+      rgbUpdate();
+    });
+  });
+  document.getElementById("rgb-random").addEventListener("click", function () {
+    ["r", "g", "b"].forEach(function (ch) {
+      document.getElementById("rgb-" + ch).value = Math.floor(Math.random() * 256);
+    });
+    rgbUpdate();
+  });
+  rgbUpdate();
+})();
+</script>
+<button id="go-top" class="go-top" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>
