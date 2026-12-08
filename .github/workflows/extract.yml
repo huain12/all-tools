@@ -1,0 +1,36 @@
+name: Extract site files
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'all-tools.zip'
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip site files and commit
+        run: |
+          if [ ! -f all-tools.zip ]; then
+            echo "No all-tools.zip found, nothing to do."
+            exit 0
+          fi
+          unzip -o all-tools.zip
+          rm -f TEMPLATE.html TOOLS-REGISTRY.md
+          rm -rf __MACOSX
+          if [ -f all-tools/index.html ]; then
+            mv all-tools/* .
+            mv all-tools/.[!.]* . 2>/dev/null || true
+            rmdir all-tools
+          fi
+          rm -f all-tools.zip
+          rm -f .github/workflows/extract.yml
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Extract all-tools.zip contents" || echo "Nothing to commit"
+          git push
